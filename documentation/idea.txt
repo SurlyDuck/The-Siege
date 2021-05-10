@@ -1,0 +1,7 @@
+Ideias:
+
+- O jogador preso em um abrigo precisa resistir hordas de zumbis.
+
+- O jogador defenderá sua base através de armas, armadilhas e aliados (NPCs). 
+
+- Jogo em terceira pessoal, período moderno. 3D Top-down. 
