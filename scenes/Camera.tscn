@@ -1,0 +1,8 @@
+[gd_scene format=2]
+
+[node name="Camera" type="Camera"]
+transform = Transform( 0.685921, -0.324013, 0.651558, 0, 0.895396, 0.445271, -0.727676, -0.305421, 0.614171, 10, 8, 10 )
+keep_aspect = 0
+projection = 1
+size = 7.31429
+near = 0.1

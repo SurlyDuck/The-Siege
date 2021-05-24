@@ -16,7 +16,13 @@ _global_script_class_icons={
 [application]
 
 config/name="The Siege"
+run/main_scene="res://scenes/Main.tscn"
 config/icon="res://icon.png"
+
+[display]
+
+window/size/width=800
+window/stretch/aspect="keep"
 
 [rendering]
 
