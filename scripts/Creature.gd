@@ -14,6 +14,7 @@ enum WEAPONS {
 var weapons = []
 var health = 100
 var speed = 100
+var id = 0
 
 func init(health,speed,weapons):
 	pass

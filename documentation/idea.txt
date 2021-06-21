@@ -1,7 +1,17 @@
-Ideias:
+Ideas
 
-- O jogador preso em um abrigo precisa resistir hordas de zumbis.
+- The player is stuck in a building with (sometimes) other people during a zombie outbreak.
 
-- O jogador defenderá sua base através de armas, armadilhas e aliados (NPCs). 
+- He needs to stay in his base until rescue come after a given number of days.
 
-- Jogo em terceira pessoal, período moderno. 3D Top-down. 
+- He and the people stuck with him needs to eat, drink and take care of other basic necessities while in the base. They do this by gathering supplies from nearby places and managing their moods.
+
+- He and the people stuck with him can die by zombies and hostile people.
+
+- He and the people stuck with him need to create defenses and traps against zombies trying to break into his base during the night.
+
+Summary:
+
+A base building game where you and other people need to resist a zombie siege while rescue is on the way.
+
+Influences: The sims, RimWorld, Dwarf fortress, Project Zomboid.

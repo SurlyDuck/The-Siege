@@ -1,3 +1,31 @@
-[gd_scene format=2]
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://assets/prototype/house/house.glb" type="PackedScene" id=1]
+[ext_resource path="res://resources/env1.tres" type="Environment" id=2]
+[ext_resource path="res://scenes/Player.tscn" type="PackedScene" id=3]
+[ext_resource path="res://scripts/LevelManager.gd" type="Script" id=4]
 
 [node name="Level0" type="Spatial"]
+script = ExtResource( 4 )
+
+[node name="Lights" type="Spatial" parent="."]
+
+[node name="DirectionalLight" type="DirectionalLight" parent="Lights"]
+transform = Transform( 1, 0, 0, 0, 0.118387, 0.992968, 0, -0.992968, 0.118387, 6.09119, 20.9181, 1.06838 )
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 2
+directional_shadow_mode = 0
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="house" parent="." instance=ExtResource( 1 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -7.485, 0, 14.169 )
+
+[node name="Player" parent="." instance=ExtResource( 3 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -2.968, 0.314, -2.254 )
+
+[node name="DebugEnv" type="WorldEnvironment" parent="."]
+process_priority = -1
+environment = ExtResource( 2 )
