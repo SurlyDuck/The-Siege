@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://assets/prototype/house/house.glb" type="PackedScene" id=1]
 [ext_resource path="res://resources/env1.tres" type="Environment" id=2]
 [ext_resource path="res://scenes/Player.tscn" type="PackedScene" id=3]
 [ext_resource path="res://scripts/LevelManager.gd" type="Script" id=4]
+[ext_resource path="res://scenes/Camera.tscn" type="PackedScene" id=5]
 
 [node name="Level0" type="Spatial"]
 script = ExtResource( 4 )
@@ -29,3 +30,7 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -2.968, 0.314, -2.254 )
 [node name="DebugEnv" type="WorldEnvironment" parent="."]
 process_priority = -1
 environment = ExtResource( 2 )
+
+[node name="Camera" parent="." instance=ExtResource( 5 )]
+transform = Transform( 0.685921, -0.324013, 0.651558, 0, 0.895396, 0.445271, -0.727676, -0.305421, 0.614171, 22.5675, 15.2314, 20.0322 )
+size = 30.0

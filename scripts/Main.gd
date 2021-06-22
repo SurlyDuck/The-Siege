@@ -25,15 +25,24 @@ func init_world():
 	_world.init()
 
 func init_input():
-	_input.init(_ui)
-	
-	##input level signals##
 	if _world.get_level_obj() == null:
 		yield(_world,"level_loaded") #wait for level to load
-		
-	print(_world.get_level_obj().name)
+	
+	_input.init(_ui,_world.get_level_obj().get_camera())
+	
+	#connect input signals
+	_input.connect("area_entered",self,"select_area_entered")
+	_input.connect("area_exited",self,"select_area_exited")
+	
+	#print(_world.get_level_obj().name)
 
+#when the player is hovering an area
+func select_area_entered(area):
+	area.emit_signal('mouse_entered')
 
+#when the player stopped hovering an area
+func select_area_exited(area):
+	area.emit_signal('mouse_exited')
 
 
 
