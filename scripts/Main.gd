@@ -34,6 +34,8 @@ func init_input():
 	_input.connect("area_entered",self,"select_area_entered")
 	_input.connect("area_exited",self,"select_area_exited")
 	
+	_input.connect("left_mouse_pressed",_world,"select_on_level")
+	_input.connect("cancel_pressed",_world,"unselect_on_level")
 	#print(_world.get_level_obj().name)
 
 #when the player is hovering an area

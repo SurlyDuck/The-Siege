@@ -6,7 +6,8 @@ extends Node
 	Gather all the player's mouse/keyboard/joystick inputs.
 """
 
-signal left_mouse_pressed(pos)
+signal left_mouse_pressed
+signal cancel_pressed
 signal area_entered(area)
 signal area_exited(area)
 
@@ -44,8 +45,10 @@ func _process(delta):
 
 func _input(event):
 	if event.is_action_pressed("select"):
-		emit_signal("left_mouse_pressed",twod_screen.get_global_mouse_position())
-		
+		emit_signal("left_mouse_pressed")
+		#emit_signal("left_mouse_pressed",twod_screen.get_global_mouse_position())
+	elif event.is_action_pressed("ui_cancel"):
+		emit_signal("cancel_pressed")
 
 
 

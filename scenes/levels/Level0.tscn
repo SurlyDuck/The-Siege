@@ -24,7 +24,9 @@ __meta__ = {
 [node name="house" parent="." instance=ExtResource( 1 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -7.485, 0, 14.169 )
 
-[node name="Player" parent="." instance=ExtResource( 3 )]
+[node name="Players" type="Node" parent="."]
+
+[node name="Player" parent="Players" instance=ExtResource( 3 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -2.968, 0.314, -2.254 )
 
 [node name="DebugEnv" type="WorldEnvironment" parent="."]

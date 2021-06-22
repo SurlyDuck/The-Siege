@@ -36,6 +36,7 @@ func get_level_obj():
 func _load_level(new_level):
 	#TODO: background loading
 	#TODO: load new environment
+	#TODO: level signals
 	emit_signal("level_loading")
 	
 	_level_obj = levels[new_level].instance()
@@ -46,8 +47,19 @@ func _load_level(new_level):
 func _unload_level():
 	pass
 
+#try to select something in the level
+func select_on_level():
+	if _level_obj != null:
+		unselect_on_level()
+		
+		_level_obj.select_creature()
+		_level_obj.select_object()
 
-
+#unselect everything from the level
+func unselect_on_level():
+	if _level_obj != null:
+		_level_obj.unselect_creatures()
+		_level_obj.unselect_objects()
 
 
 

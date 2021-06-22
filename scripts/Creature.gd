@@ -15,11 +15,18 @@ var weapons = []
 var health = 100
 var speed = 100
 var id = 0
+var p_hovering = false setget , is_player_hovering
+var _selectable = true setget , is_selectable
+var selected = false
 
 func init(health,speed,weapons):
 	pass
 
+func is_selectable():
+	return _selectable
 
+func is_player_hovering():
+	return p_hovering
 
 func exit():
 	pass
