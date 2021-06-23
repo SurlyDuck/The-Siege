@@ -12,21 +12,42 @@ var _outlines = {
 	preload("res://scenes/actors_outline/chuck/Pants.tscn"),
 	preload("res://scenes/actors_outline/chuck/Shoes.tscn")]
 }
+#each state and their base score
+var states_scores = {
+	"Idle":0,
+	"Dead":0,
+	"Wandering":0
+}
+
 var _current_outline_meshs = []
 
 #TODO: mesh must be loaded at run-time according to ID
 onready var mesh = $KinematicBody/Chuck3
+onready var fsm = $FSM
 
 export(int) var player_id = 0
+export(bool) var selectable = true
 
-func _ready():
-	init(100,100,[])
+var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
+
+func init(nav_areas):
+	initialize(100,100,[])
 	id = player_id
+	_selectable = selectable
+	navigation_areas = nav_areas
 	load_outline()
 	
+	#fsm signals
+	fsm.connect("initialized",self,"set_fsm_ready",[true])
+	fsm.connect("stopped",self,"set_fsm_ready",[false])
+	
+	fsm.init($KinematicBody,navigation_areas)
+	
+	
 func _physics_process(delta):
-	print(selected)
-	pass
+	if is_fsm_ready():
+		update_state_score()
+		update_state()
 
 #load outline for all playable characters
 func load_outline():
@@ -48,8 +69,31 @@ func hide_outline():
 	for mesh in _current_outline_meshs: mesh.hide()
 	p_hovering = false
 
+func update_state_score():
+	#TODO: reset the score table every frame before
+	#recalculating.
+	if health <= 0: states_scores["Dead"] = 1000
+	
+	#TODO: check if there's anything else to do
+	states_scores["Wandering"] = 10.0
+
+#the next player's state should be the one with higher score
+func update_state():
+	var max_id = states_scores.values().find(states_scores.values().max())
+	
+	if fsm.get_current_state().name != states_scores.keys()[max_id]:
+		fsm.set_new_state(states_scores.keys()[max_id])
+	
+	pass
+
 func _on_AreaSelect_mouse_entered():
 	show_outline()
 
 func _on_AreaSelect_mouse_exited():
 	hide_outline()
+
+func is_fsm_ready():
+	return _fsm_ready
+
+func set_fsm_ready(value):
+	_fsm_ready = value

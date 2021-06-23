@@ -41,6 +41,7 @@ func _load_level(new_level):
 	
 	_level_obj = levels[new_level].instance()
 	add_child(_level_obj)
+	_level_obj.init()
 	
 	emit_signal("level_loaded")
 

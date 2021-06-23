@@ -9,15 +9,16 @@ extends Spatial
 
 onready var camera = $Camera
 onready var players = $Players
+onready var areas = $Areas
 
 func init():
-	#TODO: init player
+	init_all_players()
 	#TODO: init camera
 	pass
 
 func init_all_players():
 	for player in players.get_children():
-		player.init()
+		player.init(areas)
 
 func get_camera():
 	return camera
