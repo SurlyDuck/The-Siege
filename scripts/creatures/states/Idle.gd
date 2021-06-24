@@ -10,7 +10,7 @@ signal Idle
 signal exit
 
 #initialize this state
-func init(k_body,nav_areas):
+func init(k_body,nav_areas,speed):
 	print('Init Idle')
 
 func update(delta):

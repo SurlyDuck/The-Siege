@@ -14,11 +14,13 @@ var states = []
 var _current_state = null
 var k_body = null
 var nav_areas = null
+var speed = 0
 
-func init(k_body,nav_areas):
+func init(k_body,nav_areas,speed):
 	states = get_children()
 	self.k_body = k_body
 	self.nav_areas = nav_areas
+	self.speed = speed
 	
 	set_new_state(get_child(0).name)
 	
@@ -32,7 +34,7 @@ func _physics_process(delta):
 
 func set_new_state(state):
 	_current_state = get_node(state)
-	_current_state.init(k_body,nav_areas)
+	_current_state.init(k_body,nav_areas,speed)
 	
 	emit_signal("state_changed")
 

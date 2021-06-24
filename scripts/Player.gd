@@ -22,26 +22,29 @@ var states_scores = {
 var _current_outline_meshs = []
 
 #TODO: mesh must be loaded at run-time according to ID
-onready var mesh = $KinematicBody/Chuck3
+onready var mesh = $Chuck3
 onready var fsm = $FSM
 
 export(int) var player_id = 0
+export(int) var move_speed = 10
 export(bool) var selectable = true
+
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
 
 func init(nav_areas):
-	initialize(100,100,[])
+	initialize(100,move_speed,[])
 	id = player_id
 	_selectable = selectable
 	navigation_areas = nav_areas
 	load_outline()
+	hide_weapons_mesh(mesh)
 	
 	#fsm signals
 	fsm.connect("initialized",self,"set_fsm_ready",[true])
 	fsm.connect("stopped",self,"set_fsm_ready",[false])
 	
-	fsm.init($KinematicBody,navigation_areas)
+	fsm.init(self,navigation_areas,speed)
 	
 	
 func _physics_process(delta):
@@ -70,12 +73,15 @@ func hide_outline():
 	p_hovering = false
 
 func update_state_score():
-	#TODO: reset the score table every frame before
-	#recalculating.
+	reset_table_score()
 	if health <= 0: states_scores["Dead"] = 1000
 	
 	#TODO: check if there's anything else to do
-	states_scores["Wandering"] = 10.0
+	states_scores["Wandering"] += 10.0
+
+func reset_table_score():
+	for element in states_scores:
+		states_scores[element] = 0
 
 #the next player's state should be the one with higher score
 func update_state():

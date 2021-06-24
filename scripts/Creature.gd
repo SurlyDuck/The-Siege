@@ -1,4 +1,4 @@
-extends Spatial
+extends KinematicBody
 
 """
 	Creature.gd
@@ -6,10 +6,7 @@ extends Spatial
 	Base class for all game actors, playable or not.
 """
 
-enum WEAPONS {
-	MELEE,
-	COLT
-}
+const WEAPONS = ["Melee","Colt"]
 
 var weapons = []
 var navigation_areas = null
@@ -21,6 +18,7 @@ var _selectable = true setget , is_selectable
 var selected = false
 
 func initialize(health,speed,weapons):
+	self.speed = speed
 	pass
 
 func is_selectable():
@@ -28,6 +26,16 @@ func is_selectable():
 
 func is_player_hovering():
 	return p_hovering
+
+func hide_weapons_mesh(mesh):
+	for obj in mesh.get_children():
+		if WEAPONS.find(obj.name) != -1:
+			obj.hide()
+
+func show_weapons_mesh(mesh):
+	for obj in mesh.get_children():
+		if WEAPONS.find(obj.name) != -1:
+			obj.show()
 
 func exit():
 	pass

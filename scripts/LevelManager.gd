@@ -13,6 +13,7 @@ onready var areas = $Areas
 
 func init():
 	init_all_players()
+	randomize()
 	#TODO: init camera
 	pass
 
