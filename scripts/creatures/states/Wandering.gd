@@ -13,7 +13,8 @@ var k_body
 var nav_areas
 var speed
 var target = Vector3.ZERO
-var walking_area
+var path = []
+var inside_nav
 
 var mvd = Vector3.ZERO
 
@@ -21,11 +22,29 @@ func init(k_body,nav_areas,speed):
 	self.k_body = k_body
 	self.nav_areas = nav_areas
 	self.speed = speed
-	self.walking_area = nav_areas.get_node('Navigation')
+	self.inside_nav = nav_areas.get_node('InsideNavigation')
 	
 func update(delta):
 	var i_pos = k_body.get_global_transform().origin
+	var radius = Vector3(rand_range(-10,10),0,rand_range(-10,10))
+	var n_pos = Vector3(i_pos.x*radius.x,i_pos.y,i_pos.z*radius.z)
 	
+	if target == Vector3.ZERO:
+		target = inside_nav.get_closest_point(n_pos)
+		path = inside_nav.get_simple_path(i_pos,target,true)
+		
+		
+	var dir = path[1] - i_pos
+	k_body.look_at(i_pos+dir.normalized(),Vector3.UP)
+	k_body.move_and_slide(dir.normalized() * speed)
+	
+	if target.distance_to(i_pos) < 0.5:
+		target = Vector3.ZERO
+	if path[1].distance_to(i_pos) < 0.5:
+		path.remove(1)
+		
+	
+	"""
 	if Input.is_action_just_pressed("select"):
 		var twodscr = get_child(0)
 		var cam = nav_areas.get_parent().get_node("Camera")
@@ -40,7 +59,7 @@ func update(delta):
 		print(k_body.translation)
 		k_body.translation = path[path.size()-1]
 	
-	"""
+
 	var dir = Vector3.FORWARD
 	
 	k_body.move_and_slide(dir.normalized() * speed)
@@ -50,4 +69,4 @@ func update(delta):
 	
 func exit():
 	target = Vector3.ZERO
-	pass
+	path = []

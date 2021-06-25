@@ -38,12 +38,5 @@ script = ExtResource( 4 )
 
 [node name="Wandering" type="Node" parent="FSM"]
 script = ExtResource( 5 )
-
-[node name="Control" type="Control" parent="FSM/Wandering"]
-margin_right = 40.0
-margin_bottom = 40.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
 [connection signal="mouse_entered" from="AreaSelect" to="." method="_on_AreaSelect_mouse_entered"]
 [connection signal="mouse_exited" from="AreaSelect" to="." method="_on_AreaSelect_mouse_exited"]

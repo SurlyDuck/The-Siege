@@ -17,7 +17,7 @@ surfaces/0 = {
 "vertex_count": 247
 }
 
-[node name="WalkingArea" type="MeshInstance"]
+[node name="InsideArea" type="MeshInstance"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.451317, 0.278538, -9.7413 )
 mesh = SubResource( 1 )
 material/0 = null
