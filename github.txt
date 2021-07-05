@@ -6,4 +6,4 @@
 
 - git commit -m "yourmsg"
 
-- git push origin master
+- git push origin main
