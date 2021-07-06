@@ -16,7 +16,8 @@ var _outlines = {
 var states_scores = {
 	"Idle":0,
 	"Dead":0,
-	"Wandering":0
+	"Wandering":0,
+	"Drinking":0
 }
 
 var _current_outline_meshs = []
@@ -24,6 +25,7 @@ var _current_outline_meshs = []
 #TODO: mesh must be loaded at run-time according to ID
 onready var mesh = $Chuck3
 onready var fsm = $FSM
+onready var needs = $Needs
 
 export(int) var player_id = 0
 export(int) var move_speed = 10
@@ -45,6 +47,9 @@ func init(nav_areas):
 	fsm.connect("stopped",self,"set_fsm_ready",[false])
 	
 	fsm.init(self,navigation_areas,speed)
+	
+	#init needs system
+	needs.init()
 	
 	
 func _physics_process(delta):
@@ -74,11 +79,15 @@ func hide_outline():
 
 func update_state_score():
 	reset_table_score()
+	var needs_values = needs.get_needs()
 	if health <= 0: states_scores["Dead"] = 1000
 	
 	#TODO: check if there's anything else to do
 	states_scores["Wandering"] += 10.0
-
+	
+	print(needs_values)
+	#TODO: update thirsty
+	
 func reset_table_score():
 	for element in states_scores:
 		states_scores[element] = 0
