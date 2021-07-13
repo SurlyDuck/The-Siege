@@ -1,1 +1,7 @@
 - Semi-autonomous AI will take care of its necessities on their own if there are enough supplies.
+
+- In-game speed is a faster than in real life.
+
+- The player can "force" the AI to do stuff by clicking on it and choosing an action.
+
+

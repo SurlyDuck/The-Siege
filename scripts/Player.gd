@@ -85,7 +85,7 @@ func update_state_score():
 	#TODO: check if there's anything else to do
 	states_scores["Wandering"] += 10.0
 	
-	print(needs_values)
+	#print(needs_values)
 	#TODO: update thirsty
 	
 func reset_table_score():
