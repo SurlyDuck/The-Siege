@@ -29,7 +29,7 @@ __meta__ = {
 "_editor_description_": ""
 }
 
-[node name="house" parent="." instance=ExtResource( 1 )]
+[node name="houseMesh" parent="." instance=ExtResource( 1 )]
 
 [node name="Players" type="Spatial" parent="."]
 
@@ -56,17 +56,19 @@ navmesh = SubResource( 1 )
 
 [node name="InsideArea" parent="Areas/InsideNavigation/NavigationMeshInstance" instance=ExtResource( 6 )]
 
-[node name="Bottle" parent="." instance=ExtResource( 7 )]
+[node name="Supplies" type="Spatial" parent="."]
+
+[node name="Bottle" parent="Supplies" instance=ExtResource( 7 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 8.14447, 0.479645, -15.8654 )
 
-[node name="Bottle2" parent="." instance=ExtResource( 7 )]
+[node name="Bottle2" parent="Supplies" instance=ExtResource( 7 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 9.46558, 0.479645, -15.8654 )
 
-[node name="Bottle3" parent="." instance=ExtResource( 7 )]
+[node name="Bottle3" parent="Supplies" instance=ExtResource( 7 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 9.46558, 0.479645, -15.0601 )
 
-[node name="Bottle4" parent="." instance=ExtResource( 7 )]
+[node name="Bottle4" parent="Supplies" instance=ExtResource( 7 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 8.77969, 0.479645, -15.0601 )
 
-[node name="Bottle5" parent="." instance=ExtResource( 7 )]
+[node name="Bottle5" parent="Supplies" instance=ExtResource( 7 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 8.77969, 0.479645, -15.8007 )

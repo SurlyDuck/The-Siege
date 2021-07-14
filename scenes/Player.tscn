@@ -45,5 +45,7 @@ script = ExtResource( 5 )
 script = ExtResource( 7 )
 
 [node name="Needs" parent="." instance=ExtResource( 6 )]
+
+[node name="Inventory" type="Node" parent="."]
 [connection signal="mouse_entered" from="AreaSelect" to="." method="_on_AreaSelect_mouse_entered"]
 [connection signal="mouse_exited" from="AreaSelect" to="." method="_on_AreaSelect_mouse_exited"]

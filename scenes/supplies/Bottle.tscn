@@ -1,7 +1,12 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene load_steps=3 format=2]
 
 [ext_resource path="res://assets/misc/bottle.glb" type="PackedScene" id=1]
+[ext_resource path="res://scripts/Supply.gd" type="Script" id=2]
 
-[node name="Bottle" type="Spatial"]
+[node name="Bottle" type="Spatial" groups=[
+"Supply",
+]]
+script = ExtResource( 2 )
+value = 100
 
 [node name="bottleMesh" parent="." instance=ExtResource( 1 )]

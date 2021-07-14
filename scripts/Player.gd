@@ -6,6 +6,8 @@ extends "res://scripts/Creature.gd"
 	Player creature.
 """
 
+signal searching_supplies
+
 var _outlines = {
 	0:[preload("res://scenes/actors_outline/chuck/Body.tscn"),
 	preload("res://scenes/actors_outline/chuck/cloth0.tscn"),
@@ -33,12 +35,14 @@ export(bool) var selectable = true
 
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
+var supplies = null
 
-func init(nav_areas):
+func init(nav_areas,supplies):
 	initialize(100,move_speed,[])
 	id = player_id
 	_selectable = selectable
 	navigation_areas = nav_areas
+	self.supplies = supplies
 	load_outline()
 	hide_weapons_mesh(mesh)
 	
