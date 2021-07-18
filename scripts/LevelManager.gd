@@ -7,6 +7,8 @@ extends Spatial
 	Spawn enemies, and deal with level logic.
 """
 
+signal player_selected
+
 onready var camera = $Camera
 onready var players = $Players
 onready var areas = $Areas
@@ -34,6 +36,8 @@ func select_creature():
 	for player in players.get_children():
 		if player.is_selectable() and player.is_player_hovering():
 			player.selected = true
+			
+			emit_signal("player_selected",player)
 
 func select_object():
 	#TODO
@@ -47,3 +51,8 @@ func unselect_objects():
 	#TODO
 	pass
 
+func add_supply(supply,area):
+	pass
+
+func remove_supply(supply):
+	pass

@@ -19,6 +19,7 @@ func _ready():
 	#TODO: load main menu instead.
 	init_world()
 	init_input()
+	init_ui()
 
 func init_world():
 	#TODO: connect signals
@@ -37,7 +38,20 @@ func init_input():
 	_input.connect("left_mouse_pressed",_world,"select_on_level")
 	_input.connect("cancel_pressed",_world,"unselect_on_level")
 	#print(_world.get_level_obj().name)
+	
+	
+	
 
+func init_ui():
+	_ui.init()
+	
+	#level signals that connect to the UI
+	var lvl = _world.get_level_obj()
+	lvl.connect('player_selected',_ui,'show_player_needs_panel')
+	
+	#input signals that connect to the UI
+	_input.connect("cancel_pressed",_ui,"hide_all_panels")
+	
 #when the player is hovering an area
 func select_area_entered(area):
 	area.emit_signal('mouse_entered')

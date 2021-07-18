@@ -18,7 +18,7 @@ var inside_nav
 
 var mvd = Vector3.ZERO
 
-func init(k_body,nav_areas,speed):
+func init(k_body,nav_areas,speed,supplies):
 	self.k_body = k_body
 	self.nav_areas = nav_areas
 	self.speed = speed

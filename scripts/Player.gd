@@ -36,6 +36,7 @@ export(bool) var selectable = true
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
 var supplies = null
+var need_threshold = 85
 
 func init(nav_areas,supplies):
 	initialize(100,move_speed,[])
@@ -50,7 +51,7 @@ func init(nav_areas,supplies):
 	fsm.connect("initialized",self,"set_fsm_ready",[true])
 	fsm.connect("stopped",self,"set_fsm_ready",[false])
 	
-	fsm.init(self,navigation_areas,speed)
+	fsm.init(self,navigation_areas,speed,supplies)
 	
 	#init needs system
 	needs.init()
@@ -83,11 +84,15 @@ func hide_outline():
 
 func update_state_score():
 	reset_table_score()
-	var needs_values = needs.get_needs()
+	var needs_values = get_all_needs()
 	if health <= 0: states_scores["Dead"] = 1000
 	
 	#TODO: check if there's anything else to do
 	states_scores["Wandering"] += 10.0
+	
+	if has_water() and needs_values['Thirsty'] <= need_threshold:
+		states_scores["Drinking"] += 11.0
+		pass
 	
 	#print(needs_values)
 	#TODO: update thirsty
@@ -105,6 +110,13 @@ func update_state():
 	
 	pass
 
+func has_water():
+	for supply in supplies:
+		if supply.supply_type == supply.type.WATER:
+			return true
+	
+	return false
+
 func _on_AreaSelect_mouse_entered():
 	show_outline()
 
@@ -116,3 +128,6 @@ func is_fsm_ready():
 
 func set_fsm_ready(value):
 	_fsm_ready = value
+
+func get_all_needs():
+	return needs.get_needs()
