@@ -46,6 +46,7 @@ func init(nav_areas,supplies):
 	self.supplies = supplies
 	load_outline()
 	hide_weapons_mesh(mesh)
+	hide_objects_mesh(mesh)
 	
 	#fsm signals
 	fsm.connect("initialized",self,"set_fsm_ready",[true])

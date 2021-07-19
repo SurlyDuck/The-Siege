@@ -7,6 +7,7 @@ extends KinematicBody
 """
 
 const WEAPONS = ["Melee","Colt"]
+const OBJECTS = ["Armature/Skeleton/BottleScaled"]
 
 var weapons = []
 var navigation_areas = null
@@ -36,6 +37,14 @@ func show_weapons_mesh(mesh):
 	for obj in mesh.get_children():
 		if WEAPONS.find(obj.name) != -1:
 			obj.show()
+
+func show_objects_mesh(mesh):
+	for obj in OBJECTS:
+		mesh.get_node(obj).show()
+
+func hide_objects_mesh(mesh):
+	for obj in OBJECTS:
+		mesh.get_node(obj).hide()
 
 func exit():
 	pass

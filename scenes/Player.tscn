@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=2]
 
-[ext_resource path="res://assets/blender/Chuck3.glb" type="PackedScene" id=1]
+[ext_resource path="res://assets/characters/chuck/Chuck5.glb" type="PackedScene" id=1]
 [ext_resource path="res://scripts/Player.gd" type="Script" id=2]
 [ext_resource path="res://scenes/FSM.tscn" type="PackedScene" id=3]
 [ext_resource path="res://scripts/creatures/states/Idle.gd" type="Script" id=4]
@@ -21,7 +21,7 @@ extents = Vector3( 0.740006, 1.583, 0.442702 )
 script = ExtResource( 2 )
 
 [node name="Chuck3" parent="." instance=ExtResource( 1 )]
-transform = Transform( -1, 0, -3.25841e-07, 0, 1, 0, 3.25841e-07, 0, -1, 0, 0, 0 )
+transform = Transform( -1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 0, 0 )
 
 [node name="CollisionShape" type="CollisionShape" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.50928, 0 )
@@ -47,5 +47,6 @@ script = ExtResource( 7 )
 [node name="Needs" parent="." instance=ExtResource( 6 )]
 
 [node name="Inventory" type="Node" parent="."]
+
 [connection signal="mouse_entered" from="AreaSelect" to="." method="_on_AreaSelect_mouse_entered"]
 [connection signal="mouse_exited" from="AreaSelect" to="." method="_on_AreaSelect_mouse_exited"]
