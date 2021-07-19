@@ -26,11 +26,8 @@ func _process(delta):
 #load a panel with all the player's needs
 func show_player_needs_panel(player,updt=true):
 	if updt == true and _needs_panel.is_visible():
-		hide_all_panels()
+		hide_panel(_needs_panel,"show_player_needs_panel")
 		
-		#TODO: need to clear only this function on updt_funcs
-		#otherwise it will mess with other panels. This can 
-		#only be done with Godot 3.3
 		return
 		
 	_needs_panel.show()
@@ -49,3 +46,26 @@ func show_player_needs_panel(player,updt=true):
 func hide_all_panels():
 	_needs_panel.hide()
 	updt_funcs.clear()
+
+#hide a panel and stop updating it if updt_name != ""
+func hide_panel(panel,updt_name = ""):
+	panel.hide()
+	var updt_func_name
+	
+	if updt_name != "":
+		
+		for f in updt_funcs.keys():
+			if f.get_function() == updt_name:
+				updt_funcs.erase(f)
+			break
+
+
+
+
+
+
+
+
+
+
+

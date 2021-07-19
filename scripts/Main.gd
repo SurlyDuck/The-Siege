@@ -39,9 +39,6 @@ func init_input():
 	_input.connect("cancel_pressed",_world,"unselect_on_level")
 	#print(_world.get_level_obj().name)
 	
-	
-	
-
 func init_ui():
 	_ui.init()
 	
