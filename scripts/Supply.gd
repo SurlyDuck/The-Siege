@@ -23,6 +23,9 @@ func init():
 func use():
 	emit_signal("consumed")
 
+func get_type():
+	return supply_type
+
 func grab():
 	self.hide()
 

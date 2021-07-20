@@ -15,14 +15,17 @@ var speed
 var target = Vector3.ZERO
 var path = []
 var inside_nav
+var animator
 
 var mvd = Vector3.ZERO
 
-func init(k_body,nav_areas,speed,supplies):
+func init(k_body,nav_areas,speed,supplies,animator):
 	self.k_body = k_body
 	self.nav_areas = nav_areas
 	self.speed = speed
 	self.inside_nav = nav_areas.get_node('InsideNavigation')
+	
+	animator.play_animation('Walking')
 	
 func update(delta):
 	var i_pos = k_body.get_global_transform().origin

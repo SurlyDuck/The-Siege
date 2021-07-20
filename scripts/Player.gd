@@ -41,7 +41,7 @@ export(bool) var selectable = true
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
 var supplies = null
-var need_threshold = 85
+var need_threshold = 20
 
 func init(nav_areas,supplies):
 	initialize(100,move_speed,[])
@@ -105,7 +105,6 @@ func show_outline():
 		material.get_next_pass().set_shader_param("thickness",0.05)
 		material.get_next_pass().set_shader_param("outline_color",Color(0.77,1.00,0.03,1.00))
 	p_hovering = true
-	print('show outline')
 	"""
 	for mesh in _current_outline_meshs: mesh.show()
 	p_hovering = true
@@ -116,7 +115,6 @@ func hide_outline():
 		material.get_next_pass().set_shader_param("thickness",0.0)
 		material.get_next_pass().set_shader_param("outline_color",Color(0.77,1.00,0.03,0.0))
 	p_hovering = false
-	print('hide outline')
 	"""
 	for mesh in _current_outline_meshs: mesh.hide()
 	p_hovering = false

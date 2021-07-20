@@ -10,6 +10,9 @@ signal initialized
 signal stopped
 signal state_changed
 
+export(NodePath) var mesh_path
+export(int) var id = 0
+
 var states = []
 var _current_state = null
 var k_body = null
@@ -24,7 +27,8 @@ func init(k_body,nav_areas,speed,supplies):
 	self.speed = speed
 	self.supplies = supplies
 	
-	set_new_state(get_child(0).name)
+	$MeshAnimator.init(get_node(str(mesh_path) + '/AnimationPlayer'),id)
+	set_new_state(get_child(1).name)
 	
 	set_physics_process(true)
 	emit_signal("initialized")
@@ -35,8 +39,11 @@ func _physics_process(delta):
 	_current_state.update(delta)
 
 func set_new_state(state):
+	if _current_state != null: _current_state.exit()
+	
 	_current_state = get_node(state)
-	_current_state.init(k_body,nav_areas,speed,supplies)
+	_current_state.init(k_body,nav_areas,speed,supplies,
+	$MeshAnimator)
 	
 	emit_signal("state_changed")
 
