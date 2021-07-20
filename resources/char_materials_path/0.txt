@@ -1,0 +1,3 @@
+res://assets/characters/chuck/Material_001.material
+res://assets/characters/chuck/Material_002.material
+res://assets/characters/chuck/Material_003.material

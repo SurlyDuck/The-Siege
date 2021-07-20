@@ -8,12 +8,17 @@ extends "res://scripts/Creature.gd"
 
 signal searching_supplies
 
+var outlines_material = []
+
+"""
 var _outlines = {
 	0:[preload("res://scenes/actors_outline/chuck/Body.tscn"),
 	preload("res://scenes/actors_outline/chuck/cloth0.tscn"),
 	preload("res://scenes/actors_outline/chuck/Pants.tscn"),
 	preload("res://scenes/actors_outline/chuck/Shoes.tscn")]
 }
+"""
+
 #each state and their base score
 var states_scores = {
 	"Idle":0,
@@ -65,6 +70,26 @@ func _physics_process(delta):
 
 #load outline for all playable characters
 func load_outline():
+	var out_path = 'res://resources/char_materials_path/' + str(player_id) + '.txt'
+	
+	var file = File.new()
+	file.open(out_path,File.READ)
+	var reading = true
+	
+	while reading:
+		var line = file.get_line()
+		if line == '': 
+			reading = false
+			break
+		
+		var mat = load(line)
+		
+		outlines_material.append(mat)
+	
+	file.close()
+	hide_outline()
+	
+	"""
 	#TODO: fix this mess
 	for part in _outlines[player_id]:
 		var p = mesh.get_node("Armature/Skeleton").get_node(part.instance().name)
@@ -73,15 +98,29 @@ func load_outline():
 		p.get_child(0).set_skeleton_path(NodePath('..//..'))
 		p.get_child(0).hide()
 		_current_outline_meshs.append(p.get_child(0))
-		
+	"""
 
 func show_outline():
+	for material in outlines_material:
+		material.get_next_pass().set_shader_param("thickness",0.05)
+		material.get_next_pass().set_shader_param("outline_color",Color(0.77,1.00,0.03,1.00))
+	p_hovering = true
+	print('show outline')
+	"""
 	for mesh in _current_outline_meshs: mesh.show()
 	p_hovering = true
-
+	"""
+	
 func hide_outline():
+	for material in outlines_material:
+		material.get_next_pass().set_shader_param("thickness",0.0)
+		material.get_next_pass().set_shader_param("outline_color",Color(0.77,1.00,0.03,0.0))
+	p_hovering = false
+	print('hide outline')
+	"""
 	for mesh in _current_outline_meshs: mesh.hide()
 	p_hovering = false
+	"""
 
 func update_state_score():
 	reset_table_score()
