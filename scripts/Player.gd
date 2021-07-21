@@ -33,6 +33,7 @@ var _current_outline_meshs = []
 onready var mesh = $Chuck3
 onready var fsm = $FSM
 onready var needs = $Needs
+onready var inventory = $Inventory
 
 export(int) var player_id = 0
 export(int) var move_speed = 10
@@ -41,7 +42,7 @@ export(bool) var selectable = true
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
 var supplies = null
-var need_threshold = 20
+var need_threshold = 85
 
 func init(nav_areas,supplies):
 	initialize(100,move_speed,[])
@@ -57,7 +58,7 @@ func init(nav_areas,supplies):
 	fsm.connect("initialized",self,"set_fsm_ready",[true])
 	fsm.connect("stopped",self,"set_fsm_ready",[false])
 	
-	fsm.init(self,navigation_areas,speed,supplies)
+	fsm.init(self,navigation_areas,speed,supplies,inventory)
 	
 	#init needs system
 	needs.init()
@@ -149,11 +150,23 @@ func update_state():
 	pass
 
 func has_water():
-	for supply in supplies:
+	#in the level
+	for supply in supplies.get_children():
 		if supply.supply_type == supply.type.WATER:
 			return true
 	
+	#in the inventory
+	for item in inventory.get_children():
+		if item.supply_type == item.type.WATER:
+			return true
 	return false
+
+func decrease_thirsty(value):
+	var final_value = int(clamp(needs.get_need('Thirsty') + value,0,100))
+	needs.update_need('Thirsty',final_value)
+
+func get_thirsty_level():
+	return needs.get_need('Thirsty')
 
 func _on_AreaSelect_mouse_entered():
 	show_outline()

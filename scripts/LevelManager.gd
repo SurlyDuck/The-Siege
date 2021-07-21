@@ -16,13 +16,14 @@ onready var supplies = $Supplies
 
 func init():
 	init_players()
+	init_supplies()
 	randomize()
 	#TODO: init camera
 	pass
 
 func init_players():
 	for player in players.get_children():
-		player.init(areas,supplies.get_children())
+		player.init(areas,supplies)
 
 func init_supplies():
 	for supply in supplies.get_children():

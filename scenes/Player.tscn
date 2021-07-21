@@ -45,6 +45,10 @@ script = ExtResource( 5 )
 [node name="Drinking" type="Node" parent="FSM"]
 script = ExtResource( 7 )
 
+[node name="Timer" type="Timer" parent="FSM/Drinking"]
+wait_time = 0.5
+autostart = true
+
 [node name="Needs" parent="." instance=ExtResource( 6 )]
 
 [node name="Inventory" type="Node" parent="."]

@@ -9,6 +9,7 @@ extends Node
 signal Wandering
 signal exit
 
+var busy = false
 var k_body
 var nav_areas
 var speed
@@ -19,7 +20,7 @@ var animator
 
 var mvd = Vector3.ZERO
 
-func init(k_body,nav_areas,speed,supplies,animator):
+func init(k_body,nav_areas,speed,supplies,animator,inventory):
 	self.k_body = k_body
 	self.nav_areas = nav_areas
 	self.speed = speed
@@ -69,7 +70,11 @@ func update(delta):
 	
 	k_body.look_at(k_body.get_global_transform().origin + dir,Vector3.UP)
 	"""
-	
+
+func is_state_busy():
+	return busy
+
 func exit():
 	target = Vector3.ZERO
 	path = []
+	busy = false

@@ -19,13 +19,15 @@ var k_body = null
 var nav_areas = null
 var speed = 0
 var supplies = null
+var inventory = null
 
-func init(k_body,nav_areas,speed,supplies):
+func init(k_body,nav_areas,speed,supplies,inventory):
 	states = get_children()
 	self.k_body = k_body
 	self.nav_areas = nav_areas
 	self.speed = speed
 	self.supplies = supplies
+	self.inventory = inventory
 	
 	$MeshAnimator.init(get_node(str(mesh_path) + '/AnimationPlayer'),id)
 	set_new_state(get_child(1).name)
@@ -39,11 +41,13 @@ func _physics_process(delta):
 	_current_state.update(delta)
 
 func set_new_state(state):
-	if _current_state != null: _current_state.exit()
+	if _current_state != null:
+		if _current_state.is_state_busy(): return
+		_current_state.exit()
 	
 	_current_state = get_node(state)
 	_current_state.init(k_body,nav_areas,speed,supplies,
-	$MeshAnimator)
+	$MeshAnimator,inventory)
 	
 	emit_signal("state_changed")
 
@@ -54,7 +58,10 @@ func stop_fsm():
 	emit_signal("stopped")
 	pass
 
-
+#override the busy variable in all states, or with exceptions
+func override_busy(excpt=[]):
+	#TODO
+	pass
 
 
 
