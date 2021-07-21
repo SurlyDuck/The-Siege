@@ -42,7 +42,7 @@ export(bool) var selectable = true
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
 var supplies = null
-var need_threshold = 85
+var need_threshold = 25
 
 func init(nav_areas,supplies):
 	initialize(100,move_speed,[])

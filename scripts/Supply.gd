@@ -40,6 +40,5 @@ func grab():
 	self.hide()
 
 func exit():
-	print('exit?')
 	call_deferred('free')
 	pass

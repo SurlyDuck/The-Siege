@@ -83,13 +83,15 @@ func start_drinking(timer=false):
 		drinking_timer.connect('timeout',self,'start_drinking',[true])
 		
 		return
-	if water_supply == null:
+		
+	if not is_instance_valid(water_supply):
 		busy = false
 	if k_body.get_thirsty_level() >= 99:
 		busy = false
 		return
 	
-	k_body.decrease_thirsty(water_supply.use(10))
+	if is_instance_valid(water_supply):
+		k_body.decrease_thirsty(water_supply.use(10))
 	
 
 #get the closest water supply to drink

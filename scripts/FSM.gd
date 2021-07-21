@@ -29,7 +29,8 @@ func init(k_body,nav_areas,speed,supplies,inventory):
 	self.supplies = supplies
 	self.inventory = inventory
 	
-	$MeshAnimator.init(get_node(str(mesh_path) + '/AnimationPlayer'),id)
+	$MeshAnimator.init(get_node(str(mesh_path) + '/AnimationPlayer'),id,
+	get_node(str(mesh_path)))
 	set_new_state(get_child(1).name)
 	
 	set_physics_process(true)
@@ -42,7 +43,7 @@ func _physics_process(delta):
 
 func set_new_state(state):
 	if _current_state != null:
-		if _current_state.is_state_busy(): return
+		if _current_state.is_state_busy():return
 		_current_state.exit()
 	
 	_current_state = get_node(state)
