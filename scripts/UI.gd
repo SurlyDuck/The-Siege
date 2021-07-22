@@ -18,7 +18,7 @@ func _process(delta):
 	if updt_funcs.empty():
 		set_process(false)
 		return
-	
+		
 	for f in updt_funcs.keys():
 		f.call_funcv(updt_funcs[f])
 	

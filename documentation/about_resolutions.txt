@@ -1,0 +1,10 @@
+The game is 16:9. I'm testing the game with a resolutuin of 960x540.
+
+If I wish to scale with to higher resolutions, I need to tell it to the controls nodes.
+
+Needs control node:
+
+Margin Right and bottom must be width x height. I can set this at run time by using:
+get_viewport_rect().size
+
+Panel will follow needs scaling

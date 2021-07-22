@@ -9,7 +9,8 @@ extends KinematicBody
 const WEAPONS = ["Melee","Colt"]
 const OBJECTS = ["Armature/Skeleton/BottleScaled"]
 
-var weapons = []
+var _target = Vector3.ZERO
+var _path = []
 var navigation_areas = null
 var health = 100
 var speed = 100
@@ -17,10 +18,11 @@ var id = 0
 var p_hovering = false setget , is_player_hovering
 var _selectable = true setget , is_selectable
 var selected = false
+var k_body
 
-func initialize(health,speed,weapons):
+func initialize(health,speed,k_body):
 	self.speed = speed
-	pass
+	self.k_body = k_body
 
 func is_selectable():
 	return _selectable
@@ -46,5 +48,46 @@ func hide_objects_mesh(mesh):
 	for obj in OBJECTS:
 		mesh.get_node(obj).hide()
 
+#move kbody to a given position using a navigation node.
+#returns false when is already too close to the position.
+#returns true if can move.
+func move_to(to,nav):
+	var navigation_area = nav
+	
+	var i_pos = k_body.get_global_transform().origin
+	var n_pos = to
+	
+	if i_pos.distance_to(n_pos) <= 0.5:
+		_path = []
+		_target = Vector3.ZERO
+		return false
+	
+	if _target == Vector3.ZERO:
+		_target = navigation_area.get_closest_point(n_pos)
+		_path = navigation_area.get_simple_path(i_pos,_target,true)
+	
+	var dir = _path[1] - i_pos
+	k_body.look_at(i_pos+dir.normalized(),Vector3.UP)
+	k_body.move_and_slide(dir.normalized() * speed)
+	
+	if _target.distance_to(i_pos) < 0.5:
+		_target = Vector3.ZERO
+	if _path[1].distance_to(i_pos) < 0.5:
+		_path.remove(1)
+	
+	return true
+	
+
 func exit():
 	pass
+
+
+
+
+
+
+
+
+
+
+

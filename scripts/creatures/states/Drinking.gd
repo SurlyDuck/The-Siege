@@ -44,27 +44,12 @@ func init(k_body,nav_areas,speed,supplies,animator,inventory):
 func update(delta):
 	if water_supply == null or has_drink:
 		return
-	
-	var i_pos = k_body.get_global_transform().origin
+		
 	var n_pos = water_supply.get_global_transform().origin
-	
-	if i_pos.distance_to(n_pos) <= 0.5:
+	#TODO: use a 'global' navigation instead
+	if not k_body.move_to(n_pos,inside_nav):
 		grab_drink()
 		return
-	
-	if target == Vector3.ZERO:
-		target = inside_nav.get_closest_point(n_pos)
-		path = inside_nav.get_simple_path(i_pos,target,true)
-	
-		
-	var dir = path[1] - i_pos
-	k_body.look_at(i_pos+dir.normalized(),Vector3.UP)
-	k_body.move_and_slide(dir.normalized() * speed)
-	
-	if target.distance_to(i_pos) < 0.5:
-		target = Vector3.ZERO
-	if path[1].distance_to(i_pos) < 0.5:
-		path.remove(1)
 	
 
 func grab_drink():

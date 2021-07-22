@@ -42,10 +42,10 @@ export(bool) var selectable = true
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
 var supplies = null
-var need_threshold = 25
+var need_threshold = 30
 
 func init(nav_areas,supplies):
-	initialize(100,move_speed,[])
+	initialize(100,move_speed,self)
 	id = player_id
 	_selectable = selectable
 	navigation_areas = nav_areas
@@ -182,3 +182,15 @@ func set_fsm_ready(value):
 
 func get_all_needs():
 	return needs.get_needs()
+
+func get_closest_supply():
+	pass
+
+
+
+
+
+
+
+
+
