@@ -45,13 +45,13 @@ script = ExtResource( 5 )
 [node name="Drinking" type="Node" parent="FSM"]
 script = ExtResource( 7 )
 
-[node name="Timer" type="Timer" parent="FSM/Drinking"]
-wait_time = 0.5
-autostart = true
-
 [node name="Needs" parent="." instance=ExtResource( 6 )]
 
 [node name="Inventory" type="Node" parent="."]
+
+[node name="ConsumerTimer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
 
 [connection signal="mouse_entered" from="AreaSelect" to="." method="_on_AreaSelect_mouse_entered"]
 [connection signal="mouse_exited" from="AreaSelect" to="." method="_on_AreaSelect_mouse_exited"]

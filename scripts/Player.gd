@@ -7,17 +7,10 @@ extends "res://scripts/Creature.gd"
 """
 
 signal searching_supplies
+signal supply_consumed
 
 var outlines_material = []
 
-"""
-var _outlines = {
-	0:[preload("res://scenes/actors_outline/chuck/Body.tscn"),
-	preload("res://scenes/actors_outline/chuck/cloth0.tscn"),
-	preload("res://scenes/actors_outline/chuck/Pants.tscn"),
-	preload("res://scenes/actors_outline/chuck/Shoes.tscn")]
-}
-"""
 
 #each state and their base score
 var states_scores = {
@@ -34,6 +27,7 @@ onready var mesh = $Chuck3
 onready var fsm = $FSM
 onready var needs = $Needs
 onready var inventory = $Inventory
+onready var consumer_timer = $ConsumerTimer
 
 export(int) var player_id = 0
 export(int) var move_speed = 10
@@ -90,16 +84,6 @@ func load_outline():
 	file.close()
 	hide_outline()
 	
-	"""
-	#TODO: fix this mess
-	for part in _outlines[player_id]:
-		var p = mesh.get_node("Armature/Skeleton").get_node(part.instance().name)
-		p.add_child(part.instance())
-		
-		p.get_child(0).set_skeleton_path(NodePath('..//..'))
-		p.get_child(0).hide()
-		_current_outline_meshs.append(p.get_child(0))
-	"""
 
 func show_outline():
 	for material in outlines_material:
@@ -183,8 +167,90 @@ func set_fsm_ready(value):
 func get_all_needs():
 	return needs.get_needs()
 
-func get_closest_supply():
-	pass
+func get_closest_supply(s_type):
+	var type = 0
+	var closest = null
+	if supplies.get_children() == []: return closest
+	
+	match s_type:
+		'WATER':
+			type = supplies.get_child(0).type.WATER
+	
+	var k_body_pos = k_body.get_global_transform().origin
+	var previous_closest = null
+	
+	for supply in supplies.get_children():
+		if supply.get_type() == type:
+			if previous_closest == null:
+				closest = supply
+				previous_closest = closest
+				continue
+			
+			var dis_prev = k_body_pos.distance_to(previous_closest.get_global_transform().origin)
+			var dis_cur = k_body_pos.distance_to(supply.get_global_transform().origin)
+			
+			if dis_cur< dis_prev:
+				previous_closest = supply
+	closest = previous_closest
+	
+	return closest
+
+#returns a supply of a given type in the player's inventory.
+#returns null if there is no supply of s_type
+func get_inventory_supply(s_type):
+	var type = 0
+	var supply_obj = preload('res://scripts/Supply.gd')
+	var final_supply = null
+	if inventory.get_children() == []: return final_supply
+	
+	match s_type:
+		'WATER':
+			type = supply_obj.type.WATER
+	
+	for item in inventory.get_children():
+		if item is supply_obj:
+			if item.supply_type == type:
+				final_supply = item
+				break
+	
+	return final_supply
+
+
+func add_inventory_item(item):
+	item.get_parent().remove_child(item)
+	inventory.add_child(item)
+
+func use_supply(supply,_timer=false):
+	#TODO: check if isn't being attacked. If so, stop everything
+	#and emmit the supply_consumed signal.
+	if not _timer:
+		consumer_timer.connect('timeout',self,'use_supply',[supply,true])
+		
+		return
+	
+	#need to change this two variables everytime a new
+	#supply is added to the game
+	var need_level = 0
+	var need_func = null
+	
+	if not is_instance_valid(supply):
+		emit_signal("supply_consumed")
+		consumer_timer.disconnect('timeout',self,'use_supply')
+		return
+	
+	match supply.supply_type:
+		supply.type.WATER:
+			need_level = get_thirsty_level()
+			need_func = funcref(self,'decrease_thirsty')
+	
+	if need_level>= 99:
+		emit_signal("supply_consumed")
+		consumer_timer.disconnect('timeout',self,'use_supply')
+		return
+	
+	if is_instance_valid(supply):
+		need_func.call_func(supply.use(10))
+	
 
 
 
