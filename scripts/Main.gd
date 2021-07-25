@@ -8,6 +8,10 @@ extends Node
 	events from the rest of the game.
 """
 
+signal input_initialized
+signal world_initialized
+signal ui_initialized
+
 onready var _world = $World
 onready var _audio = $Audio
 onready var _ui = $UI
@@ -24,23 +28,29 @@ func _ready():
 func init_world():
 	#TODO: connect signals
 	_world.init()
-
-func init_input():
-	if _world.get_level_obj() == null:
-		yield(_world,"level_loaded") #wait for level to load
+	emit_signal("world_initialized")
 	
+	yield(self,"input_initialized")
+	#input signals that connect to the world
+	_input.connect("left_mouse_pressed",_world,"select_on_level")
+	_input.connect("cancel_pressed",_world,"unselect_on_level")
+	
+	#input signals that connect to the world level
+	var lvl = _world.get_level_obj()
+	_input.connect("movement_key_pressed",lvl,'update_camera_dir')
+	
+func init_input():
 	_input.init(_ui,_world.get_level_obj().get_camera())
 	
-	#connect input signals
+	#input signals that connect to main
 	_input.connect("area_entered",self,"select_area_entered")
 	_input.connect("area_exited",self,"select_area_exited")
 	
-	_input.connect("left_mouse_pressed",_world,"select_on_level")
-	_input.connect("cancel_pressed",_world,"unselect_on_level")
-	#print(_world.get_level_obj().name)
+	emit_signal("input_initialized")
 	
 func init_ui():
 	_ui.init()
+	emit_signal("ui_initialized")
 	
 	#level signals that connect to the UI
 	var lvl = _world.get_level_obj()

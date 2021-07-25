@@ -14,6 +14,10 @@ onready var players = $Players
 onready var areas = $Areas
 onready var supplies = $Supplies
 
+const camera_speed = 10
+
+var cam_dir = Vector3.ZERO
+
 func init():
 	init_players()
 	init_supplies()
@@ -21,6 +25,13 @@ func init():
 	#TODO: init camera
 	pass
 
+#to move the camera
+func _physics_process(delta):
+	camera.translate(cam_dir * camera_speed * delta)
+	camera.transform = camera.transform.orthonormalized()
+	
+	cam_dir = Vector3.ZERO
+	
 func init_players():
 	for player in players.get_children():
 		player.init(areas,supplies)
@@ -44,6 +55,13 @@ func select_object():
 	#TODO
 	pass
 
+func update_camera_dir(keys):
+	var horizontal = keys.count('Left') * -1 + keys.count('Right')
+	var vertical = keys.count('Down') * -1 + keys.count('Up')
+	
+	cam_dir.x = horizontal
+	cam_dir.y = vertical
+	
 func unselect_creatures():
 	for player in players.get_children():
 		player.selected = false

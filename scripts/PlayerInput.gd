@@ -10,6 +10,7 @@ signal left_mouse_pressed
 signal cancel_pressed
 signal area_entered(area)
 signal area_exited(area)
+signal movement_key_pressed(keys)
 
 onready var raycast = $RayCast
 
@@ -23,9 +24,11 @@ func init(twod_screen,camera):
 	
 	set_process_input(true)
 	set_process(true)
+	
 
 #cast a ray into the game world from the mouse.
 #used for areas detection.
+#also detect continuous button presses.
 func _process(delta):
 	var to = camera.project_ray_normal(twod_screen.get_global_mouse_position()) * 1000
 	var from = camera.project_ray_origin(twod_screen.get_global_mouse_position())
@@ -42,6 +45,21 @@ func _process(delta):
 			emit_signal("area_exited",area)
 		
 		current_areas_hovered.clear()
+	
+	var movement_keys = []
+	#continuous input
+	if Input.is_action_pressed("ui_left"):
+		movement_keys.append('Left')
+	if Input.is_action_pressed("ui_right"):
+		movement_keys.append('Right')
+	if Input.is_action_pressed("ui_up"):
+		movement_keys.append('Up')
+	if Input.is_action_pressed("ui_down"):
+		movement_keys.append('Down')
+	
+	if movement_keys != []:
+		emit_signal("movement_key_pressed",movement_keys)
+	
 
 func _input(event):
 	if event.is_action_pressed("select"):
@@ -49,9 +67,7 @@ func _input(event):
 		#emit_signal("left_mouse_pressed",twod_screen.get_global_mouse_position())
 	elif event.is_action_pressed("ui_cancel"):
 		emit_signal("cancel_pressed")
-
-
-
+	
 
 
 
