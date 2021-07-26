@@ -14,9 +14,10 @@ onready var players = $Players
 onready var areas = $Areas
 onready var supplies = $Supplies
 
-const camera_speed = 10
+const camera_speed = 15
 
 var cam_dir = Vector3.ZERO
+var cam_dir_fixed = Vector3.ZERO #not reseted every frame
 
 func init():
 	init_players()
@@ -30,7 +31,13 @@ func _physics_process(delta):
 	camera.translate(cam_dir * camera_speed * delta)
 	camera.transform = camera.transform.orthonormalized()
 	
-	cam_dir = Vector3.ZERO
+	if cam_dir != Vector3.ZERO:
+		cam_dir = Vector3.ZERO
+		return
+	
+	#cam_dir_fixed will keep the dir state
+	camera.translate(cam_dir_fixed.normalized() * camera_speed * delta)
+	camera.transform = camera.transform.orthonormalized()
 	
 func init_players():
 	for player in players.get_children():
@@ -61,7 +68,14 @@ func update_camera_dir(keys):
 	
 	cam_dir.x = horizontal
 	cam_dir.y = vertical
+
+func update_camera_dir_fixed(keys):
+	var horizontal = keys.count('Left') * -1 + keys.count('Right')
+	var vertical = keys.count('Down') * -1 + keys.count('Up')
 	
+	cam_dir_fixed.x = horizontal
+	cam_dir_fixed.y = vertical
+
 func unselect_creatures():
 	for player in players.get_children():
 		player.selected = false

@@ -6,12 +6,16 @@ extends Control
 	Manage all the UI and GUI in game.
 """
 
+signal new_border_state
+
 onready var _needs_panel = $World/Info/Needs
 
 var updt_funcs = {}
+var border_state = []
 
 func init():
 	set_process(false)
+	#Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 
 #update elements of the ui in  real time
 func _process(delta):
@@ -59,13 +63,20 @@ func hide_panel(panel,updt_name = ""):
 				updt_funcs.erase(f)
 			break
 
+func _on_mouse_entered_border(extra_arg_0):
+	border_state.append(extra_arg_0)
+	emit_signal("new_border_state",border_state)
 
+func _on_mouse_exited_border(extra_arg_0):
+	border_state.remove(border_state.find(extra_arg_0))
+	emit_signal("new_border_state",border_state)
 
+func _on_mouse_entered_corner(extra_arg_0, extra_arg_1):
+	border_state.append(extra_arg_0)
+	border_state.append(extra_arg_1)
+	emit_signal("new_border_state",border_state)
 
-
-
-
-
-
-
-
+func _on_mouse_exited_corner(extra_arg_0, extra_arg_1):
+	border_state.remove(border_state.find(extra_arg_0))
+	border_state.remove(border_state.find(extra_arg_1))
+	emit_signal("new_border_state",border_state)

@@ -39,6 +39,10 @@ func init_world():
 	var lvl = _world.get_level_obj()
 	_input.connect("movement_key_pressed",lvl,'update_camera_dir')
 	
+	yield(self,"ui_initialized")
+	#ui signals that connect to the world level
+	_ui.connect("new_border_state",lvl,'update_camera_dir_fixed')
+	
 func init_input():
 	_input.init(_ui,_world.get_level_obj().get_camera())
 	
