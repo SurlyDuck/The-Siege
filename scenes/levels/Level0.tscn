@@ -43,7 +43,6 @@ __meta__ = {
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 11.789, 0.3, -11.606 )
 
 [node name="Zombies" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.362457, 0 )
 
 [node name="Zombie" parent="Zombies" instance=ExtResource( 8 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8413, 0.3, 0.458789 )

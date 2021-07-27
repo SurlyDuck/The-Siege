@@ -37,9 +37,26 @@ func init(navigation_areas):
 func _physics_process(delta):
 	if is_fsm_ready():
 		update_states_score()
+		update_state()
 	
 func update_states_score():
-	pass
+	reset_state_scores()
+	
+	states_scores['Wandering'] += 10
+	
+	
+
+func reset_state_scores():
+	for element in states_scores:
+		states_scores[element] = 0
+
+#the next zombie's state should be the one with higher score
+func update_state():
+	var max_id = states_scores.values().find(states_scores.values().max())
+	
+	if fsm.get_current_state().name != states_scores.keys()[max_id]:
+		fsm.set_new_state(states_scores.keys()[max_id])
+	
 
 func set_fsm_ready(value):
 	_fsm_ready = value

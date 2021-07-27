@@ -21,7 +21,13 @@ var animations = {
 		"Idle":"T",
 		"Walking":"T",
 		"Drinking":"DrinkingBottle"
+	},
+	
+	30:{
+		"Idle":"Seeking",
+		"Walking":"Seeking"
 	}
+	
 	
 }
 
@@ -30,7 +36,13 @@ var anim_objects = {
 		"Idle":[],
 		"Walking":[],
 		"Drinking":['Armature/Skeleton/BottleScaled']
+	},
+	
+	30:{
+		"Idle":[],
+		"Walking":[],
 	}
+	
 }
 
 func init(animation_player,id,objects_container):
