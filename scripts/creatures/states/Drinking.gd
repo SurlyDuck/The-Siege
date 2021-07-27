@@ -19,7 +19,8 @@ var has_drink_inventory = false
 var animator = null
 
 #initialize this state
-func init(k_body,nav_areas,speed,supplies,animator,inventory):
+func init(k_body,nav_areas,speed,supplies,animator,inventory,
+creatures_enum,creature_type):
 	self.inside_nav = nav_areas.get_node('InsideNavigation')
 	self.k_body = k_body
 	self.animator = animator

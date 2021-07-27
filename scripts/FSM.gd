@@ -10,8 +10,14 @@ signal initialized
 signal stopped
 signal state_changed
 
+enum CREATURE {
+	Player,
+	Zombie
+}
+
 export(NodePath) var mesh_path
 export(int) var id = 0
+export(CREATURE) var creature_type = CREATURE.Player
 
 var states = []
 var _current_state = null
@@ -48,7 +54,7 @@ func set_new_state(state):
 	
 	_current_state = get_node(state)
 	_current_state.init(k_body,nav_areas,speed,supplies,
-	$MeshAnimator,inventory)
+	$MeshAnimator,inventory,CREATURE,creature_type)
 	
 	emit_signal("state_changed")
 

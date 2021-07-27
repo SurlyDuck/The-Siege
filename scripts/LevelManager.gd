@@ -13,6 +13,7 @@ onready var camera = $Camera
 onready var players = $Players
 onready var areas = $Areas
 onready var supplies = $Supplies
+onready var zombies = $Zombies
 
 const camera_speed = 15
 
@@ -22,6 +23,7 @@ var cam_dir_fixed = Vector3.ZERO #not reseted every frame
 func init():
 	init_players()
 	init_supplies()
+	init_zombies()
 	randomize()
 	#TODO: init camera
 	pass
@@ -42,6 +44,10 @@ func _physics_process(delta):
 func init_players():
 	for player in players.get_children():
 		player.init(areas,supplies)
+		
+func init_zombies():
+	for zombie in zombies.get_children():
+		zombie.init(areas)
 
 func init_supplies():
 	for supply in supplies.get_children():
