@@ -37,11 +37,11 @@ creatures_enum,creature_type):
 	animator.play_animation('Walking')
 	
 func update(delta):
-	var i_pos = k_body.get_global_transform().origin
-	var radius = Vector3(rand_range(-10,10),0,rand_range(-10,10))
-	var n_pos = Vector3(i_pos.x*radius.x,i_pos.y,i_pos.z*radius.z)
-	
 	if target == Vector3.ZERO:
+		var i_pos = k_body.get_global_transform().origin
+		var radius = Vector3(rand_range(-10,10),0,rand_range(-10,10))
+		var n_pos = Vector3(i_pos.x*radius.x,i_pos.y,i_pos.z*radius.z)
+		
 		target = current_nav.get_closest_point(n_pos)
 		
 	if not k_body.move_to(target,current_nav):
