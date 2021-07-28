@@ -24,6 +24,7 @@ func init():
 	init_players()
 	init_supplies()
 	init_zombies()
+	init_doors()
 	randomize()
 	#TODO: init camera
 	pass
@@ -52,6 +53,12 @@ func init_zombies():
 func init_supplies():
 	for supply in supplies.get_children():
 		supply.init()
+
+func init_doors():
+	var doors = get_tree().get_nodes_in_group("Door")
+	
+	for door in doors:
+		door.init()
 
 func get_camera():
 	return camera

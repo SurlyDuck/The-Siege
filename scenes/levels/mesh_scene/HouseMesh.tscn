@@ -1,10 +1,11 @@
-[gd_scene load_steps=159 format=2]
+[gd_scene load_steps=160 format=2]
 
 [ext_resource path="res://assets/prototype/house/Column_rect.material" type="Material" id=1]
 [ext_resource path="res://assets/prototype/house/Column_material.material" type="Material" id=2]
 [ext_resource path="res://assets/prototype/house/Material.material" type="Material" id=3]
 [ext_resource path="res://assets/prototype/house/Material_001.material" type="Material" id=4]
 [ext_resource path="res://assets/prototype/house/Material_002.material" type="Material" id=5]
+[ext_resource path="res://scenes/DoorControl.tscn" type="PackedScene" id=6]
 
 [sub_resource type="SpatialMaterial" id=1]
 vertex_color_use_as_albedo = true
@@ -1690,8 +1691,10 @@ material/0 = null
 material/1 = null
 material/2 = null
 
-[node name="Door" type="MeshInstance" parent="."]
+[node name="DoorControl" parent="." instance=ExtResource( 6 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3255, 1.28663, -1.87206 )
+
+[node name="Door" type="MeshInstance" parent="DoorControl"]
 mesh = SubResource( 82 )
 material/0 = null
 
@@ -1795,8 +1798,18 @@ transform = Transform( 1.66069, 0, -0.771132, 0, 1.0741, 0, 1.71275, 0, 0.747692
 mesh = SubResource( 110 )
 material/0 = null
 
-[node name="Door2" type="MeshInstance" parent="."]
+[node name="DoorControl2" parent="." instance=ExtResource( 6 )]
 transform = Transform( -4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 11.1503, 2.32238, -25.2514 )
+opened = NodePath("Door")
+closed = NodePath("Door2")
+
+[node name="Door" type="MeshInstance" parent="DoorControl2"]
+mesh = SubResource( 112 )
+material/0 = null
+
+[node name="Door2" type="MeshInstance" parent="DoorControl2"]
+transform = Transform( -4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.757, 0, -0.754 )
+visible = false
 mesh = SubResource( 112 )
 material/0 = null
 
