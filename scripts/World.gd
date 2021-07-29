@@ -56,6 +56,7 @@ func select_on_level():
 		_level_obj.select_creature()
 		_level_obj.select_object()
 		_level_obj.select_door()
+		_level_obj.select_window()
 
 #unselect everything from the level
 func unselect_on_level():

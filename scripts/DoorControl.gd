@@ -3,7 +3,7 @@ extends Spatial
 """
 	DoorControl.gd
 	
-	Children of all doors. Open and close doors and store
+	Parent of all doors. Open and close doors and store
 	information about it.
 """
 
@@ -57,6 +57,8 @@ func is_player_hovering():
 
 func get_health():
 	return health
+
+
 
 
 

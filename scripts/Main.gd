@@ -60,6 +60,7 @@ func init_ui():
 	var lvl = _world.get_level_obj()
 	lvl.connect('player_selected',_ui,'show_player_needs_panel')
 	lvl.connect('door_selected',_ui,'show_entrance_info')
+	lvl.connect('window_selected',_ui,'show_entrance_info')
 	
 	#input signals that connect to the UI
 	_input.connect("cancel_pressed",_ui,"hide_all_panels")

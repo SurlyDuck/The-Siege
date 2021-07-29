@@ -9,6 +9,7 @@ extends Spatial
 
 signal player_selected
 signal door_selected
+signal window_selected
 
 onready var camera = $Camera
 onready var players = $Players
@@ -60,6 +61,10 @@ func init_entrances():
 	for entrance in entrances.get_children():
 		if entrance.is_in_group('Door'):
 			entrance.init()
+		elif  entrance.is_in_group('Window'):
+			entrance.init()
+		else:
+			continue
 
 func get_camera():
 	return camera
@@ -80,6 +85,13 @@ func select_door():
 	for entrance in entrances.get_children():
 		if entrance.is_in_group('Door') and entrance.is_player_hovering():
 			emit_signal("door_selected",entrance)
+			break
+
+func select_window():
+	for entrance in entrances.get_children():
+		if entrance.is_in_group('Window') and entrance.is_player_hovering():
+			emit_signal("window_selected",entrance)
+			print('falls')
 			break
 
 func update_camera_dir(keys):
