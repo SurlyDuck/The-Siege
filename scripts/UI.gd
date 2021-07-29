@@ -9,6 +9,7 @@ extends Control
 signal new_border_state
 
 onready var _needs_panel = $World/Info/Needs
+onready var _entrance_panel = $World/Info/EntranceInfo
 
 var updt_funcs = {}
 var border_state = []
@@ -28,6 +29,7 @@ func _process(delta):
 	
 
 #load a panel with all the player's needs
+#TODO: do not close when selecting multiple player
 func show_player_needs_panel(player,updt=true):
 	if updt == true and _needs_panel.is_visible():
 		hide_panel(_needs_panel,"show_player_needs_panel")
@@ -46,9 +48,37 @@ func show_player_needs_panel(player,updt=true):
 	if updt:
 		set_process(true)
 		updt_funcs[funcref(self,'show_player_needs_panel')] = [player,false]
+
+func show_entrance_info(entrance,updt=true):
+	if _entrance_panel.is_visible() and updt == true:
+		
+		if updt_funcs.values().find([entrance,false]) != -1:
+			hide_panel(_entrance_panel,'show_entrance_info')
+			return
+		else:
+			#panel is open but is a different entrance
+			hide_panel(_entrance_panel,'show_entrance_info')
 	
+	_entrance_panel.show()
+	
+	var type = ''
+	var health = str(entrance.get_health())
+	
+	if entrance.is_in_group('Door'):
+		type = 'Door'
+	else: type = 'Window'
+	
+	var n_txt = _entrance_panel.get_node("Panel/Info")
+	n_txt.clear()
+	n_txt.add_text("Type: " + type + "\n\n" + "Health: " + health + "/100")
+	
+	if updt:
+		set_process(true)
+		updt_funcs[funcref(self,'show_entrance_info')] = [entrance,false]
+
 func hide_all_panels():
 	_needs_panel.hide()
+	_entrance_panel.hide()
 	updt_funcs.clear()
 
 #hide a panel and stop updating it if updt_name != ""

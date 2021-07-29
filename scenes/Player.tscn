@@ -29,7 +29,6 @@ shape = ExtResource( 8 )
 [node name="CollisionShape" type="CollisionShape" parent="AreaSelect"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58063, 0 )
 shape = SubResource( 1 )
-disabled = true
 
 [node name="FSM" parent="." instance=ExtResource( 3 )]
 mesh_path = NodePath("../Chuck3")

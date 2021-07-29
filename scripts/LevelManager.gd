@@ -8,12 +8,14 @@ extends Spatial
 """
 
 signal player_selected
+signal door_selected
 
 onready var camera = $Camera
 onready var players = $Players
 onready var areas = $Areas
 onready var supplies = $Supplies
 onready var zombies = $Zombies
+onready var entrances = $Entrances
 
 const camera_speed = 15
 
@@ -24,7 +26,7 @@ func init():
 	init_players()
 	init_supplies()
 	init_zombies()
-	init_doors()
+	init_entrances()
 	randomize()
 	#TODO: init camera
 	pass
@@ -54,11 +56,10 @@ func init_supplies():
 	for supply in supplies.get_children():
 		supply.init()
 
-func init_doors():
-	var doors = get_tree().get_nodes_in_group("Door")
-	
-	for door in doors:
-		door.init()
+func init_entrances():
+	for entrance in entrances.get_children():
+		if entrance.is_in_group('Door'):
+			entrance.init()
 
 func get_camera():
 	return camera
@@ -74,6 +75,12 @@ func select_creature():
 func select_object():
 	#TODO
 	pass
+
+func select_door():
+	for entrance in entrances.get_children():
+		if entrance.is_in_group('Door') and entrance.is_player_hovering():
+			emit_signal("door_selected",entrance)
+			break
 
 func update_camera_dir(keys):
 	var horizontal = keys.count('Left') * -1 + keys.count('Right')
