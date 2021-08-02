@@ -21,7 +21,7 @@ var current_nav
 var animator
 
 func init(k_body,nav_areas,speed,supplies,animator,inventory,
-creatures_enum,creature_type):
+creatures_enum,creature_type,entrances):
 	self.k_body = k_body
 	self.nav_areas = nav_areas
 	self.speed = speed
@@ -46,11 +46,12 @@ func update(delta):
 		
 	if not k_body.move_to(target,current_nav):
 		target = Vector3.ZERO
-
+	
 func is_state_busy():
 	return busy
 
 func exit():
 	target = Vector3.ZERO
+	k_body.reset_path()
 	path = []
 	busy = false

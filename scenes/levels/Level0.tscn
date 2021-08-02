@@ -46,61 +46,67 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 11.789, 0.3, -11.606 )
 [node name="Zombies" type="Spatial" parent="."]
 
 [node name="Zombie" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8413, 0.3, 0.458789 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -9.15644, 0.3, 5.70849 )
 
 [node name="Zombie2" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 17.8823, 0.3, 0.458789 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -9.15644, 0.3, 12.9923 )
 
 [node name="Zombie3" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.13, 0, -1.801 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9374, 0.3, 12.9923 )
 
 [node name="Zombie4" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 7.88091, 0, -1.801 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65149, 0.3, 8.18548 )
 
 [node name="Zombie5" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.34205, 0, -1.801 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6895, 0.3, 8.18548 )
 
 [node name="Zombie6" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66875, 0, -1.801 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 24.2958, 0.3, 8.18548 )
 
 [node name="Zombie7" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -6.29553, 0, -1.801 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8182, 0.3, 8.18548 )
 
 [node name="Zombie8" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -6.29553, 0, -18.7352 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8182, 0.3, 12.3681 )
 
 [node name="Zombie9" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -6.29553, 0, -31.0428 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5949, 0.3, -31.5117 )
 
 [node name="Zombie10" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 8.38457, 0, -31.0428 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6196, 0.3, -19.8066 )
 
 [node name="Zombie11" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 17.77, 0, -31.0428 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6196, 0.3, -35.2308 )
 
 [node name="Zombie12" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 17.77, 0, -35.1523 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2531, 0.3, -35.2308 )
 
 [node name="Zombie13" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4887, 0, -35.1523 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2531, 0.3, -31.0556 )
 
 [node name="Zombie14" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.77395, 0, -35.1523 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5591, 0.3, -31.0556 )
 
 [node name="Zombie15" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7074, 0, -35.1523 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -5.21256, 0.3, -16.9787 )
 
 [node name="Zombie16" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0034, 0, -35.1523 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4162, 0.3, -16.9787 )
 
 [node name="Zombie17" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8321, 0, -35.1523 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4162, 0.3, -5.70865 )
 
 [node name="Zombie18" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8321, 0, -18.1443 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -5.46861, 0.3, -5.70865 )
 
 [node name="Zombie19" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8321, 0, -11.6133 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -5.46861, 0.3, -37.6733 )
+
+[node name="Zombie20" parent="Zombies" instance=ExtResource( 8 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.38375, 0.3, -37.6733 )
+
+[node name="Zombie21" parent="Zombies" instance=ExtResource( 8 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 7.79431, 0.3, -32.9519 )
 
 [node name="DebugEnv" type="WorldEnvironment" parent="."]
 process_priority = -1

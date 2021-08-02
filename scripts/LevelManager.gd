@@ -51,7 +51,7 @@ func init_players():
 		
 func init_zombies():
 	for zombie in zombies.get_children():
-		zombie.init(areas)
+		zombie.init(areas,entrances)
 
 func init_supplies():
 	for supply in supplies.get_children():
@@ -91,7 +91,6 @@ func select_window():
 	for entrance in entrances.get_children():
 		if entrance.is_in_group('Window') and entrance.is_player_hovering():
 			emit_signal("window_selected",entrance)
-			print('falls')
 			break
 
 func update_camera_dir(keys):

@@ -12,7 +12,9 @@ signal spawned
 #each state and their base score
 var states_scores = {
 	"Idle":0,
-	"Wandering":0
+	"Wandering":0,
+	"Breaking":0,
+	"Dead":0
 }
 
 export(int) var zombie_id = 30
@@ -22,17 +24,21 @@ export(bool) var selectable = false
 onready var fsm = $FSM
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
+var entrances = []
 
-func init(navigation_areas):
+const _entrance_distance_threshold = 10
+
+func init(navigation_areas,entrances):
 	initialize(100,move_speed,self)
 	self.navigation_areas = navigation_areas
+	self.entrances = entrances.get_children()
 	
 	#fsm
 	fsm.connect('initialized',self,'set_fsm_ready',[true])
 	fsm.connect('stopped',self,'set_fsm_ready',[false])
 	
 	#k_body,nav_areas,speed,supplies,inventory
-	fsm.init(self,navigation_areas,speed,null,null)
+	fsm.init(self,navigation_areas,speed,null,null,self.entrances)
 
 func _physics_process(delta):
 	if is_fsm_ready():
@@ -41,11 +47,13 @@ func _physics_process(delta):
 	
 func update_states_score():
 	reset_state_scores()
+	if health <= 0: states_scores["Dead"] = 1000
 	
 	states_scores['Wandering'] += 10
 	
+	if _is_close_to_entrance():
+		states_scores['Breaking'] += 11
 	
-
 func reset_state_scores():
 	for element in states_scores:
 		states_scores[element] = 0
@@ -63,6 +71,21 @@ func set_fsm_ready(value):
 
 func is_fsm_ready():
 	return _fsm_ready
+
+#return true if is close to any entrance
+func _is_close_to_entrance():
+	var i_pos = self.global_transform.origin
+	
+	for entrance in entrances:
+		if not entrance.is_external(): continue
+		
+		var dis = entrance.get_global_transform().origin.distance_to(i_pos)
+		if dis < _entrance_distance_threshold:
+			return true
+	
+	return false
+
+
 
 
 

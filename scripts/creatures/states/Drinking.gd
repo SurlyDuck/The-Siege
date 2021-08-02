@@ -20,7 +20,7 @@ var animator = null
 
 #initialize this state
 func init(k_body,nav_areas,speed,supplies,animator,inventory,
-creatures_enum,creature_type):
+creatures_enum,creature_type,entrances):
 	self.inside_nav = nav_areas.get_node('InsideNavigation')
 	self.k_body = k_body
 	self.animator = animator

@@ -10,6 +10,7 @@ extends Spatial
 export(int) var health = 100
 export(NodePath) var opened
 export(NodePath) var closed
+export(bool) var external = true
 
 onready var door_area = $DoorArea
 
@@ -58,7 +59,8 @@ func is_player_hovering():
 func get_health():
 	return health
 
-
+func is_external():
+	return external
 
 
 

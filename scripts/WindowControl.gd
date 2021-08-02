@@ -8,6 +8,7 @@ extends Spatial
 """
 
 export(int) var health = 100
+export(bool) var external = true
 
 onready var window_area = $WindowArea
 onready var window_obj = get_child(1)
@@ -39,3 +40,6 @@ func is_player_hovering():
 
 func get_health():
 	return health
+
+func is_external():
+	return external

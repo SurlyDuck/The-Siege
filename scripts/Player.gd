@@ -52,7 +52,7 @@ func init(nav_areas,supplies):
 	fsm.connect("initialized",self,"set_fsm_ready",[true])
 	fsm.connect("stopped",self,"set_fsm_ready",[false])
 	
-	fsm.init(self,navigation_areas,speed,supplies,inventory)
+	fsm.init(self,navigation_areas,speed,supplies,inventory,null)
 	
 	#init needs system
 	needs.init()

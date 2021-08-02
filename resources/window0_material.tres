@@ -2,10 +2,10 @@
 
 [ext_resource path="res://resources/shaders/outline.shader" type="Shader" id=1]
 
-[sub_resource type="ShaderMaterial" id=32]
+[sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 1 )
 shader_param/thickness = 0.0
 shader_param/outline_color = Color( 1, 1, 1, 1 )
 
 [resource]
-next_pass = SubResource( 32 )
+next_pass = SubResource( 1 )

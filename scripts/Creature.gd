@@ -51,15 +51,14 @@ func hide_objects_mesh(mesh):
 #move kbody to a given position using a navigation node.
 #returns false when is already too close to the position.
 #returns true if can move.
-func move_to(to,nav):
+func move_to(to,nav,threshold=0.5):
 	var navigation_area = nav
 	
 	var i_pos = k_body.get_global_transform().origin
 	var n_pos = to
 	
-	if i_pos.distance_to(n_pos) <= 0.5:
-		_path = []
-		_target = Vector3.ZERO
+	if i_pos.distance_to(n_pos) <= threshold:
+		reset_path()
 		return false
 	
 	if _target == Vector3.ZERO:
@@ -70,13 +69,16 @@ func move_to(to,nav):
 	k_body.look_at(i_pos+dir.normalized(),Vector3.UP)
 	k_body.move_and_slide(dir.normalized() * speed)
 	
-	if _target.distance_to(i_pos) < 0.5:
+	if _target.distance_to(i_pos) < threshold:
 		_target = Vector3.ZERO
-	if _path[1].distance_to(i_pos) < 0.5:
+	if _path[1].distance_to(i_pos) < threshold:
 		_path.remove(1)
 	
 	return true
 	
+func reset_path():
+	_path = []
+	_target = Vector3.ZERO
 
 func exit():
 	pass

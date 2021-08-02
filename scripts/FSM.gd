@@ -26,14 +26,16 @@ var nav_areas = null
 var speed = 0
 var supplies = null
 var inventory = null
+var entrances = []
 
-func init(k_body,nav_areas,speed,supplies,inventory):
+func init(k_body,nav_areas,speed,supplies,inventory,entrances):
 	states = get_children()
 	self.k_body = k_body
 	self.nav_areas = nav_areas
 	self.speed = speed
 	self.supplies = supplies
 	self.inventory = inventory
+	self.entrances = entrances
 	
 	$MeshAnimator.init(get_node(str(mesh_path) + '/AnimationPlayer'),id,
 	get_node(str(mesh_path)))
@@ -54,7 +56,7 @@ func set_new_state(state):
 	
 	_current_state = get_node(state)
 	_current_state.init(k_body,nav_areas,speed,supplies,
-	$MeshAnimator,inventory,CREATURE,creature_type)
+	$MeshAnimator,inventory,CREATURE,creature_type,entrances)
 	
 	emit_signal("state_changed")
 
