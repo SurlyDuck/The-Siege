@@ -23,10 +23,10 @@ surfaces/0 = {
 "vertex_count": 1064
 }
 
-[sub_resource type="SpatialMaterial" id=31]
+[sub_resource type="SpatialMaterial" id=3]
 vertex_color_use_as_albedo = true
 
-[sub_resource type="ArrayMesh" id=32]
+[sub_resource type="ArrayMesh" id=4]
 resource_name = "Cube004"
 surfaces/0 = {
 "aabb": AABB( -1, -1.46618, 0.359568, 2, 2.46619, 0.187494 ),
@@ -35,7 +35,7 @@ surfaces/0 = {
 "blend_shape_data": [  ],
 "format": 97559,
 "index_count": 324,
-"material": SubResource( 31 ),
+"material": SubResource( 3 ),
 "primitive": 4,
 "skeleton_aabb": [  ],
 "vertex_count": 198
@@ -270,7 +270,7 @@ surfaces/0 = {
 
 [node name="DoorControl5" parent="." instance=ExtResource( 2 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2602, 1.93398, -1.33209 )
-health = 50
+door_health = 50.5
 opened = NodePath("Door2")
 closed = NodePath("Door3")
 
@@ -290,7 +290,7 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 7.90229, 3.01281, -3.35916 )
 
 [node name="Window" type="MeshInstance" parent="WindowControl"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.530354 )
-mesh = SubResource( 32 )
+mesh = SubResource( 4 )
 material/0 = ExtResource( 4 )
 
 [node name="WindowControl10" parent="." instance=ExtResource( 3 )]
@@ -329,7 +329,7 @@ material/0 = ExtResource( 1 )
 transform = Transform( -4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 11.1503, 2.32238, -25.2514 )
 opened = NodePath("Door")
 closed = NodePath("Door2")
-external = false
+external_door = false
 
 [node name="Door" type="MeshInstance" parent="DoorControl2"]
 mesh = SubResource( 12 )
@@ -359,7 +359,7 @@ material/0 = ExtResource( 4 )
 transform = Transform( -4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 17.18, 2.32238, -19.861 )
 opened = NodePath("Door3")
 closed = NodePath("Door4")
-external = false
+external_door = false
 
 [node name="Door3" type="MeshInstance" parent="DoorControl3"]
 mesh = SubResource( 18 )
@@ -382,7 +382,7 @@ material/0 = ExtResource( 4 )
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 24.8685, 2.32551, -10.2325 )
 opened = NodePath("Door")
 closed = NodePath("Door2")
-external = false
+external_door = false
 
 [node name="Door" type="MeshInstance" parent="DoorControl4"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.405767, -1.03888, -0.728921 )

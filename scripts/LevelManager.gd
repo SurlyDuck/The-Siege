@@ -40,7 +40,7 @@ func _physics_process(delta):
 	if cam_dir != Vector3.ZERO:
 		cam_dir = Vector3.ZERO
 		return
-	
+		
 	#cam_dir_fixed will keep the dir state
 	camera.translate(cam_dir_fixed.normalized() * camera_speed * delta)
 	camera.transform = camera.transform.orthonormalized()

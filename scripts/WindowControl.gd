@@ -1,4 +1,4 @@
-extends Spatial
+extends "res://scripts/Entrance.gd"
 
 """
 	WindowControl.gd
@@ -7,15 +7,16 @@ extends Spatial
 	Close and open windows and store information about it.
 """
 
-export(int) var health = 100
-export(bool) var external = true
+export(int) var window_health = 100
+export(bool) var external_window = true
 
 onready var window_area = $WindowArea
 onready var window_obj = get_child(1)
 
-var p_hovering = false setget , is_player_hovering
-
 func init():
+	health = window_health
+	external = external_window
+	
 	window_area.connect("mouse_entered",self,'_on_mouse_entered')
 	window_area.connect("mouse_exited",self,'_on_mouse_exited')
 
@@ -35,11 +36,3 @@ func _on_mouse_exited():
 	
 	p_hovering = false
 
-func is_player_hovering():
-	return p_hovering
-
-func get_health():
-	return health
-
-func is_external():
-	return external

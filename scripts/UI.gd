@@ -18,7 +18,7 @@ func init():
 	set_process(false)
 	#Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 
-#update elements of the ui in  real time
+#update elements of the ui in real time
 func _process(delta):
 	if updt_funcs.empty():
 		set_process(false)
@@ -26,6 +26,11 @@ func _process(delta):
 		
 	for f in updt_funcs.keys():
 		f.call_funcv(updt_funcs[f])
+	
+#debug ui elements
+func _physics_process(delta):
+	if Globals.debug_mode:
+		update_fps()
 	
 
 #load a panel with all the player's needs
@@ -92,6 +97,9 @@ func hide_panel(panel,updt_name = ""):
 			if f.get_function() == updt_name:
 				updt_funcs.erase(f)
 			break
+
+func update_fps():
+	$World/Info/Debug/FPS.text = 'FPS: ' + str(Performance.get_monitor(Performance.TIME_FPS))
 
 func _on_mouse_entered_border(extra_arg_0):
 	border_state.append(extra_arg_0)

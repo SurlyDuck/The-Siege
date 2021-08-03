@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=2]
+[gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://scenes/levels/mesh_scene/HouseMesh.tscn" type="PackedScene" id=1]
 [ext_resource path="res://resources/env1.tres" type="Environment" id=2]
@@ -20,6 +20,8 @@ agent/radius = 1.0
 [sub_resource type="NavigationMesh" id=2]
 vertices = PoolVector3Array( -12.0237, 0.66053, -24.731, -1.82374, 0.66053, -24.731, -1.82374, 0.66053, -26.831, -12.0237, 0.66053, -31.631, -2.12374, 0.66053, -38.531, -12.0237, 0.66053, -38.531, -12.0237, 0.66053, -31.631, -1.82374, 0.66053, -26.831, 26.3763, 0.66053, -27.431, 26.6763, 0.66053, -25.331, 32.9763, 0.66053, -25.631, 32.9763, 0.66053, -32.231, 12.2763, 0.66053, -27.431, 19.1763, 0.66053, -27.431, 15.2763, 0.66053, -38.531, 32.9763, 0.66053, -32.231, 32.9763, 0.66053, -38.531, 23.9763, 0.66053, -38.531, -2.12374, 0.66053, -38.531, -1.82374, 0.66053, -26.831, -1.52374, 0.66053, -27.431, 26.3763, 0.66053, -27.431, 32.9763, 0.66053, -32.231, 23.9763, 0.66053, -38.531, 15.2763, 0.66053, -38.531, 19.1763, 0.66053, -27.431, 12.2763, 0.66053, -27.431, 15.2763, 0.66053, -38.531, 6.57626, 0.66053, -38.531, 5.37626, 0.66053, -27.431, 5.37626, 0.66053, -27.431, 6.57626, 0.66053, -38.531, -2.12374, 0.66053, -38.531, -1.52374, 0.66053, -27.431, 26.6763, 0.66053, 1.669, 32.9763, 0.66053, 1.969, 32.9763, 0.66053, -4.931, 26.6763, 0.66053, -5.231, 26.6763, 0.66053, -18.731, 26.6763, 0.66053, -11.831, 32.9763, 0.66053, -11.831, 32.9763, 0.66053, -18.731, 26.6763, 0.66053, -5.231, 32.9763, 0.66053, -4.931, 32.9763, 0.66053, -11.831, 26.6763, 0.66053, -11.831, 26.6763, 0.66053, -25.331, 26.6763, 0.66053, -18.731, 32.9763, 0.66053, -18.731, 32.9763, 0.66053, -25.631, -12.0237, 0.66053, -5.531, -1.82374, 0.66053, -5.531, -1.82374, 0.66053, -15.131, -12.0237, 0.66053, -15.131, -12.0237, 0.66053, -24.731, -12.0237, 0.66053, -15.131, -1.82374, 0.66053, -15.131, -1.82374, 0.66053, -24.731, -1.52374, 0.66053, -2.831, -1.82374, 0.66053, -5.531, -12.0237, 0.66053, -5.531, 9.87626, 0.66053, 15.169, 9.87626, 0.66053, 3.769, 8.97626, 0.66053, 3.469, 8.97626, 0.66053, 3.469, 8.97626, 0.66053, -2.831, -1.52374, 0.66053, -2.831, -1.52374, 0.66053, -2.831, -12.0237, 0.66053, -5.531, -12.0237, 0.66053, 4.669, -1.22374, 0.66053, 15.169, 9.87626, 0.66053, 15.169, 8.97626, 0.66053, 3.469, -12.0237, 0.66053, 4.669, -12.0237, 0.66053, 15.169, -1.22374, 0.66053, 15.169, 21.5763, 0.86053, 2.869, 21.5763, 0.86053, -0.131001, 17.6763, 0.86053, -0.131001, 17.6763, 0.86053, 3.169, 17.0763, 0.86053, 3.469, 17.0763, 0.66053, 15.169, 22.4763, 0.66053, 15.169, 22.4763, 0.66053, 3.769, 21.5763, 0.86053, 2.869, 17.6763, 0.86053, 3.169, 24.5763, 0.86053, -0.131001, 23.3763, 0.86053, -0.131001, 23.3763, 0.86053, 3.469, 24.8763, 0.66053, 3.769, 32.9763, 0.66053, 8.569, 26.6763, 0.66053, 3.469, 24.8763, 0.66053, 3.769, 24.8763, 0.66053, 3.769, 23.3763, 0.86053, 3.469, 22.4763, 0.66053, 3.769, 22.4763, 0.66053, 15.169, 32.9763, 0.66053, 15.169, 32.9763, 0.66053, 8.569, 32.9763, 0.66053, 1.969, 26.6763, 0.66053, 1.669, 26.6763, 0.66053, 3.469, 32.9763, 0.66053, 8.569, 16.1763, 0.86053, 3.169, 16.1763, 0.86053, 0.169003, 11.0763, 0.86053, 0.169003, 11.0763, 0.86053, 3.469, 17.0763, 0.86053, 3.469, 16.1763, 0.86053, 3.169, 11.0763, 0.86053, 3.469, 9.87626, 0.66053, 3.769, 9.87626, 0.66053, 15.169, 17.0763, 0.66053, 15.169 )
 polygons = [ PoolIntArray( 1, 0, 2 ), PoolIntArray( 2, 0, 3 ), PoolIntArray( 5, 4, 6 ), PoolIntArray( 6, 4, 7 ), PoolIntArray( 9, 8, 10 ), PoolIntArray( 10, 8, 11 ), PoolIntArray( 14, 13, 12 ), PoolIntArray( 17, 16, 15 ), PoolIntArray( 20, 19, 18 ), PoolIntArray( 21, 25, 22 ), PoolIntArray( 22, 25, 23 ), PoolIntArray( 23, 25, 24 ), PoolIntArray( 29, 28, 26 ), PoolIntArray( 26, 28, 27 ), PoolIntArray( 33, 32, 30 ), PoolIntArray( 30, 32, 31 ), PoolIntArray( 37, 36, 34 ), PoolIntArray( 34, 36, 35 ), PoolIntArray( 41, 40, 38 ), PoolIntArray( 38, 40, 39 ), PoolIntArray( 45, 44, 42 ), PoolIntArray( 42, 44, 43 ), PoolIntArray( 47, 46, 48 ), PoolIntArray( 48, 46, 49 ), PoolIntArray( 53, 52, 50 ), PoolIntArray( 50, 52, 51 ), PoolIntArray( 57, 56, 54 ), PoolIntArray( 54, 56, 55 ), PoolIntArray( 60, 59, 58 ), PoolIntArray( 63, 62, 61 ), PoolIntArray( 66, 65, 64 ), PoolIntArray( 68, 67, 69 ), PoolIntArray( 69, 67, 70 ), PoolIntArray( 70, 67, 72 ), PoolIntArray( 70, 72, 71 ), PoolIntArray( 75, 74, 73 ), PoolIntArray( 77, 76, 78 ), PoolIntArray( 78, 76, 79 ), PoolIntArray( 85, 84, 80 ), PoolIntArray( 80, 84, 83 ), PoolIntArray( 80, 83, 82 ), PoolIntArray( 80, 82, 81 ), PoolIntArray( 87, 86, 88 ), PoolIntArray( 88, 86, 89 ), PoolIntArray( 90, 92, 91 ), PoolIntArray( 94, 93, 95 ), PoolIntArray( 95, 93, 98 ), PoolIntArray( 95, 98, 97 ), PoolIntArray( 95, 97, 96 ), PoolIntArray( 100, 99, 101 ), PoolIntArray( 101, 99, 102 ), PoolIntArray( 104, 103, 105 ), PoolIntArray( 105, 103, 106 ), PoolIntArray( 108, 107, 109 ), PoolIntArray( 109, 107, 110 ), PoolIntArray( 110, 107, 111 ), PoolIntArray( 111, 107, 112 ) ]
+
+[sub_resource type="CylinderMesh" id=3]
 
 [node name="Level0" type="Spatial"]
 script = ExtResource( 4 )
@@ -49,72 +51,68 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 11.789, 0.3, -11.606 )
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -9.15644, 0.3, 5.70849 )
 
 [node name="Zombie2" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -9.15644, 0.3, 12.9923 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.194785, 0.3, 5.70849 )
 
 [node name="Zombie3" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9374, 0.3, 12.9923 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.194785, 0.3, 11.2947 )
 
 [node name="Zombie4" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65149, 0.3, 8.18548 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 9.80521, 0.3, 11.2947 )
 
 [node name="Zombie5" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6895, 0.3, 8.18548 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 9.80521, 0.3, 5.29467 )
 
 [node name="Zombie6" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 24.2958, 0.3, 8.18548 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -6.31879, 0.3, 5.29467 )
 
 [node name="Zombie7" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8182, 0.3, 8.18548 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -6.31879, 0.3, -26.4313 )
 
 [node name="Zombie8" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8182, 0.3, 12.3681 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -6.31879, 0.3, -14.844 )
 
 [node name="Zombie9" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5949, 0.3, -31.5117 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -11.1884, 0.3, -14.844 )
 
 [node name="Zombie10" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6196, 0.3, -19.8066 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -11.1884, 0.3, -8.76856 )
 
 [node name="Zombie11" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6196, 0.3, -35.2308 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.16465, 0.3, -8.76856 )
 
 [node name="Zombie12" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2531, 0.3, -35.2308 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 32.5336, 0, -12.8594 )
 
 [node name="Zombie13" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2531, 0.3, -31.0556 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 27.4075, 0, 10.1329 )
 
 [node name="Zombie14" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5591, 0.3, -31.0556 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 27.4075, 0, -20.0747 )
 
 [node name="Zombie15" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -5.21256, 0.3, -16.9787 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 27.4075, 0, -37.462 )
 
 [node name="Zombie16" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4162, 0.3, -16.9787 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8716, 0, -31.677 )
 
 [node name="Zombie17" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4162, 0.3, -5.70865 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 23.0439, 0, -31.677 )
 
 [node name="Zombie18" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -5.46861, 0.3, -5.70865 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 5.84742, 0, -31.677 )
 
 [node name="Zombie19" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -5.46861, 0.3, -37.6733 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 5.84742, 0, -36.7907 )
 
 [node name="Zombie20" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.38375, 0.3, -37.6733 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.02814, 0, -36.7907 )
 
 [node name="Zombie21" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 7.79431, 0.3, -32.9519 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.02814, 0, -36.7907 )
 
 [node name="DebugEnv" type="WorldEnvironment" parent="."]
 process_priority = -1
 environment = ExtResource( 2 )
-
-[node name="Camera" parent="." instance=ExtResource( 5 )]
-transform = Transform( 0.685921, -0.324013, 0.651558, 0, 0.895396, 0.445271, -0.727676, -0.305421, 0.614171, 32.5159, 15.2314, 6.96643 )
-size = 30.0
 
 [node name="Areas" type="Spatial" parent="."]
 __meta__ = {
@@ -153,3 +151,28 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 11.762, 0.479645, -21.5328 )
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 8.77969, 0.479645, -15.8007 )
 
 [node name="Entrances" parent="." instance=ExtResource( 10 )]
+
+[node name="MeshInstance" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8707, 0.959259, -37.7889 )
+mesh = SubResource( 3 )
+material/0 = null
+
+[node name="MeshInstance2" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8707, 0.959259, 14.612 )
+mesh = SubResource( 3 )
+material/0 = null
+
+[node name="MeshInstance3" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 32.1481, 0.959259, 13.4793 )
+mesh = SubResource( 3 )
+material/0 = null
+
+[node name="MeshInstance4" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 32.1481, 0.959259, -37.7096 )
+mesh = SubResource( 3 )
+material/0 = null
+
+[node name="Camera" parent="." instance=ExtResource( 5 )]
+transform = Transform( 0.685921, -0.324013, 0.651558, 0, 0.895396, 0.445271, -0.727676, -0.305421, 0.614171, 43.4578, 23.4969, 13.9946 )
+size = 30.0
+far = 150.0

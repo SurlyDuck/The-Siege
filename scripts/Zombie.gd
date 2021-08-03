@@ -19,6 +19,7 @@ var states_scores = {
 
 export(int) var zombie_id = 30
 export(int) var move_speed = 5
+export(float) var entrance_damage = 0.1
 export(bool) var selectable = false
 
 onready var fsm = $FSM
@@ -39,6 +40,7 @@ func init(navigation_areas,entrances):
 	
 	#k_body,nav_areas,speed,supplies,inventory
 	fsm.init(self,navigation_areas,speed,null,null,self.entrances)
+	
 
 func _physics_process(delta):
 	if is_fsm_ready():
@@ -85,7 +87,8 @@ func _is_close_to_entrance():
 	
 	return false
 
-
+func do_damage_to_entrance(entrance):
+	entrance.set_health(entrance.get_health()-entrance_damage)
 
 
 

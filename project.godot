@@ -18,6 +18,10 @@ config/name="The Siege"
 run/main_scene="res://scenes/Main.tscn"
 config/icon="res://icon.png"
 
+[autoload]
+
+Globals="*res://scripts/singletons/globals.gd"
+
 [debug]
 
 gdscript/warnings/unassigned_variable=false

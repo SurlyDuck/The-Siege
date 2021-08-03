@@ -1,4 +1,4 @@
-extends Spatial
+extends "res://scripts/Entrance.gd"
 
 """
 	DoorControl.gd
@@ -7,16 +7,17 @@ extends Spatial
 	information about it.
 """
 
-export(int) var health = 100
+export(float) var door_health = 100
 export(NodePath) var opened
 export(NodePath) var closed
-export(bool) var external = true
+export(bool) var external_door = true
 
 onready var door_area = $DoorArea
 
-var p_hovering = false setget , is_player_hovering
-
 func init():
+	health = door_health
+	external = external_door
+	
 	opened = get_node(opened)
 	closed = get_node(closed)
 	
@@ -53,14 +54,8 @@ func _on_mouse_exited():
 	
 	p_hovering = false
 	
-func is_player_hovering():
-	return p_hovering
 
-func get_health():
-	return health
 
-func is_external():
-	return external
 
 
 

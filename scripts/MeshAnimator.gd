@@ -9,10 +9,13 @@ extends Node
 
 signal animation_finished
 signal animation_started
+signal special_frame
 
 var id = 0
 var animation_player
 var objects_container
+var current_frame = -1
+var _special_frame = -1 setget set_special_frame
 
 var active_objects = []
 
@@ -25,7 +28,8 @@ var animations = {
 	
 	30:{
 		"Idle":"Seeking",
-		"Walking":"Seeking"
+		"Walking":"Seeking",
+		"Breaking":"Breaking"
 	}
 	
 	
@@ -41,6 +45,7 @@ var anim_objects = {
 	30:{
 		"Idle":[],
 		"Walking":[],
+		"Breaking":[]
 	}
 	
 }
@@ -49,7 +54,17 @@ func init(animation_player,id,objects_container):
 	self.animation_player = animation_player
 	self.id = id
 	self.objects_container = objects_container
+
+#process current animation frame and detects special frames.
+func _process(delta):
+	if animation_player == null: return
+	if animation_player.get_current_animation() == '': return
 	
+	current_frame = animation_player.get_current_animation_position()
+	
+	if _special_frame != -1 and current_frame >= _special_frame:
+		emit_signal("special_frame")
+
 func play_animation(anim,loop=true):
 	var anim_name = animations[id][anim]
 	animation_player.play(anim_name)
@@ -72,19 +87,16 @@ func play_animation(anim,loop=true):
 
 func get_current_animation():
 	var anim_name = animation_player.get_current_animation()
-	
+
 	for anim in animations[id].keys():
 		if animations[id][anim] == anim_name:
 			return anim
 
+func get_current_animation_frame():
+	return current_frame
 
+func set_special_frame(value):
+	_special_frame = value
 
-
-
-
-
-
-
-
-
-
+func reset_special_frame():
+	_special_frame = -1
