@@ -57,12 +57,11 @@ func init(nav_areas,supplies):
 	#init needs system
 	needs.init()
 	
-	
 func _physics_process(delta):
 	if is_fsm_ready():
 		update_state_score()
 		update_state()
-
+		
 #load outline for all playable characters
 func load_outline():
 	var out_path = 'res://resources/char_materials_path/' + str(player_id) + '.txt'

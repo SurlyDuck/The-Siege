@@ -14,6 +14,7 @@ var states_scores = {
 	"Idle":0,
 	"Wandering":0,
 	"Breaking":0,
+	"Entering":0,
 	"Dead":0
 }
 
@@ -26,6 +27,7 @@ onready var fsm = $FSM
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
 var entrances = []
+var last_damaged_entrance = null
 
 const _entrance_distance_threshold = 10
 
@@ -55,6 +57,10 @@ func update_states_score():
 	
 	if _is_close_to_entrance():
 		states_scores['Breaking'] += 11
+	
+	if not is_inside() and is_damaged_entrance_broken():
+		states_scores['Entering'] += 12
+		pass
 	
 func reset_state_scores():
 	for element in states_scores:
@@ -87,10 +93,14 @@ func _is_close_to_entrance():
 	
 	return false
 
+func is_damaged_entrance_broken():
+	if last_damaged_entrance == null: return false
+	return last_damaged_entrance.is_broken()
+
 func do_damage_to_entrance(entrance):
 	entrance.set_health(entrance.get_health()-entrance_damage)
-
-
+	
+	last_damaged_entrance = entrance
 
 
 

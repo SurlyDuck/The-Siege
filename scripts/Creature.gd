@@ -17,6 +17,7 @@ var speed = 100
 var id = 0
 var p_hovering = false setget , is_player_hovering
 var _selectable = true setget , is_selectable
+var inside = false setget set_inside, is_inside
 var selected = false
 var k_body
 
@@ -79,6 +80,12 @@ func move_to(to,nav,threshold=0.5):
 func reset_path():
 	_path = []
 	_target = Vector3.ZERO
+
+func set_inside(value):
+	inside = value
+
+func is_inside():
+	return inside
 
 func exit():
 	pass

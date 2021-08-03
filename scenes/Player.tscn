@@ -15,6 +15,8 @@ extents = Vector3( 0.740006, 1.583, 0.442702 )
 [node name="KinematicBody" type="KinematicBody" groups=[
 "Playable",
 ]]
+collision_layer = 3
+collision_mask = 3
 script = ExtResource( 2 )
 
 [node name="Chuck3" parent="." instance=ExtResource( 1 )]

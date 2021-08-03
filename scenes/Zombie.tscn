@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://scenes/mesh_scenes/zombie_mesh.tscn" type="PackedScene" id=1]
 [ext_resource path="res://resources/creature_collision0.tres" type="Shape" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://scripts/creatures/states/Idle.gd" type="Script" id=5]
 [ext_resource path="res://scripts/creatures/states/Wandering.gd" type="Script" id=6]
 [ext_resource path="res://scripts/creatures/states/Breaking.gd" type="Script" id=7]
+[ext_resource path="res://scripts/creatures/states/Entering.gd" type="Script" id=8]
 
 [node name="Zombie" type="KinematicBody" groups=[
 "NPC",
@@ -28,6 +29,16 @@ __meta__ = {
 "_editor_description_": ""
 }
 
+[node name="ZombieDetectionArea" type="Area" parent="."]
+
+[node name="CollisionShape2" type="CollisionShape" parent="ZombieDetectionArea"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.50928, 0 )
+shape = ExtResource( 2 )
+disabled = true
+__meta__ = {
+"_editor_description_": ""
+}
+
 [node name="FSM" parent="." instance=ExtResource( 4 )]
 mesh_path = NodePath("../Mesh")
 id = 30
@@ -42,4 +53,5 @@ script = ExtResource( 6 )
 [node name="Breaking" type="Node" parent="FSM"]
 script = ExtResource( 7 )
 
-[node name="DamageTimer" type="Timer" parent="."]
+[node name="Entering" type="Node" parent="FSM"]
+script = ExtResource( 8 )
