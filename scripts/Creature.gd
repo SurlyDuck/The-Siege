@@ -6,7 +6,7 @@ extends KinematicBody
 	Base class for all game actors, playable or not.
 """
 
-const WEAPONS = ["Melee","Colt"]
+const WEAPONS = ["Armature/Skeleton/colt"]
 const OBJECTS = ["Armature/Skeleton/BottleScaled"]
 
 var _target = Vector3.ZERO
@@ -32,14 +32,12 @@ func is_player_hovering():
 	return p_hovering
 
 func hide_weapons_mesh(mesh):
-	for obj in mesh.get_children():
-		if WEAPONS.find(obj.name) != -1:
-			obj.hide()
+	for obj in WEAPONS:
+		mesh.get_node(obj).hide()
 
 func show_weapons_mesh(mesh):
-	for obj in mesh.get_children():
-		if WEAPONS.find(obj.name) != -1:
-			obj.show()
+	for obj in WEAPONS:
+		mesh.get_node(obj).show()
 
 func show_objects_mesh(mesh):
 	for obj in OBJECTS:

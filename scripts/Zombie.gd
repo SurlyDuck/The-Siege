@@ -15,6 +15,7 @@ var states_scores = {
 	"Wandering":0,
 	"Breaking":0,
 	"Entering":0,
+	"Attacking":0,
 	"Dead":0
 }
 
@@ -27,14 +28,16 @@ onready var fsm = $FSM
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
 var entrances = []
+var players = []
 var last_damaged_entrance = null
 
 const _entrance_distance_threshold = 10
 
-func init(navigation_areas,entrances):
+func init(navigation_areas,entrances,players):
 	initialize(100,move_speed,self)
 	self.navigation_areas = navigation_areas
 	self.entrances = entrances.get_children()
+	self.players = players
 	
 	#fsm
 	fsm.connect('initialized',self,'set_fsm_ready',[true])
@@ -61,6 +64,9 @@ func update_states_score():
 	if not is_inside() and is_damaged_entrance_broken():
 		states_scores['Entering'] += 12
 		pass
+	
+	if is_inside():
+		states_scores['Attacking'] += 13
 	
 func reset_state_scores():
 	for element in states_scores:
@@ -102,8 +108,15 @@ func do_damage_to_entrance(entrance):
 	
 	last_damaged_entrance = entrance
 
+func get_closest_point_inside(to):
+	var inside_nav = navigation_areas.get_node('InsideNavigation')
+	
+	return inside_nav.get_closest_point(to)
 
+#TODO: calculate the distance to this zombie and return the
+#closest
+func get_closest_player():
+	return players.get_children()[0]
 
-
-
-
+func attack_player(player):
+	pass

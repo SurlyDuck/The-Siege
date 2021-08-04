@@ -270,7 +270,7 @@ surfaces/0 = {
 
 [node name="DoorControl5" parent="." instance=ExtResource( 2 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2602, 1.93398, -1.33209 )
-door_health = 50.5
+door_health = 20.5
 opened = NodePath("Door2")
 closed = NodePath("Door3")
 

@@ -51,7 +51,7 @@ func init_players():
 		
 func init_zombies():
 	for zombie in zombies.get_children():
-		zombie.init(areas,entrances)
+		zombie.init(areas,entrances,players)
 
 func init_supplies():
 	for supply in supplies.get_children():
