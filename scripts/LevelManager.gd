@@ -15,6 +15,7 @@ onready var camera = $Camera
 onready var players = $Players
 onready var areas = $Areas
 onready var supplies = $Supplies
+onready var weapons = $Weapons
 onready var zombies = $Zombies
 onready var entrances = $Entrances
 
@@ -22,6 +23,7 @@ const camera_speed = 15
 
 var cam_dir = Vector3.ZERO
 var cam_dir_fixed = Vector3.ZERO #not reseted every frame
+var _on_siege = true
 
 func init():
 	init_players()
@@ -52,6 +54,10 @@ func init_players():
 func init_zombies():
 	for zombie in zombies.get_children():
 		zombie.init(areas,entrances,players)
+
+func init_weapons():
+	for weapon in weapons.get_children():
+		weapon.init()
 
 func init_supplies():
 	for supply in supplies.get_children():

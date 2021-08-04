@@ -71,7 +71,8 @@ func exit():
 	closest_entrance = null
 	on_entrance = false
 	animator.reset_special_frame() #always reset or it will keep emmiting signals
-	animator.disconnect('special_frame',k_body,'do_damage_to_entrance')
+	if animator.is_connected('special_frame',k_body,'do_damage_to_entrance'):
+		animator.disconnect('special_frame',k_body,'do_damage_to_entrance')
 
 
 

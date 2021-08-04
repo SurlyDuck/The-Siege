@@ -8,8 +8,8 @@ extends Control
 
 signal new_border_state
 
-onready var _needs_panel = $World/Info/Needs
-onready var _entrance_panel = $World/Info/EntranceInfo
+onready var _needs_panel = $World/Needs
+onready var _entrance_panel = $World/EntranceInfo
 
 var updt_funcs = {}
 var border_state = []
@@ -81,6 +81,11 @@ func show_entrance_info(entrance,updt=true):
 		set_process(true)
 		updt_funcs[funcref(self,'show_entrance_info')] = [entrance,false]
 
+func show_player_level_inventory():
+	
+	
+	pass
+
 func hide_all_panels():
 	_needs_panel.hide()
 	_entrance_panel.hide()
@@ -99,7 +104,7 @@ func hide_panel(panel,updt_name = ""):
 			break
 
 func update_fps():
-	$World/Info/Debug/FPS.text = 'FPS: ' + str(Performance.get_monitor(Performance.TIME_FPS))
+	$World/Debug/FPS.text = 'FPS: ' + str(Performance.get_monitor(Performance.TIME_FPS))
 
 func _on_mouse_entered_border(extra_arg_0):
 	border_state.append(extra_arg_0)
@@ -118,3 +123,5 @@ func _on_mouse_exited_corner(extra_arg_0, extra_arg_1):
 	border_state.remove(border_state.find(extra_arg_0))
 	border_state.remove(border_state.find(extra_arg_1))
 	emit_signal("new_border_state",border_state)
+
+
