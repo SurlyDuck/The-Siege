@@ -19,9 +19,9 @@ creatures_enum,creature_type,entrances):
 func update(delta):
 	pass
 
+func is_state_busy():
+	return busy
+
 func exit():
 	busy = false
 	pass
-
-func is_state_busy():
-	return busy

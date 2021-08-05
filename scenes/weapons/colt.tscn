@@ -95,6 +95,7 @@ bind/22/pose = Transform( 1, 0, -2.38419e-07, 0, 1, 0, 2.38419e-07, 0, 1, 0.0079
 "Weapon",
 ]]
 script = ExtResource( 2 )
+weapon_name = "Colt Revolver"
 
 [node name="colt" type="MeshInstance" parent="."]
 mesh = SubResource( 1 )

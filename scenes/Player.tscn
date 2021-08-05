@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://assets/characters/chuck/Chuck5.glb" type="PackedScene" id=1]
 [ext_resource path="res://scripts/Player.gd" type="Script" id=2]
@@ -8,6 +8,7 @@
 [ext_resource path="res://scenes/Needs.tscn" type="PackedScene" id=6]
 [ext_resource path="res://scripts/creatures/states/Drinking.gd" type="Script" id=7]
 [ext_resource path="res://resources/creature_collision0.tres" type="Shape" id=8]
+[ext_resource path="res://scripts/creatures/states/Fetching.gd" type="Script" id=9]
 
 [sub_resource type="BoxShape" id=1]
 extents = Vector3( 0.740006, 1.583, 0.442702 )
@@ -43,6 +44,9 @@ script = ExtResource( 5 )
 
 [node name="Drinking" type="Node" parent="FSM"]
 script = ExtResource( 7 )
+
+[node name="Fetching" type="Node" parent="FSM"]
+script = ExtResource( 9 )
 
 [node name="Needs" parent="." instance=ExtResource( 6 )]
 

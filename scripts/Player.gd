@@ -17,7 +17,8 @@ var states_scores = {
 	"Idle":0,
 	"Dead":0,
 	"Wandering":0,
-	"Drinking":0
+	"Drinking":0,
+	"Fetching":0
 }
 
 var _current_outline_meshs = []
@@ -33,10 +34,10 @@ export(int) var player_id = 0
 export(int) var move_speed = 10
 export(bool) var selectable = true
 
-
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
 var supplies = null
 var need_threshold = 30
+var items_to_fetch = []
 
 func init(nav_areas,supplies):
 	initialize(100,move_speed,self)
@@ -109,12 +110,17 @@ func update_state_score():
 	var needs_values = get_all_needs()
 	if health <= 0: states_scores["Dead"] = 1000
 	
-	#TODO: check if there's anything else to do
 	states_scores["Wandering"] += 10.0
 	
 	if has_water() and needs_values['Thirsty'] <= need_threshold:
-		states_scores["Drinking"] += 11.0
+		states_scores["Drinking"] += 11.5
 		pass
+	
+	if has_items_to_fetch():
+		states_scores["Fetching"] += 11.0
+	if is_already_fetching():
+		states_scores["Fetching"] += 2.0
+	
 	
 	#print(needs_values)
 	#TODO: update thirsty
@@ -140,9 +146,16 @@ func has_water():
 	
 	#in the inventory
 	for item in inventory.get_children():
+		if not item.is_in_group('Supply'):continue
 		if item.supply_type == item.type.WATER:
 			return true
 	return false
+
+func has_items_to_fetch():
+	return items_to_fetch.size() != 0
+
+func is_already_fetching():
+	return fsm.get_current_state().name == 'Fetching'
 
 func decrease_thirsty(value):
 	var final_value = int(clamp(needs.get_need('Thirsty') + value,0,100))
@@ -150,6 +163,20 @@ func decrease_thirsty(value):
 
 func get_thirsty_level():
 	return needs.get_need('Thirsty')
+
+func get_inventory():
+	return inventory
+
+func get_items_to_fetch():
+	return items_to_fetch
+
+func fetch_item(item):
+	if inventory.get_children().find(item) != -1:
+		print('Already in the inventory')
+		return
+	if items_to_fetch.find(item) == -1:
+		items_to_fetch.append(item)
+	else: print('already fetching')
 
 func _on_AreaSelect_mouse_entered():
 	show_outline()
@@ -218,6 +245,9 @@ func get_inventory_supply(s_type):
 func add_inventory_item(item):
 	item.get_parent().remove_child(item)
 	inventory.add_child(item)
+	
+	if items_to_fetch.find(item) != -1:
+		items_to_fetch.erase(item)
 
 func use_supply(supply,_timer=false):
 	#TODO: check if isn't being attacked. If so, stop everything

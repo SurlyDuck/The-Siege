@@ -1,4 +1,4 @@
-extends Spatial
+extends "res://scripts/Item.gd"
 
 """
 	Weapon.gd
@@ -15,7 +15,9 @@ enum TYPE{
 
 export(TYPE) var weapon_type = TYPE.RANGED
 export(String) var mesh_name = "colt"
+export(String) var weapon_name = ''
 export(float) var damage = 10.0
 
 func init():
-	pass
+	desc_name = weapon_name
+

@@ -1,4 +1,4 @@
-extends Spatial
+extends "res://scripts/Item.gd"
 
 """
 	Supply.gd
@@ -17,9 +17,11 @@ enum type {
 export(type) var supply_type = 0
 export(float) var price = 0.0
 export(int) var amount = 0
+export(String) var supply_name = ''
 
 func init():
 	connect('consumed',self,'exit')
+	desc_name = supply_name
 	
 func use(value):
 	if value < amount:
@@ -35,9 +37,6 @@ func get_type():
 
 func get_amount():
 	return amount
-
-func grab():
-	self.hide()
 
 func exit():
 	call_deferred('free')

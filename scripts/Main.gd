@@ -26,7 +26,6 @@ func _ready():
 	init_ui()
 
 func init_world():
-	#TODO: connect signals
 	_world.init()
 	emit_signal("world_initialized")
 	
@@ -42,6 +41,7 @@ func init_world():
 	yield(self,"ui_initialized")
 	#ui signals that connect to the world level
 	_ui.connect("new_border_state",lvl,'update_camera_dir_fixed')
+	_ui.connect("level_item_selected",lvl,'give_current_player_item')
 	
 func init_input():
 	_input.init(_ui,_world.get_level_obj().get_camera())
@@ -53,14 +53,21 @@ func init_input():
 	emit_signal("input_initialized")
 	
 func init_ui():
-	_ui.init()
+	var lvl = _world.get_level_obj()
+	
+	#level data
+	var level_items = lvl.get_items()
+	var player_inventory = lvl.get_current_player_inventory()
+	
+	_ui.init(level_items,player_inventory)
 	emit_signal("ui_initialized")
 	
 	#level signals that connect to the UI
-	var lvl = _world.get_level_obj()
 	lvl.connect('player_selected',_ui,'show_player_needs_panel')
 	lvl.connect('door_selected',_ui,'show_entrance_info')
 	lvl.connect('window_selected',_ui,'show_entrance_info')
+	lvl.connect('updated_items',_ui,'update_items')
+	lvl.connect('current_player_inventory_updated',_ui,'update_current_player_inventory')
 	
 	#input signals that connect to the UI
 	_input.connect("cancel_pressed",_ui,"hide_all_panels")

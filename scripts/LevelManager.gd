@@ -10,6 +10,8 @@ extends Spatial
 signal player_selected
 signal door_selected
 signal window_selected
+signal updated_items
+signal current_player_inventory_updated
 
 onready var camera = $Camera
 onready var players = $Players
@@ -24,12 +26,18 @@ const camera_speed = 15
 var cam_dir = Vector3.ZERO
 var cam_dir_fixed = Vector3.ZERO #not reseted every frame
 var _on_siege = true
+var _items = []
+var _current_player_inventory = null
+var selected_player_id = 0
 
 func init():
 	init_players()
 	init_supplies()
+	init_weapons()
 	init_zombies()
 	init_entrances()
+	update_items()
+	update_current_player(selected_player_id)
 	randomize()
 	#TODO: init camera
 	pass
@@ -74,6 +82,36 @@ func init_entrances():
 
 func get_camera():
 	return camera
+
+func get_items():
+	return _items
+
+func get_current_player_inventory():
+	return _current_player_inventory
+
+func update_current_player_inventory():
+	_current_player_inventory = players.get_child(selected_player_id).get_inventory()
+	
+	emit_signal("current_player_inventory_updated",_current_player_inventory)
+	
+func update_current_player(id):
+	selected_player_id = id
+	
+	update_current_player_inventory()
+
+func give_current_player_item(item):
+	var player = players.get_child(selected_player_id)
+	
+	player.fetch_item(item)
+
+func update_items():
+	_items = supplies.get_children() + weapons.get_children()
+	
+	emit_signal("updated_items",_items)
+
+func add_item(item):
+	#TODO
+	update_items()
 
 #select all creatures being hovered
 func select_creature():

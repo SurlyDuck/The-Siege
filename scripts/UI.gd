@@ -7,15 +7,21 @@ extends Control
 """
 
 signal new_border_state
+signal level_item_selected
 
 onready var _needs_panel = $World/Needs
 onready var _entrance_panel = $World/EntranceInfo
+onready var _player_level_inventory = $World/Menus/PlayerLevelInventory
 
 var updt_funcs = {}
 var border_state = []
+var level_items = []
+var current_player_inventory = []
 
-func init():
+func init(level_items,current_player_inventory):
 	set_process(false)
+	self.level_items = level_items
+	self.current_player_inventory = current_player_inventory
 	#Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 
 #update elements of the ui in real time
@@ -32,7 +38,7 @@ func _physics_process(delta):
 	if Globals.debug_mode:
 		update_fps()
 	
-
+	
 #load a panel with all the player's needs
 #TODO: do not close when selecting multiple player
 func show_player_needs_panel(player,updt=true):
@@ -82,13 +88,29 @@ func show_entrance_info(entrance,updt=true):
 		updt_funcs[funcref(self,'show_entrance_info')] = [entrance,false]
 
 func show_player_level_inventory():
+	_player_level_inventory.visible = !_player_level_inventory.is_visible()
 	
+	if not _player_level_inventory.is_visible(): 
+		#clear everything
+		for slot in _player_level_inventory.get_child(0).get_children():
+			if slot.is_connected('pressed',self,'_on_level_inventory_slot_pressed'):
+				slot.disconnect('pressed',self,'_on_level_inventory_slot_pressed')
+		return 
 	
-	pass
-
+	#fill all items in the level
+	var i = 0
+	for slot in _player_level_inventory.get_child(0).get_children():
+		if i > level_items.size()-1: break
+		slot.set_text(level_items[i].get_desc_name())
+		
+		slot.connect('pressed',self,'_on_level_inventory_slot_pressed',[level_items[i]])
+		
+		i += 1
+	
 func hide_all_panels():
 	_needs_panel.hide()
 	_entrance_panel.hide()
+	_player_level_inventory.hide()
 	updt_funcs.clear()
 
 #hide a panel and stop updating it if updt_name != ""
@@ -105,6 +127,15 @@ func hide_panel(panel,updt_name = ""):
 
 func update_fps():
 	$World/Debug/FPS.text = 'FPS: ' + str(Performance.get_monitor(Performance.TIME_FPS))
+	
+func update_items(level_items):
+	self.level_items = level_items
+
+func update_current_player_inventory(inventory):
+	self.current_player_inventory = inventory
+
+func _on_level_inventory_slot_pressed(obj):
+	emit_signal("level_item_selected",obj)
 
 func _on_mouse_entered_border(extra_arg_0):
 	border_state.append(extra_arg_0)
