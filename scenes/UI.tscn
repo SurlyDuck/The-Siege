@@ -320,6 +320,10 @@ margin_top = 334.0
 margin_right = 374.0
 margin_bottom = 429.0
 
+[node name="ItemsList" type="RichTextLabel" parent="World/Menus/PlayerLevelInventory/PlayerPanel"]
+margin_right = 372.0
+margin_bottom = 94.0
+
 [node name="LevelPanelLabel" type="Label" parent="World/Menus/PlayerLevelInventory"]
 anchor_top = 0.0356347
 anchor_bottom = 0.0356347

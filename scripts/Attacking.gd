@@ -35,7 +35,6 @@ func update(delta):
 	
 	busy = false
 	
-
 func is_state_busy():
 	return busy
 

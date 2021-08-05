@@ -103,6 +103,7 @@ func show_player_level_inventory(updt=true):
 			if slot.is_connected('pressed',self,'_on_level_inventory_slot_pressed'):
 				slot.disconnect('pressed',self,'_on_level_inventory_slot_pressed')
 				slot.set_text('')
+	
 	#fill all items in the level
 	var i = 0
 	for slot in _player_level_inventory.get_child(0).get_children():
@@ -112,6 +113,11 @@ func show_player_level_inventory(updt=true):
 		slot.connect('pressed',self,'_on_level_inventory_slot_pressed',[level_items[i]])
 		i += 1
 	
+	var list = _player_level_inventory.get_node("PlayerPanel/ItemsList")
+	list.clear()
+	for item in current_player_inventory.get_children():
+		list.add_text(item.get_desc_name() + str('\n'))
+		
 	if updt:
 		set_process(true)
 		updt_funcs[funcref(self,'show_player_level_inventory')] = [false]
