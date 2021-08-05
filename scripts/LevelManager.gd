@@ -40,7 +40,8 @@ func init():
 	update_current_player(selected_player_id)
 	randomize()
 	#TODO: init camera
-	pass
+	
+	
 
 #to move the camera
 func _physics_process(delta):
@@ -58,6 +59,9 @@ func _physics_process(delta):
 func init_players():
 	for player in players.get_children():
 		player.init(areas,supplies)
+		
+		#signals
+		player.connect('grabbed_supplies',self,'update_items')
 		
 func init_zombies():
 	for zombie in zombies.get_children():

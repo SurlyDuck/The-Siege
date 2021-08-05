@@ -79,7 +79,6 @@ func update_state():
 	if fsm.get_current_state().name != states_scores.keys()[max_id]:
 		fsm.set_new_state(states_scores.keys()[max_id])
 	
-
 func set_fsm_ready(value):
 	_fsm_ready = value
 

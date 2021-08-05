@@ -38,7 +38,6 @@ func _physics_process(delta):
 	if Globals.debug_mode:
 		update_fps()
 	
-	
 #load a panel with all the player's needs
 #TODO: do not close when selecting multiple player
 func show_player_needs_panel(player,updt=true):
@@ -87,16 +86,23 @@ func show_entrance_info(entrance,updt=true):
 		set_process(true)
 		updt_funcs[funcref(self,'show_entrance_info')] = [entrance,false]
 
-func show_player_level_inventory():
-	_player_level_inventory.visible = !_player_level_inventory.is_visible()
-	
-	if not _player_level_inventory.is_visible(): 
+func show_player_level_inventory(updt=true):
+	if updt and _player_level_inventory.is_visible():
 		#clear everything
 		for slot in _player_level_inventory.get_child(0).get_children():
 			if slot.is_connected('pressed',self,'_on_level_inventory_slot_pressed'):
 				slot.disconnect('pressed',self,'_on_level_inventory_slot_pressed')
+				slot.set_text('')
+		hide_panel(_player_level_inventory,'show_player_level_inventory')
 		return 
 	
+	_player_level_inventory.show()
+	
+	if not updt:
+		for slot in _player_level_inventory.get_child(0).get_children():
+			if slot.is_connected('pressed',self,'_on_level_inventory_slot_pressed'):
+				slot.disconnect('pressed',self,'_on_level_inventory_slot_pressed')
+				slot.set_text('')
 	#fill all items in the level
 	var i = 0
 	for slot in _player_level_inventory.get_child(0).get_children():
@@ -104,8 +110,11 @@ func show_player_level_inventory():
 		slot.set_text(level_items[i].get_desc_name())
 		
 		slot.connect('pressed',self,'_on_level_inventory_slot_pressed',[level_items[i]])
-		
 		i += 1
+	
+	if updt:
+		set_process(true)
+		updt_funcs[funcref(self,'show_player_level_inventory')] = [false]
 	
 func hide_all_panels():
 	_needs_panel.hide()

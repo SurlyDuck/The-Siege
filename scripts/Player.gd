@@ -8,6 +8,7 @@ extends "res://scripts/Creature.gd"
 
 signal searching_supplies
 signal supply_consumed
+signal grabbed_supplies
 
 var outlines_material = []
 
@@ -248,6 +249,8 @@ func add_inventory_item(item):
 	
 	if items_to_fetch.find(item) != -1:
 		items_to_fetch.erase(item)
+	
+	emit_signal("grabbed_supplies")
 
 func use_supply(supply,_timer=false):
 	#TODO: check if isn't being attacked. If so, stop everything
