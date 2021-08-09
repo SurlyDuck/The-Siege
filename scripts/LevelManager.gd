@@ -58,7 +58,7 @@ func _physics_process(delta):
 	
 func init_players():
 	for player in players.get_children():
-		player.init(areas,supplies)
+		player.init(areas,supplies,zombies)
 		
 		#signals
 		player.connect('grabbed_supplies',self,'update_items')

@@ -38,15 +38,17 @@ export(bool) var selectable = true
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
 var supplies = null
+var zombies = null
 var need_threshold = 30
 var items_to_fetch = []
 
-func init(nav_areas,supplies):
+func init(nav_areas,supplies,zombies):
 	initialize(100,move_speed,self)
 	id = player_id
 	_selectable = selectable
 	navigation_areas = nav_areas
 	self.supplies = supplies
+	self.zombies = zombies
 	load_outline()
 	hide_weapons_mesh(mesh)
 	hide_objects_mesh(mesh)
@@ -122,7 +124,8 @@ func update_state_score():
 		states_scores["Fetching"] += 11.0
 	if is_already_fetching():
 		states_scores["Fetching"] += 2.0
-	
+	if are_zombies_breaking():
+		states_scores["Shooting"] += 12.0
 	
 	#print(needs_values)
 	#TODO: update thirsty
@@ -155,6 +158,13 @@ func has_water():
 
 func has_items_to_fetch():
 	return items_to_fetch.size() != 0
+
+func are_zombies_breaking():
+	for zombie in zombies.get_children():
+		if zombie.get_current_state() == 'Breaking':
+			return true
+	return false
+	
 
 func is_already_fetching():
 	return fsm.get_current_state().name == 'Fetching'

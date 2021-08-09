@@ -117,5 +117,8 @@ func get_closest_point_inside(to):
 func get_closest_player():
 	return players.get_children()[0]
 
+func get_current_state():
+	return fsm.get_current_state().name
+
 func attack_player(player):
 	pass
