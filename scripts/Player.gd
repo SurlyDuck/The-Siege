@@ -19,7 +19,8 @@ var states_scores = {
 	"Dead":0,
 	"Wandering":0,
 	"Drinking":0,
-	"Fetching":0
+	"Fetching":0,
+	"Shooting":0
 }
 
 var _current_outline_meshs = []
