@@ -106,6 +106,7 @@ func do_damage_to_entrance(entrance):
 	entrance.set_health(entrance.get_health()-entrance_damage)
 	
 	last_damaged_entrance = entrance
+	
 
 func get_closest_point_inside(to):
 	var inside_nav = navigation_areas.get_node('InsideNavigation')

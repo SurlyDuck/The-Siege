@@ -40,6 +40,7 @@ func update(delta):
 		animator.play_animation("Breaking")
 		animator.set_special_frame(0.6) #will emmit special_frame signal when current animation is on this position
 		animator.connect('special_frame',k_body,'do_damage_to_entrance',[closest_entrance])
+		closest_entrance.set_besieged(true)
 	
 #TODO: move this to the zombie or creature class
 func get_closest_entrance():
@@ -67,6 +68,7 @@ func _ascending_sorter(e1,e2):
 
 func exit():
 	busy = false
+	closest_entrance.set_besieged(false)
 	entrances = []
 	closest_entrance = null
 	on_entrance = false

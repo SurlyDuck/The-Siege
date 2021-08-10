@@ -10,6 +10,7 @@ var external = true
 var health = 100 setget set_health, get_health
 var p_hovering = false setget , is_player_hovering
 var broken = false setget , is_broken
+var besieged = false setget set_besieged, is_besieged
 
 func is_external():
 	return external
@@ -32,3 +33,9 @@ func check_broken():
 
 func is_broken():
 	return broken
+
+func set_besieged(value):
+	besieged = value
+
+func is_besieged():
+	return besieged

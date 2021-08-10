@@ -39,16 +39,18 @@ export(bool) var selectable = true
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
 var supplies = null
 var zombies = null
+var entrances = null
 var need_threshold = 30
 var items_to_fetch = []
 
-func init(nav_areas,supplies,zombies):
+func init(nav_areas,supplies,zombies,entrances):
 	initialize(100,move_speed,self)
 	id = player_id
 	_selectable = selectable
 	navigation_areas = nav_areas
 	self.supplies = supplies
 	self.zombies = zombies
+	self.entrances = entrances
 	load_outline()
 	hide_weapons_mesh(mesh)
 	hide_objects_mesh(mesh)
@@ -57,7 +59,7 @@ func init(nav_areas,supplies,zombies):
 	fsm.connect("initialized",self,"set_fsm_ready",[true])
 	fsm.connect("stopped",self,"set_fsm_ready",[false])
 	
-	fsm.init(self,navigation_areas,speed,supplies,inventory,null)
+	fsm.init(self,navigation_areas,speed,supplies,inventory,entrances)
 	
 	#init needs system
 	needs.init()
@@ -124,7 +126,7 @@ func update_state_score():
 		states_scores["Fetching"] += 11.0
 	if is_already_fetching():
 		states_scores["Fetching"] += 2.0
-	if are_zombies_breaking():
+	if get_besieged_windows() != []:
 		states_scores["Shooting"] += 12.0
 	
 	#print(needs_values)
@@ -164,6 +166,13 @@ func are_zombies_breaking():
 		if zombie.get_current_state() == 'Breaking':
 			return true
 	return false
+
+func are_zombies_in_the_house():
+	for zombie in zombies.get_children():
+		if zombie.is_inside():
+			return true
+		continue
+	return false
 	
 
 func is_already_fetching():
@@ -176,11 +185,37 @@ func decrease_thirsty(value):
 func get_thirsty_level():
 	return needs.get_need('Thirsty')
 
+#return windows that are being attacked by zombies
+func get_besieged_windows():
+	var entrances_list = []
+	for entrance in entrances.get_children():
+		if not entrance.is_in_group('Window'): continue
+		if not entrance.is_besieged(): continue
+		
+		entrances_list.append(entrance)
+	
+	return entrances_list
+
+func get_closest_besieged_window():
+	var windows = get_besieged_windows()
+	var windows_list = []
+	
+	for window in windows:
+		var w_pos = window.get_global_transform().origin
+		windows_list.append([get_global_position().distance_to(w_pos),window])
+		
+	windows_list.sort_custom(Globals,"ascending_sorter")
+	
+	return windows_list[0][1]
+
 func get_inventory():
 	return inventory
 
 func get_items_to_fetch():
 	return items_to_fetch
+
+func get_global_position():
+	return get_global_transform().origin
 
 func fetch_item(item):
 	if inventory.get_children().find(item) != -1:
