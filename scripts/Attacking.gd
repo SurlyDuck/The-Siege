@@ -22,7 +22,9 @@ creatures_enum,creature_type,entrances):
 	self.player = k_body.get_closest_player()
 	self.inside_nav = nav_areas.get_node('InsideNavigation')
 	self.outside_nav = nav_areas.get_node('OutsideNavigation')
-
+	
+	animator.play_animation('Walking')
+	
 func update(delta):
 	if player == null: return
 	

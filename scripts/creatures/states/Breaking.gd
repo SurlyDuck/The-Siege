@@ -1,7 +1,7 @@
 extends Node
 
 """
-	Idle.gd
+	Breaking.gd
 	
 	Creature Breaking state.
 """

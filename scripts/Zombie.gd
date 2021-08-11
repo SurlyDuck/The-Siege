@@ -51,7 +51,9 @@ func _physics_process(delta):
 	if is_fsm_ready():
 		update_states_score()
 		update_state()
-	
+		if Globals.debug_mode:
+			update_debug_state_label()
+		
 func update_states_score():
 	reset_state_scores()
 	if health <= 0: states_scores["Dead"] = 1000
@@ -67,7 +69,11 @@ func update_states_score():
 	
 	if is_inside():
 		states_scores['Attacking'] += 13
-	
+
+func update_debug_state_label():
+	$DebugViewPort/GUI/StateLabel.text = fsm.get_current_state().name
+	pass
+
 func reset_state_scores():
 	for element in states_scores:
 		states_scores[element] = 0

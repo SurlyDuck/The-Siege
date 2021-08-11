@@ -24,6 +24,8 @@ creatures_enum,creature_type,entrances):
 	self.closest = k_body.get_closest_point_inside(i_pos)
 	self.k_body = k_body
 	
+	animator.play_animation("Walking")
+	
 func update(delta):
 	if closest == Vector3.ZERO: return
 	
