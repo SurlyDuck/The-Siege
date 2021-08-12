@@ -28,9 +28,9 @@ var animations = {
 	},
 	
 	30:{
-		"Idle":"Seeking",
+		"Idle":"T",
 		"Walking":"Seeking",
-		"Breaking":"Breaking"
+		"Breaking":"Breaking2"
 	}
 	
 	

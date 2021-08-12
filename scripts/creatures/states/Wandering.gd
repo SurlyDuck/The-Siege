@@ -34,7 +34,7 @@ creatures_enum,creature_type,entrances):
 		creatures_enum.Zombie:
 			current_nav = outside_nav
 	
-	animator.play_animation('Walking')
+	animator.play_animation('Idle')
 	
 func update(delta):
 	if target == Vector3.ZERO:

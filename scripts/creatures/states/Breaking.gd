@@ -17,7 +17,6 @@ var k_body = null
 var outside_nav = null
 var animator = null
 
-
 #initialize this state
 func init(k_body,nav_areas,speed,supplies,animator,inventory,
 creatures_enum,creature_type,entrances):
