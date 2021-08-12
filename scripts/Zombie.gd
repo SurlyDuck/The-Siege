@@ -65,7 +65,6 @@ func update_states_score():
 	
 	if not is_inside() and is_damaged_entrance_broken():
 		states_scores['Entering'] += 12
-		pass
 	
 	if is_inside():
 		states_scores['Attacking'] += 13

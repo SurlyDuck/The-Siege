@@ -28,10 +28,12 @@ func init():
 	door_area.connect('mouse_exited',self,'_on_mouse_exited')
 
 func _on_body_entered(body):
+	if body.name == 'Floor': return #TODO: solve this with layers
 	opened.hide()
 	closed.show()
 	
 func _on_body_exited(body):
+	if body.name == 'Floor': return #TODO: solve this with layers
 	opened.show()
 	closed.hide()
 
