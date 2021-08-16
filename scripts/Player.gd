@@ -126,7 +126,7 @@ func update_state_score():
 		states_scores["Fetching"] += 11.0
 	if is_already_fetching():
 		states_scores["Fetching"] += 2.0
-	if get_besieged_windows() != []:
+	if get_besieged_windows() != [] and has_weapon():
 		states_scores["Shooting"] += 12.0
 	
 	#print(needs_values)
@@ -156,6 +156,15 @@ func has_water():
 		if not item.is_in_group('Supply'):continue
 		if item.supply_type == item.type.WATER:
 			return true
+	return false
+
+func has_weapon():
+	#TODO: in the level
+	
+	#in the inventory
+	for item in inventory.get_children():
+		if item.is_in_group('Weapon'):return true 
+	
 	return false
 
 func has_items_to_fetch():
@@ -208,6 +217,25 @@ func get_closest_besieged_window():
 	
 	return windows_list[0][1]
 
+func get_closest_zombie_to(to):
+	var zombies_list = []
+	
+	for zombie in zombies.get_children():
+		if zombie.is_dead(): continue
+		var z_pos = zombie.get_global_transform().origin
+		zombies_list.append([get_global_transform().origin.distance_to(z_pos),zombie])
+		
+	zombies_list.sort_custom(Globals,"ascending_sorter")
+	
+	return zombies_list[0][1]
+
+func shoot_through_window():
+	var window = get_closest_besieged_window()
+	var zombie = get_closest_zombie_to(get_global_transform().origin)
+	look_at(zombie.get_global_transform().origin,Vector3.UP)
+	
+	do_random_damage(10,zombie)
+	
 func get_inventory():
 	return inventory
 

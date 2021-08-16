@@ -63,7 +63,5 @@ script = ExtResource( 10 )
 wait_time = 0.5
 autostart = true
 
-[node name="ShootingTimer" type="Timer" parent="."]
-
 [connection signal="mouse_entered" from="AreaSelect" to="." method="_on_AreaSelect_mouse_entered"]
 [connection signal="mouse_exited" from="AreaSelect" to="." method="_on_AreaSelect_mouse_exited"]

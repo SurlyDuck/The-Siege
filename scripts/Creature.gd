@@ -6,6 +6,15 @@ extends KinematicBody
 	Base class for all game actors, playable or not.
 """
 
+var BODY_PARTS_DAMAGE = {
+	'HEAD':100.0,
+	'TORSO':40.0,
+	'L_LEG':10.0,
+	'R_LEG':10.0,
+	'L_ARM':10.0,
+	'R_ARM':10.0
+}
+
 const WEAPONS = ["Armature/Skeleton/colt"]
 const OBJECTS = ["Armature/Skeleton/BottleScaled"]
 
@@ -84,6 +93,15 @@ func set_inside(value):
 
 func is_inside():
 	return inside
+
+func do_random_damage(damage_base,creature,accuracy=1.0):
+	#TODO: use accuracy to determine body part damage
+	#TODO: use damage_base
+	creature.health -= BODY_PARTS_DAMAGE['HEAD']
+	
+
+func is_dead():
+	return health <= 0
 
 func exit():
 	pass
