@@ -31,6 +31,7 @@ onready var fsm = $FSM
 onready var needs = $Needs
 onready var inventory = $Inventory
 onready var consumer_timer = $ConsumerTimer
+onready var sight_ray = $SightRayCast
 
 export(int) var player_id = 0
 export(int) var move_speed = 10
@@ -128,6 +129,8 @@ func update_state_score():
 		states_scores["Fetching"] += 2.0
 	if get_besieged_windows() != [] and has_weapon():
 		states_scores["Shooting"] += 12.0
+	if are_zombies_in_the_house() and has_weapon():
+		states_scores["Shooting"] += 12.0
 	
 	#print(needs_values)
 	#TODO: update thirsty
@@ -178,6 +181,7 @@ func are_zombies_breaking():
 
 func are_zombies_in_the_house():
 	for zombie in zombies.get_children():
+		if zombie.is_dead(): continue
 		if zombie.is_inside():
 			return true
 		continue
@@ -186,6 +190,15 @@ func are_zombies_in_the_house():
 
 func is_already_fetching():
 	return fsm.get_current_state().name == 'Fetching'
+
+func is_zombie_visible(zombie):
+	sight_ray.set_cast_to(get_global_position() - zombie.get_global_transform().origin)
+	sight_ray.force_raycast_update()
+	
+	if sight_ray.is_colliding():
+		return sight_ray.get_collider().get_parent() == zombie
+			
+	return false
 
 func decrease_thirsty(value):
 	var final_value = int(clamp(needs.get_need('Thirsty') + value,0,100))
@@ -207,6 +220,7 @@ func get_besieged_windows():
 
 func get_closest_besieged_window():
 	var windows = get_besieged_windows()
+	if windows == []: return []
 	var windows_list = []
 	
 	for window in windows:
@@ -217,14 +231,18 @@ func get_closest_besieged_window():
 	
 	return windows_list[0][1]
 
-func get_closest_zombie_to(to):
+func get_closest_zombie_to(to,inside_only=false):
 	var zombies_list = []
 	
 	for zombie in zombies.get_children():
 		if zombie.is_dead(): continue
+		if inside_only and not zombie.is_inside(): continue
+		
 		var z_pos = zombie.get_global_transform().origin
 		zombies_list.append([get_global_transform().origin.distance_to(z_pos),zombie])
-		
+	
+	if zombies_list == []: return null
+	
 	zombies_list.sort_custom(Globals,"ascending_sorter")
 	
 	return zombies_list[0][1]
@@ -232,10 +250,20 @@ func get_closest_zombie_to(to):
 func shoot_through_window():
 	var window = get_closest_besieged_window()
 	var zombie = get_closest_zombie_to(get_global_transform().origin)
+	var zombie_pos = zombie.get_global_transform().origin
+	
+	var look_dir = zombie_pos - get_global_position()
+	
+	look_at(get_global_position()+look_dir.normalized(),Vector3.UP)
+	
+	do_random_damage(10,zombie)
+
+func shoot_zombie(zombie):
 	look_at(zombie.get_global_transform().origin,Vector3.UP)
 	
 	do_random_damage(10,zombie)
 	
+
 func get_inventory():
 	return inventory
 

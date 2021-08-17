@@ -29,6 +29,8 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.50928, 0 )
 shape = ExtResource( 8 )
 
 [node name="SightRayCast" type="RayCast" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.58324, 0 )
+collision_mask = 6
 collide_with_areas = true
 
 [node name="AreaSelect" type="Area" parent="."]

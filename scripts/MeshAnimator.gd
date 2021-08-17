@@ -16,6 +16,7 @@ var animation_player
 var objects_container
 var current_frame = -1
 var _special_frame = -1 setget set_special_frame
+var used_special_frame = false
 
 var active_objects = []
 
@@ -56,6 +57,7 @@ func init(animation_player,id,objects_container):
 	self.animation_player = animation_player
 	self.id = id
 	self.objects_container = objects_container
+	
 
 #process current animation frame and detects special frames.
 func _process(delta):
@@ -64,11 +66,17 @@ func _process(delta):
 	
 	current_frame = animation_player.get_current_animation_position()
 	
-	if _special_frame != -1 and current_frame >= _special_frame:
+	if _special_frame != -1 and current_frame >= _special_frame and not used_special_frame:
+		used_special_frame = true
 		emit_signal("special_frame")
+	
+	if  _special_frame != -1 and current_frame < _special_frame:
+		used_special_frame = false
 
 func play_animation(anim,loop=true):
 	var anim_name = animations[id][anim]
+	animation_player.stop(true)
+		
 	animation_player.play(anim_name)
 	animation_player.get_animation(anim_name).set_loop(loop)
 	
