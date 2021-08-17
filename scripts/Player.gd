@@ -20,7 +20,8 @@ var states_scores = {
 	"Wandering":0,
 	"Drinking":0,
 	"Fetching":0,
-	"Shooting":0
+	"Shooting":0,
+	"Avoiding":0
 }
 
 var _current_outline_meshs = []
@@ -43,6 +44,8 @@ var zombies = null
 var entrances = null
 var need_threshold = 30
 var items_to_fetch = []
+
+const ZOMBIE_DISTANCE_THRESHOLD = 2.0 #zombies are a bit too close to the player below this
 
 func init(nav_areas,supplies,zombies,entrances):
 	initialize(100,move_speed,self)
@@ -131,6 +134,9 @@ func update_state_score():
 		states_scores["Shooting"] += 12.0
 	if are_zombies_in_the_house() and has_weapon():
 		states_scores["Shooting"] += 12.0
+	if are_zombies_too_close() and has_weapon(): #gather distance to shoot
+		states_scores["Avoiding"] += 30.0
+		pass
 	
 	#print(needs_values)
 	#TODO: update thirsty
@@ -188,12 +194,25 @@ func are_zombies_in_the_house():
 	return false
 	
 
+func are_zombies_too_close():
+	for zombie in zombies.get_children():
+		if zombie.is_dead(): continue
+		if get_global_position().distance_to(zombie.get_global_transform().origin) <= ZOMBIE_DISTANCE_THRESHOLD:
+			return true
+	
+	return false
+	
+
 func is_already_fetching():
 	return fsm.get_current_state().name == 'Fetching'
 
-func is_zombie_visible(zombie):
+func is_zombie_visible(zombie,exclude_others=true):
 	sight_ray.set_cast_to(get_global_position() - zombie.get_global_transform().origin)
 	sight_ray.force_raycast_update()
+	
+	if not exclude_others:
+		if sight_ray.is_colliding():
+			return sight_ray.get_collider().get_parent().is_in_group('Zombie')
 	
 	if sight_ray.is_colliding():
 		return sight_ray.get_collider().get_parent() == zombie

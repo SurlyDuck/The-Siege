@@ -51,15 +51,14 @@ func update(delta):
 			k_body.look_at(outside_nav.get_closest_point(closest_window_pos),Vector3.UP)
 			
 	elif shooting_inside_zombie and not has_target:
-		
-		if not k_body.is_zombie_visible(closest_zombie):
-			if not k_body.move_to(closest_zombie_pos,inside_nav,2.0):
-				return
-		else:
+		if k_body.is_zombie_visible(closest_zombie,false):
 			animator.play_animation('Shooting')
 			animator.set_special_frame(0.6)
 			animator.connect('special_frame',k_body,'shoot_zombie',[closest_zombie])
 			has_target = true
+			k_body.look_at(closest_zombie_pos,Vector3.UP)
+		else: 
+			k_body.move_to(closest_zombie_pos,inside_nav,2.0)
 	
 func get_target():
 	if not k_body.are_zombies_in_the_house():
@@ -70,11 +69,16 @@ func get_target():
 		closest_zombie = k_body.get_closest_zombie_to(k_body.get_global_transform(),true)
 		closest_zombie_pos = inside_nav.get_closest_point(closest_zombie.get_global_transform().origin)
 		shooting_inside_zombie = true
+		shooting_windows = false
 		
 func check_target():
 	if shooting_windows:
 		var closest_window_temp = k_body.get_closest_besieged_window()
-		
+		if closest_window_temp is Array:
+			reset_target()
+			get_target()
+			return
+			
 		if closest_window_temp != closest_window:
 			reset_target()
 			get_target()

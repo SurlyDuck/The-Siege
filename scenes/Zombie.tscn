@@ -37,7 +37,8 @@ script = ExtResource( 3 )
 __meta__ = {
 "_editor_description_": ""
 }
-entrance_damage = 0.4
+move_speed = 2
+entrance_damage = 1.0
 
 [node name="Mesh" parent="." instance=ExtResource( 1 )]
 transform = Transform( -1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 0, 0 )
