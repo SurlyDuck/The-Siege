@@ -3,24 +3,45 @@ extends Spatial
 """
 	World.gd
 	
-	Load, init and change levels.
-	Also manage signals between the level manager.
+	Load, init and change levels and handle signals from main to level.
+	Also deals with 'low-level' features of the game like in-game time,
+	and 3D environment.
 """
 
 signal level_loading
 signal level_loaded
+signal time_started
+signal time_passed
+signal time_speed_changed
+
+enum TIME_SPEED{
+	NORMAL,
+	FAST,
+	SLOW
+}
+
+var time_multipliers = {
+	TIME_SPEED.NORMAL: 1,
+	TIME_SPEED.FAST: 0.05,
+	TIME_SPEED.SLOW: 2
+}
 
 var levels = {
 	0:preload("res://scenes/levels/Level0.tscn")
 	
 }
 
+onready var timer = $Timer
+
 var current_level = 0 setget set_current_level, get_current_level
+var current_time_speed = TIME_SPEED.NORMAL setget set_time_speed, get_time_speed
+var current_time = 0#in minutes
 var _level_obj = null
 
 #initialize
 func init(level=0):
 	set_current_level(level)
+	init_world_time()
 
 func set_current_level(value):
 	current_level = value
@@ -64,12 +85,29 @@ func unselect_on_level():
 		_level_obj.unselect_creatures()
 		_level_obj.unselect_objects()
 
+func init_world_time():
+	timer.set_wait_time(time_multipliers[current_time_speed])
+	timer.start()
+	
+	emit_signal("time_started",current_time)
 
+func stop_world_time():
+	timer.stop()
 
+func _update_world_time():
+	current_time += 1
+	
+	if current_time == 1440: current_time = 0
+	emit_signal("time_passed",current_time)
 
+func set_time_speed(value):
+	current_time_speed = value
+	timer.stop()
+	timer.set_wait_time(time_multipliers[current_time_speed])
+	timer.start()
 
-
-
+func get_time_speed():
+	return current_time_speed
 
 
 

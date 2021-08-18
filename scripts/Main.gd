@@ -72,6 +72,9 @@ func init_ui():
 	#input signals that connect to the UI
 	_input.connect("cancel_pressed",_ui,"hide_all_panels")
 	
+	#world signals that connect to the UI
+	_world.connect('time_passed',_ui,'update_time')
+	
 #when the player is hovering an area
 func select_area_entered(area):
 	area.emit_signal('mouse_entered')

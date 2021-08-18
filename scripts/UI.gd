@@ -142,7 +142,18 @@ func hide_panel(panel,updt_name = ""):
 
 func update_fps():
 	$World/Debug/FPS.text = 'FPS: ' + str(Performance.get_monitor(Performance.TIME_FPS))
+
+func update_time(new_time):
+	#new_time is always in minutes
+	#format is: H/M
+	var hour = str(new_time/60)
+	var minute = str(new_time - (new_time/60) * 60)
 	
+	if int(hour) < 10: hour = '0' + hour
+	if int(minute) < 10: minute = '0' + minute
+	
+	$World/WorldInfo/TimePanel/TimeLabel.text = hour + ':' + minute
+
 func update_items(level_items):
 	self.level_items = level_items
 

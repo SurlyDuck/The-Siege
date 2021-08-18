@@ -1,6 +1,11 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene load_steps=4 format=2]
 
 [ext_resource path="res://scripts/UI.gd" type="Script" id=1]
+[ext_resource path="res://resources/fonts/a_FILES/Roboto-Black.ttf" type="DynamicFontData" id=2]
+
+[sub_resource type="DynamicFont" id=1]
+size = 33
+font_data = ExtResource( 2 )
 
 [node name="UI" type="Control"]
 margin_right = 966.0
@@ -343,6 +348,53 @@ margin_bottom = 14.0
 text = "Player Inventory"
 __meta__ = {
 "_edit_use_anchors_": true
+}
+
+[node name="WorldInfo" type="Control" parent="World"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -119.0
+margin_bottom = 89.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TimePanel" type="Panel" parent="World/WorldInfo"]
+margin_right = 115.0
+margin_bottom = 56.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TimeLabel" type="Label" parent="World/WorldInfo/TimePanel"]
+margin_right = 114.0
+margin_bottom = 54.0
+custom_fonts/font = SubResource( 1 )
+text = "23:59"
+align = 1
+valign = 1
+clip_text = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="PauseButton" type="Button" parent="World/WorldInfo"]
+margin_top = 56.0
+margin_right = 23.0
+margin_bottom = 76.0
+text = "P"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="StartButton" type="Button" parent="World/WorldInfo"]
+margin_left = 32.0
+margin_top = 56.0
+margin_right = 55.0
+margin_bottom = 76.0
+text = "S"
+__meta__ = {
+"_edit_use_anchors_": false
 }
 
 [node name="TopRightCorner" type="Control" parent="World"]
