@@ -38,10 +38,15 @@ func init_world():
 	var lvl = _world.get_level_obj()
 	_input.connect("movement_key_pressed",lvl,'update_camera_dir')
 	
+	#world signals that connect to the level
+	_world.connect('new_day',lvl,'update_day')
+	_world.connect('time_passed',lvl,'check_spawn_time')
+	
 	yield(self,"ui_initialized")
 	#ui signals that connect to the world level
 	_ui.connect("new_border_state",lvl,'update_camera_dir_fixed')
 	_ui.connect("level_item_selected",lvl,'give_current_player_item')
+	
 	
 func init_input():
 	_input.init(_ui,_world.get_level_obj().get_camera())

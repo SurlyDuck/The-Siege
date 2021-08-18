@@ -13,6 +13,7 @@ signal level_loaded
 signal time_started
 signal time_passed
 signal time_speed_changed
+signal new_day
 
 enum TIME_SPEED{
 	NORMAL,
@@ -34,8 +35,8 @@ var levels = {
 onready var timer = $Timer
 
 var current_level = 0 setget set_current_level, get_current_level
-var current_time_speed = TIME_SPEED.NORMAL setget set_time_speed, get_time_speed
-var current_time = 0#in minutes
+var current_time_speed = TIME_SPEED.FAST setget set_time_speed, get_time_speed
+var current_time = 720#in minutes
 var _level_obj = null
 
 #initialize
@@ -97,7 +98,9 @@ func stop_world_time():
 func _update_world_time():
 	current_time += 1
 	
-	if current_time == 1440: current_time = 0
+	if current_time == 1440: 
+		emit_signal("new_day")
+		current_time = 0
 	emit_signal("time_passed",current_time)
 
 func set_time_speed(value):

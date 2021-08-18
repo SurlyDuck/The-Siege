@@ -13,6 +13,9 @@ signal window_selected
 signal updated_items
 signal current_player_inventory_updated
 
+#spawn size for each day
+export(Array,int) var spawn_size = [10]
+
 onready var camera = $Camera
 onready var players = $Players
 onready var areas = $Areas
@@ -20,6 +23,8 @@ onready var supplies = $Supplies
 onready var weapons = $Weapons
 onready var zombies = $Zombies
 onready var entrances = $Entrances
+onready var spawn_points = $SpawnPoints
+onready var spawn_timer = $SpawnTimer
 
 const camera_speed = 15
 
@@ -29,6 +34,8 @@ var _on_siege = true
 var _items = []
 var _current_player_inventory = null
 var selected_player_id = 0
+var current_day = 0
+var day_spawn = 0
 
 func init():
 	init_players()
@@ -41,8 +48,6 @@ func init():
 	randomize()
 	#TODO: init camera
 	
-	
-
 #to move the camera
 func _physics_process(delta):
 	camera.translate(cam_dir * camera_speed * delta)
@@ -83,6 +88,10 @@ func init_entrances():
 			entrance.init()
 		else:
 			continue
+
+#init single zombie
+func init_zombie(zombie):
+	zombie.init(areas,entrances,players)
 
 func get_camera():
 	return camera
@@ -148,6 +157,9 @@ func update_camera_dir(keys):
 	cam_dir.x = horizontal
 	cam_dir.y = vertical
 
+func update_day():
+	current_day += 1
+
 func update_camera_dir_fixed(keys):
 	var horizontal = keys.count('Left') * -1 + keys.count('Right')
 	var vertical = keys.count('Down') * -1 + keys.count('Up')
@@ -168,3 +180,44 @@ func add_supply(supply,area):
 
 func remove_supply(supply):
 	pass
+
+#check if it's spawn time, if so start the spawn timer
+#and start the spawning routine
+func check_spawn_time(time):
+	if time == Globals.night_time:
+		day_spawn = spawn_size[current_day]
+		spawn_timer.connect('timeout',self,'spawn_zombie')
+		
+
+#if is dawn time all zombies must go into hibernation
+func check_dawn_time(time):
+	pass
+
+#at = spawn point (child of SpawnPoints)
+#random = if true will choose a random spawn point
+#check_limit = if true it won't spawn if day_spawn == 0
+func spawn_zombie(at=null,random=true,check_limit=true):
+	if check_limit and day_spawn == 0: return
+	
+	var zombie = preload('res://scenes/Zombie.tscn').instance()
+	
+	if check_limit:
+		day_spawn -= 1
+	
+	if random:
+		var r = randi() % spawn_points.get_children().size()
+		zombies.add_child(zombie)
+		zombie.global_transform.origin = spawn_points.get_children()[r].global_transform.origin 
+		init_zombie(zombie)
+	print(zombie.name)
+	#TODO: spawn in 'at' position
+
+
+
+
+
+
+
+
+
+

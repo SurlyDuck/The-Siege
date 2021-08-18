@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=2]
+[gd_scene load_steps=17 format=2]
 
 [ext_resource path="res://scenes/levels/mesh_scene/HouseMesh.tscn" type="PackedScene" id=1]
 [ext_resource path="res://resources/env1.tres" type="Environment" id=2]
@@ -7,7 +7,6 @@
 [ext_resource path="res://scenes/Camera.tscn" type="PackedScene" id=5]
 [ext_resource path="res://scenes/levels/navigation/InsideArea.tscn" type="PackedScene" id=6]
 [ext_resource path="res://scenes/supplies/Bottle.tscn" type="PackedScene" id=7]
-[ext_resource path="res://scenes/Zombie.tscn" type="PackedScene" id=8]
 [ext_resource path="res://scenes/levels/navigation/OutsideArea.tscn" type="PackedScene" id=9]
 [ext_resource path="res://scenes/levels/entrances/Entrances.tscn" type="PackedScene" id=10]
 [ext_resource path="res://scenes/AreaDetection.tscn" type="PackedScene" id=11]
@@ -31,6 +30,7 @@ extents = Vector3( 23.3291, 1, 29.1979 )
 
 [node name="Level0" type="Spatial"]
 script = ExtResource( 4 )
+spawn_size = [ 10, 10, 10 ]
 
 [node name="Lights" type="Spatial" parent="."]
 __meta__ = {
@@ -38,13 +38,12 @@ __meta__ = {
 }
 
 [node name="DirectionalLight" type="DirectionalLight" parent="Lights"]
-transform = Transform( 1, 0, 0, 0, 0.118387, 0.992968, 0, -0.992968, 0.118387, 6.09119, 20.9181, 1.06838 )
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 6.09119, 20.9181, 1.06838 )
 light_energy = 0.5
 light_specular = 0.0
 light_bake_mode = 2
 directional_shadow_mode = 0
 __meta__ = {
-"_edit_lock_": true,
 "_editor_description_": ""
 }
 
@@ -56,96 +55,6 @@ __meta__ = {
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.51038, 0.3, -11.606 )
 
 [node name="Zombies" type="Spatial" parent="."]
-
-[node name="Zombie" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.10241, 0.3, 8.58699 )
-
-[node name="Zombie2" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -7.70595, 0.3, 8.58699 )
-
-[node name="Zombie3" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -7.70595, 0.3, -7.24286 )
-
-[node name="Zombie4" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0413, 0.3, -22.952 )
-
-[node name="Zombie5" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -8.15005, 0.3, -29.8681 )
-
-[node name="Zombie6" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -8.15005, 0.3, -35.1422 )
-
-[node name="Zombie7" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 5.98376, 0.3, -35.1422 )
-
-[node name="Zombie8" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5714, 0.3, -35.1422 )
-
-[node name="Zombie9" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5714, 0.3, -32.2102 )
-
-[node name="Zombie10" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 26.865, 0.3, -35.1393 )
-
-[node name="Zombie11" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 31.3824, 0.3, -30.9788 )
-
-[node name="Zombie12" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 31.3824, 0.3, -30.9788 )
-
-[node name="Zombie13" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 31.3824, 0.3, 8.19847 )
-
-[node name="Zombie14" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 29.0206, 0.3, 13.4368 )
-
-[node name="Zombie15" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 29.0206, 0.3, -24.5847 )
-
-[node name="Zombie16" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 31.7673, 0.3, -24.5847 )
-
-[node name="Zombie17" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 31.7673, 0.3, -33.5504 )
-
-[node name="Zombie18" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6261, 0.3, -27.9466 )
-
-[node name="Zombie19" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6261, 0.3, -1.85632 )
-
-[node name="Zombie20" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6261, 0.3, -1.85632 )
-
-[node name="Zombie21" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6261, 0.3, 6.15408 )
-
-[node name="Zombie22" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 23.1938, 0.3, 6.15408 )
-
-[node name="Zombie23" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 23.1938, 0.3, 9.46277 )
-
-[node name="Zombie24" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 27.1936, 0.3, 9.46277 )
-
-[node name="Zombie25" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1936, 0.3, 9.46277 )
-
-[node name="Zombie26" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8521, 0.3, 9.46277 )
-
-[node name="Zombie27" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8521, 0.3, 9.46277 )
-
-[node name="Zombie28" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 7.24021, 0.3, 11.9343 )
-
-[node name="Zombie29" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12791, 0.3, 11.9343 )
-
-[node name="Zombie30" parent="Zombies" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12791, 0.3, 4.60931 )
 
 [node name="DebugEnv" type="WorldEnvironment" parent="."]
 process_priority = -1
@@ -226,29 +135,34 @@ shape = SubResource( 3 )
 [node name="Colt" parent="Weapons" instance=ExtResource( 12 )]
 transform = Transform( -6.55671e-08, -1.5, 0, 1.5, -6.55671e-08, 0, 0, 0, 1.5, 9.08913, 0.645966, -12.6205 )
 
-[node name="Entrances" parent="." instance=ExtResource( 10 )]
+[node name="SpawnPoints" type="Spatial" parent="."]
 
-[node name="MeshInstance" type="MeshInstance" parent="."]
+[node name="MeshInstance" type="MeshInstance" parent="SpawnPoints"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8707, 0.959259, -37.7889 )
 mesh = SubResource( 4 )
 material/0 = null
 
-[node name="MeshInstance2" type="MeshInstance" parent="."]
+[node name="MeshInstance2" type="MeshInstance" parent="SpawnPoints"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8707, 0.959259, 14.612 )
 mesh = SubResource( 4 )
 material/0 = null
 
-[node name="MeshInstance3" type="MeshInstance" parent="."]
+[node name="MeshInstance3" type="MeshInstance" parent="SpawnPoints"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 32.1481, 0.959259, 13.4793 )
 mesh = SubResource( 4 )
 material/0 = null
 
-[node name="MeshInstance4" type="MeshInstance" parent="."]
+[node name="MeshInstance4" type="MeshInstance" parent="SpawnPoints"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 32.1481, 0.959259, -37.7096 )
 mesh = SubResource( 4 )
 material/0 = null
+
+[node name="Entrances" parent="." instance=ExtResource( 10 )]
 
 [node name="Camera" parent="." instance=ExtResource( 5 )]
 transform = Transform( 0.685921, -0.324013, 0.651558, 0, 0.895396, 0.445271, -0.727676, -0.305421, 0.614171, 43.4578, 23.4969, 13.9946 )
 size = 30.0
 far = 150.0
+
+[node name="SpawnTimer" type="Timer" parent="."]
+autostart = true
