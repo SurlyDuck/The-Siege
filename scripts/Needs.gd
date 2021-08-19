@@ -10,12 +10,24 @@ extends Node
 
 var needs = {}
 var decrease_value = 1 #change with the game speed
+var game_speed = 1.0 setget set_game_speed
 
-func init():
+func init(game_speed):
+	self.game_speed = game_speed
+	
 	for need in get_children():
 		needs[need.name] = 100
 		
+		need.get_child(0).set_wait_time(game_speed)
 		need.get_child(0).connect('timeout',self,'update_need',[need.name])
+
+func set_game_speed(value):
+	game_speed = value
+	
+	#update speed
+	for need in get_children():
+		need.get_child(0).set_wait_time(game_speed)
+		need.get_child(0).start(game_speed)
 
 func update_need(need,value=-1):
 	if value == -1:

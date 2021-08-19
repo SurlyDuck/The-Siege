@@ -353,7 +353,7 @@ __meta__ = {
 [node name="WorldInfo" type="Control" parent="World"]
 anchor_left = 1.0
 anchor_right = 1.0
-margin_left = -119.0
+margin_left = -151.0
 margin_bottom = 89.0
 __meta__ = {
 "_edit_use_anchors_": false
@@ -378,21 +378,32 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="PauseButton" type="Button" parent="World/WorldInfo"]
+[node name="FastSpeedButton2" type="Button" parent="World/WorldInfo"]
+margin_left = 76.0
 margin_top = 56.0
-margin_right = 23.0
+margin_right = 112.0
 margin_bottom = 76.0
-text = "P"
+text = ">>>"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="StartButton" type="Button" parent="World/WorldInfo"]
-margin_left = 32.0
+[node name="NormalSpeedButton" type="Button" parent="World/WorldInfo"]
+margin_left = 4.0
 margin_top = 56.0
-margin_right = 55.0
+margin_right = 28.0
 margin_bottom = 76.0
-text = "S"
+text = ">"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="FastSpeedButton" type="Button" parent="World/WorldInfo"]
+margin_left = 36.0
+margin_top = 56.0
+margin_right = 64.0
+margin_bottom = 76.0
+text = ">>"
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -482,6 +493,9 @@ __meta__ = {
 }
 
 [connection signal="pressed" from="World/Menus/InventoryButton" to="." method="show_player_level_inventory"]
+[connection signal="pressed" from="World/WorldInfo/FastSpeedButton2" to="." method="_on_speed_button_pressed" binds= [ 2 ]]
+[connection signal="pressed" from="World/WorldInfo/NormalSpeedButton" to="." method="_on_speed_button_pressed" binds= [ 0 ]]
+[connection signal="pressed" from="World/WorldInfo/FastSpeedButton" to="." method="_on_speed_button_pressed" binds= [ 1 ]]
 [connection signal="mouse_entered" from="World/TopRightCorner" to="." method="_on_mouse_entered_corner" binds= [ "Up", "Right" ]]
 [connection signal="mouse_exited" from="World/TopRightCorner" to="." method="_on_mouse_exited_corner" binds= [ "Up", "Right" ]]
 [connection signal="mouse_entered" from="World/TopLeftCorner" to="." method="_on_mouse_entered_corner" binds= [ "Up", "Left" ]]

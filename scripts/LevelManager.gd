@@ -36,8 +36,11 @@ var _current_player_inventory = null
 var selected_player_id = 0
 var current_day = 0
 var day_spawn = 0
+var game_speed = 1.0 setget set_game_speed
 
-func init():
+func init(game_speed):
+	self.game_speed = game_speed
+	
 	init_players()
 	init_supplies()
 	init_weapons()
@@ -63,7 +66,7 @@ func _physics_process(delta):
 	
 func init_players():
 	for player in players.get_children():
-		player.init(areas,supplies,zombies,entrances)
+		player.init(areas,supplies,zombies,entrances,game_speed)
 		
 		#signals
 		player.connect('grabbed_supplies',self,'update_items')
@@ -101,6 +104,14 @@ func get_items():
 
 func get_current_player_inventory():
 	return _current_player_inventory
+
+func set_game_speed(value):
+	game_speed = value
+	update_player_game_speed()
+
+func update_player_game_speed():
+	for player in players.get_children():
+		player.set_game_speed(game_speed)
 
 func update_current_player_inventory():
 	_current_player_inventory = players.get_child(selected_player_id).get_inventory()

@@ -8,6 +8,7 @@ extends Control
 
 signal new_border_state
 signal level_item_selected
+signal speed_button_pressed
 
 onready var _needs_panel = $World/Needs
 onready var _entrance_panel = $World/EntranceInfo
@@ -163,6 +164,9 @@ func update_current_player_inventory(inventory):
 func _on_level_inventory_slot_pressed(obj):
 	emit_signal("level_item_selected",obj)
 
+func _on_speed_button_pressed(value):
+	emit_signal("speed_button_pressed",value)
+	
 func _on_mouse_entered_border(extra_arg_0):
 	border_state.append(extra_arg_0)
 	emit_signal("new_border_state",border_state)

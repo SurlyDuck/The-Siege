@@ -42,12 +42,15 @@ func init_world():
 	_world.connect('new_day',lvl,'update_day')
 	_world.connect('time_passed',lvl,'check_spawn_time')
 	_world.connect('time_passed',lvl,'check_dawn_time')
+	_world.connect('time_speed_changed',lvl,'set_game_speed')
 	
 	yield(self,"ui_initialized")
 	#ui signals that connect to the world level
 	_ui.connect("new_border_state",lvl,'update_camera_dir_fixed')
 	_ui.connect("level_item_selected",lvl,'give_current_player_item')
 	
+	#ui signals that connect to the world
+	_ui.connect("speed_button_pressed",_world,'set_time_speed')
 	
 func init_input():
 	_input.init(_ui,_world.get_level_obj().get_camera())

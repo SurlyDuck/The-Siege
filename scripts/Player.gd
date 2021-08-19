@@ -44,10 +44,11 @@ var zombies = null
 var entrances = null
 var need_threshold = 30
 var items_to_fetch = []
+var game_speed = 0 setget set_game_speed
 
 const ZOMBIE_DISTANCE_THRESHOLD = 2.0 #zombies are a bit too close to the player below this
 
-func init(nav_areas,supplies,zombies,entrances):
+func init(nav_areas,supplies,zombies,entrances,game_speed):
 	initialize(100,move_speed,self)
 	id = player_id
 	_selectable = selectable
@@ -55,6 +56,7 @@ func init(nav_areas,supplies,zombies,entrances):
 	self.supplies = supplies
 	self.zombies = zombies
 	self.entrances = entrances
+	self.game_speed = game_speed
 	load_outline()
 	hide_weapons_mesh(mesh)
 	hide_objects_mesh(mesh)
@@ -66,7 +68,7 @@ func init(nav_areas,supplies,zombies,entrances):
 	fsm.init(self,navigation_areas,speed,supplies,inventory,entrances)
 	
 	#init needs system
-	needs.init()
+	needs.init(game_speed)
 	
 func _physics_process(delta):
 	if is_fsm_ready():
@@ -363,7 +365,22 @@ func get_inventory_supply(s_type):
 	
 	return final_supply
 
-
+func set_game_speed(value):
+	game_speed = value
+	
+	#update needs speed
+	needs.set_game_speed(value)
+	#update consurmerTimerSpeed
+	consumer_timer.set_wait_time(value)
+	consumer_timer.start(value)
+	#player movement speed
+	if value < 1 and value >= 0.5:
+		speed = move_speed * 1.5
+	elif value < 0.5:
+		speed = move_speed * 2
+	else: speed = move_speed
+	
+	
 func add_inventory_item(item):
 	item.get_parent().remove_child(item)
 	inventory.add_child(item)
