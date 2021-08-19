@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://scripts/Supply.gd" type="Script" id=1]
+[ext_resource path="res://assets/misc/bread.glb" type="PackedScene" id=2]
+
+[node name="Bread" type="Spatial" groups=[
+"Supply",
+]]
+script = ExtResource( 1 )
+supply_type = 1
+price = 10.0
+amount = 50
+supply_name = "Bread"
+
+[node name="breadMesh" parent="." instance=ExtResource( 2 )]

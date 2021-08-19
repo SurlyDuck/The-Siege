@@ -34,6 +34,7 @@ gdscript/warnings/unused_signal=false
 
 window/size/width=960
 window/size/height=540
+window/size/fullscreen=true
 window/stretch/mode="2d"
 window/stretch/aspect="keep"
 
@@ -112,4 +113,5 @@ select={
 quality/driver/driver_name="GLES2"
 vram_compression/import_etc=true
 vram_compression/import_etc2=false
+quality/filters/anisotropic_filter_level=2
 environment/default_environment="res://default_env.tres"
