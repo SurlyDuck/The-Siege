@@ -41,6 +41,7 @@ func init_world():
 	#world signals that connect to the level
 	_world.connect('new_day',lvl,'update_day')
 	_world.connect('time_passed',lvl,'check_spawn_time')
+	_world.connect('time_passed',lvl,'check_dawn_time')
 	
 	yield(self,"ui_initialized")
 	#ui signals that connect to the world level

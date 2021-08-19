@@ -191,13 +191,19 @@ func check_spawn_time(time):
 
 #if is dawn time all zombies must go into hibernation
 func check_dawn_time(time):
-	pass
+	if time == Globals.dawn_time:
+		for zombie in zombies.get_children():
+			if zombie.is_dead(): continue
+			
+			zombie.set_hibernating(true)
 
 #at = spawn point (child of SpawnPoints)
 #random = if true will choose a random spawn point
 #check_limit = if true it won't spawn if day_spawn == 0
 func spawn_zombie(at=null,random=true,check_limit=true):
-	if check_limit and day_spawn == 0: return
+	if check_limit and day_spawn == 0: 
+		spawn_timer.disconnect('timeout',self,'spawn_zombie')
+		return
 	
 	var zombie = preload('res://scenes/Zombie.tscn').instance()
 	

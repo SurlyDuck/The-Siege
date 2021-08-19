@@ -16,6 +16,7 @@ var states_scores = {
 	"Breaking":0,
 	"Entering":0,
 	"Attacking":0,
+	"Hibernating":0,
 	"Dead":0
 }
 
@@ -27,6 +28,7 @@ export(bool) var selectable = false
 onready var fsm = $FSM
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
+var hibernating = false setget set_hibernating, is_hibernating
 var entrances = []
 var players = []
 var last_damaged_entrance = null
@@ -57,6 +59,7 @@ func _physics_process(delta):
 func update_states_score():
 	reset_state_scores()
 	if health <= 0: states_scores["Dead"] = 1000
+	if hibernating: states_scores["Hibernating"] = 999
 	
 	states_scores['Wandering'] += 10
 	
@@ -89,6 +92,12 @@ func set_fsm_ready(value):
 
 func is_fsm_ready():
 	return _fsm_ready
+
+func set_hibernating(value):
+	hibernating = value
+
+func is_hibernating():
+	return hibernating
 
 #return true if is close to any entrance
 func _is_close_to_entrance():

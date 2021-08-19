@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=2]
+[gd_scene load_steps=17 format=2]
 
 [ext_resource path="res://scenes/mesh_scenes/zombie_mesh.tscn" type="PackedScene" id=1]
 [ext_resource path="res://resources/creature_collision0.tres" type="Shape" id=2]
@@ -11,6 +11,7 @@
 [ext_resource path="res://scripts/Attacking.gd" type="Script" id=9]
 [ext_resource path="res://resources/fonts/a_FILES/Roboto-Black.ttf" type="DynamicFontData" id=10]
 [ext_resource path="res://scripts/creatures/states/Dead.gd" type="Script" id=11]
+[ext_resource path="res://scripts/creatures/states/Hibernating.gd" type="Script" id=12]
 
 [sub_resource type="DynamicFont" id=1]
 size = 50
@@ -81,6 +82,9 @@ script = ExtResource( 8 )
 
 [node name="Attacking" type="Node" parent="FSM"]
 script = ExtResource( 9 )
+
+[node name="Hibernating" type="Node" parent="FSM"]
+script = ExtResource( 12 )
 
 [node name="Dead" type="Node" parent="FSM"]
 script = ExtResource( 11 )
