@@ -49,6 +49,7 @@ func init(game_speed):
 	update_items()
 	update_current_player(selected_player_id)
 	randomize()
+	
 	#TODO: init camera
 	
 #to move the camera
@@ -63,6 +64,9 @@ func _physics_process(delta):
 	#cam_dir_fixed will keep the dir state
 	camera.translate(cam_dir_fixed.normalized() * camera_speed * delta)
 	camera.transform = camera.transform.orthonormalized()
+	
+	if Input.is_action_just_pressed("select"):
+		$SiegeMaterialRaw/Rack/Node.destroy()
 	
 func init_players():
 	for player in players.get_children():
