@@ -408,6 +408,61 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="FurnitureInfo" type="Control" parent="World"]
+visible = false
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -180.0
+margin_top = -183.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Panel" type="Panel" parent="World/FurnitureInfo"]
+margin_top = 54.0
+margin_right = 178.0
+margin_bottom = 180.0
+
+[node name="TitleLabel" type="Label" parent="World/FurnitureInfo/Panel"]
+margin_top = -16.0
+margin_right = 175.0
+margin_bottom = -2.0
+text = "Object name"
+clip_text = true
+
+[node name="DescLabel" type="Label" parent="World/FurnitureInfo/Panel"]
+margin_top = 93.0
+margin_right = 175.0
+margin_bottom = 127.0
+text = "Object Description"
+valign = 2
+autowrap = true
+clip_text = true
+
+[node name="AmountLabel" type="Label" parent="World/FurnitureInfo/Panel"]
+margin_top = 5.0
+margin_right = 140.0
+margin_bottom = 24.0
+text = "Amount:"
+autowrap = true
+clip_text = true
+
+[node name="TypeLabel" type="Label" parent="World/FurnitureInfo/Panel"]
+margin_top = 21.0
+margin_right = 140.0
+margin_bottom = 40.0
+text = "Type:"
+autowrap = true
+clip_text = true
+
+[node name="DestroyButton" type="Button" parent="World/FurnitureInfo/Panel"]
+margin_top = 64.0
+margin_right = 69.0
+margin_bottom = 84.0
+text = "DESTROY"
+
 [node name="TopRightCorner" type="Control" parent="World"]
 anchor_left = 1.0
 anchor_right = 1.0
@@ -415,6 +470,7 @@ margin_left = -40.0
 margin_right = 10.0
 margin_bottom = 40.0
 __meta__ = {
+"_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
@@ -423,6 +479,7 @@ margin_left = -10.0
 margin_right = 40.0
 margin_bottom = 40.0
 __meta__ = {
+"_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
@@ -433,6 +490,7 @@ margin_top = 40.0
 margin_right = 40.0
 margin_bottom = -40.0
 __meta__ = {
+"_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
@@ -445,6 +503,7 @@ margin_top = 40.0
 margin_right = 10.0
 margin_bottom = -40.0
 __meta__ = {
+"_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
@@ -455,6 +514,7 @@ margin_top = -10.0
 margin_right = -40.0
 margin_bottom = 40.0
 __meta__ = {
+"_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
@@ -467,6 +527,7 @@ margin_top = -40.0
 margin_right = -40.0
 margin_bottom = 10.0
 __meta__ = {
+"_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
@@ -477,6 +538,7 @@ margin_left = -10.0
 margin_top = -40.0
 margin_right = 40.0
 __meta__ = {
+"_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
@@ -489,6 +551,7 @@ margin_left = -40.0
 margin_top = -40.0
 margin_right = 10.0
 __meta__ = {
+"_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
@@ -496,6 +559,7 @@ __meta__ = {
 [connection signal="pressed" from="World/WorldInfo/FastSpeedButton2" to="." method="_on_speed_button_pressed" binds= [ 2 ]]
 [connection signal="pressed" from="World/WorldInfo/NormalSpeedButton" to="." method="_on_speed_button_pressed" binds= [ 0 ]]
 [connection signal="pressed" from="World/WorldInfo/FastSpeedButton" to="." method="_on_speed_button_pressed" binds= [ 1 ]]
+[connection signal="pressed" from="World/FurnitureInfo/Panel/DestroyButton" to="." method="_on_destroy_furniture_pressed"]
 [connection signal="mouse_entered" from="World/TopRightCorner" to="." method="_on_mouse_entered_corner" binds= [ "Up", "Right" ]]
 [connection signal="mouse_exited" from="World/TopRightCorner" to="." method="_on_mouse_exited_corner" binds= [ "Up", "Right" ]]
 [connection signal="mouse_entered" from="World/TopLeftCorner" to="." method="_on_mouse_entered_corner" binds= [ "Up", "Left" ]]

@@ -16,14 +16,19 @@ export var shard_container := @"../../" setget set_shard_container
 const DestructionUtils = preload("res://addons/destruction/DestructionUtils.gd")
 
 func destroy() -> void:
+	print(get_node(shard_container).get_global_transform().origin)
+	get_node(shard_container).get_global_transform().origin = get_parent().get_parent().get_global_transform().origin
+	print(get_node(shard_container).get_global_transform().origin)
+	
 	var shards := DestructionUtils.create_shards(shard_scene.instance(), shard_template)
 	get_node(shard_container).add_child(shards)
+	
+	
 	#Steapa note: had to make this to change collision layer masks for the shards
 	for shard in shards.get_children():
 		shard.set_collision_layer(4)
 		shard.set_collision_mask(4)
 	
-	shards.get_global_transform().origin = get_parent().get_global_transform().origin
 	get_parent().hide()
 	
 	

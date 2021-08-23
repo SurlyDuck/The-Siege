@@ -18,6 +18,5 @@ surfaces/0 = {
 }
 
 [node name="Rack" type="MeshInstance"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.53276, 1.30086, -16.8377 )
 mesh = SubResource( 2 )
 material/0 = null

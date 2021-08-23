@@ -17,6 +17,11 @@ enum RAW_MATERIAL {
 	GLASS
 }
 
+enum ORDERS{
+	DESTROY,
+	MOVE
+}
+
 func ascending_sorter(e1,e2):
 	if e1[0] < e2[0]:
 		return true

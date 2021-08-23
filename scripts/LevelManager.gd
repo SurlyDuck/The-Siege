@@ -10,7 +10,7 @@ extends Spatial
 signal player_selected
 signal door_selected
 signal window_selected
-signal object_selected
+signal furniture_selected
 signal updated_items
 signal current_player_inventory_updated
 
@@ -113,6 +113,13 @@ func get_items():
 func get_current_player_inventory():
 	return _current_player_inventory
 
+#give an order to all players
+#TODO: THIS WON'T WORK WELL WITH MULTIPLE PLAYERS. INSTEAD OF GIVING TO ALL
+#PLAYERS, INSTEAD KEEP SEARCHING FOR IDLE ONES AND GIVE IT TO THEM.
+func give_order(order):
+	for player in players.get_children():
+		player.add_order(order)
+
 func set_game_speed(value):
 	game_speed = value
 	update_player_game_speed()
@@ -136,6 +143,8 @@ func give_current_player_item(item):
 	
 	player.fetch_item(item)
 
+
+
 func update_items():
 	_items = supplies.get_children() + weapons.get_children()
 	
@@ -157,7 +166,8 @@ func select_object():
 	#siege material
 	for material in siege_material.get_children():
 		if material.is_selectable() and material.is_player_hovering():
-			emit_signal("object_selected",material)
+			if material.is_in_group('Furniture'):
+				emit_signal("furniture_selected",material)
 
 func select_door():
 	for entrance in entrances.get_children():

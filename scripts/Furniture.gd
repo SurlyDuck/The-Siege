@@ -16,11 +16,11 @@ export(NodePath) var detection_area = '..'
 
 onready var destruction_node = null
 
-
 func init():
 	destruction_node = get_child(0).get_child(0)
 	
 	set_selectable(can_select)
+	#set_object_name(furniture_name)
 	
 	if is_selectable():
 		detection_area = get_node(detection_area)
@@ -30,7 +30,18 @@ func init():
 func destroy():
 	destruction_node.destroy()
 	set_raw(true)
-	
+
+func get_name():
+	return furniture_name
+
+func get_desc():
+	return furniture_desc
+
+func get_material_type():
+	return material_type
+
+func get_amount():
+	return amount
 
 func _on_mouse_entered():
 	set_player_hovering(true)

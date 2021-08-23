@@ -11,7 +11,7 @@ signal supply_consumed
 signal grabbed_supplies
 
 var outlines_material = []
-
+var orders = []
 
 #each state and their base score
 var states_scores = {
@@ -21,7 +21,8 @@ var states_scores = {
 	"Drinking":0,
 	"Fetching":0,
 	"Shooting":0,
-	"Avoiding":0
+	"Avoiding":0,
+	"Destroying":0
 }
 
 var _current_outline_meshs = []
@@ -138,8 +139,8 @@ func update_state_score():
 		states_scores["Shooting"] += 12.0
 	if are_zombies_too_close() and has_weapon(): #gather distance to shoot
 		states_scores["Avoiding"] += 30.0
-		pass
-	
+	if has_destroy_orders():
+		states_scores["Destroying"] += 10.5
 	#print(needs_values)
 	#TODO: update thirsty
 	
@@ -180,6 +181,13 @@ func has_weapon():
 
 func has_items_to_fetch():
 	return items_to_fetch.size() != 0
+
+func has_destroy_orders():
+	for order in orders:
+		if order.keys()[0] == Globals.ORDERS.DESTROY:
+			return true
+	
+	return false
 
 func are_zombies_breaking():
 	for zombie in zombies.get_children():
@@ -267,6 +275,9 @@ func get_closest_zombie_to(to,inside_only=false):
 	zombies_list.sort_custom(Globals,"ascending_sorter")
 	
 	return zombies_list[0][1]
+
+func get_orders():
+	return orders
 
 func shoot_through_window():
 	var window = get_closest_besieged_window()
@@ -390,6 +401,16 @@ func add_inventory_item(item):
 	
 	emit_signal("grabbed_supplies")
 
+func add_order(_order):
+	for order in orders:
+		if order.keys()[0] == _order.keys()[0]:
+			if order.values()[0] == _order.values()[0]:
+				print('identical order')
+				return
+	
+	orders.append(_order)
+	
+
 func use_supply(supply,_timer=false):
 	#TODO: check if isn't being attacked. If so, stop everything
 	#and emmit the supply_consumed signal.
@@ -422,7 +443,12 @@ func use_supply(supply,_timer=false):
 		need_func.call_func(supply.use(10))
 	
 
+func remove_order(id):
+	pass
 
+func destroy_furniture(furniture):
+	furniture.destroy()
+	pass
 
 
 

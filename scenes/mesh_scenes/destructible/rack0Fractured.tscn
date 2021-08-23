@@ -489,199 +489,199 @@ surfaces/0 = {
 [node name="RackFractured" type="Spatial"]
 
 [node name="Cube037_cell" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.96896, 2.03682, -17.5025 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6876, 0.454916, -0.735451 )
 
 [node name="Cube037_cell001" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.81434, 1.6227, -17.4607 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.157785, 0.0407956, -0.69365 )
 mesh = SubResource( 2 )
 material/0 = null
 
 [node name="Cube037_cell002" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.04088, 0.436733, -17.2266 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.61568, -1.14517, -0.459551 )
 mesh = SubResource( 4 )
 material/0 = null
 
 [node name="Cube037_cell003" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.09727, 0.879514, -17.1695 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.440714, -0.70239, -0.402451 )
 
 [node name="Cube037_cell004" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.76424, 3.63793, -17.6742 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.892316, 2.05603, -0.907151 )
 mesh = SubResource( 6 )
 material/0 = null
 
 [node name="Cube037_cell005" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.54423, 0.694227, -17.5187 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.11233, -0.887677, -0.75165 )
 mesh = SubResource( 8 )
 material/0 = null
 
 [node name="Cube037_cell006" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.99086, 1.98764, -17.5025 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.334304, 0.405736, -0.735451 )
 mesh = SubResource( 10 )
 material/0 = null
 
 [node name="Cube037_cell007" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.21143, 2.07969, -17.4613 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.445125, 0.497786, -0.694251 )
 mesh = SubResource( 12 )
 material/0 = null
 
 [node name="Cube037_cell008" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.02262, 3.63425, -17.7127 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.366065, 2.05235, -0.945651 )
 mesh = SubResource( 14 )
 material/0 = null
 
 [node name="Cube037_cell009" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3557, 3.22474, -17.7397 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.30086, 1.64284, -0.972651 )
 mesh = SubResource( 16 )
 material/0 = null
 
 [node name="Cube037_cell010" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.73734, 2.50428, -17.4451 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0807844, 0.922376, -0.678052 )
 mesh = SubResource( 18 )
 material/0 = null
 
 [node name="Cube037_cell011" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.29536, 1.45678, -17.7682 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3612, -0.125124, -1.00115 )
 mesh = SubResource( 20 )
 material/0 = null
 
 [node name="Cube037_cell012" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.60198, 3.21237, -17.5168 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05458, 1.63047, -0.749751 )
 mesh = SubResource( 22 )
 material/0 = null
 
 [node name="Cube037_cell013" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.63845, 1.32826, -17.5609 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.01811, -0.253644, -0.793851 )
 mesh = SubResource( 24 )
 material/0 = null
 
 [node name="Cube037_cell014" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.58209, 2.01672, -17.7063 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07447, 0.434816, -0.939252 )
 mesh = SubResource( 26 )
 material/0 = null
 
 [node name="Cube037_cell015" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.09069, 1.47188, -17.7619 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.434135, -0.110024, -0.994851 )
 mesh = SubResource( 28 )
 material/0 = null
 
 [node name="Cube037_cell016" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.09732, 3.19413, -17.1695 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.440765, 1.61223, -0.402451 )
 
 [node name="Cube037_cell017" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.26815, 0.868269, -17.7554 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.38841, -0.713635, -0.988351 )
 mesh = SubResource( 30 )
 material/0 = null
 
 [node name="Cube037_cell018" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.40444, 2.61548, -17.1695 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25212, 1.03358, -0.402451 )
 
 [node name="Cube037_cell019" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.04887, 1.02243, -17.4806 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.392315, -0.559474, -0.713551 )
 mesh = SubResource( 32 )
 material/0 = null
 
 [node name="Cube037_cell020" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.00366, 0.476584, -17.4877 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.347105, -1.10532, -0.72065 )
 mesh = SubResource( 34 )
 material/0 = null
 
 [node name="Cube037_cell021" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65588, 0.998592, -17.5714 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.00068, -0.583312, -0.80435 )
 mesh = SubResource( 36 )
 material/0 = null
 
 [node name="Cube037_cell022" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.09483, 0.729096, -17.4512 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.438275, -0.852808, -0.684151 )
 mesh = SubResource( 38 )
 material/0 = null
 
 [node name="Cube037_cell023" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.49803, 0.490507, -17.5038 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15853, -1.0914, -0.73675 )
 mesh = SubResource( 40 )
 material/0 = null
 
 [node name="Cube037_cell024" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.33687, 3.77279, -17.4748 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.319686, 2.19089, -0.707751 )
 mesh = SubResource( 42 )
 material/0 = null
 
 [node name="Cube037_cell025" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.78541, 1.77941, -17.5247 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.871146, 0.197506, -0.757651 )
 mesh = SubResource( 44 )
 material/0 = null
 
 [node name="Cube037_cell026" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.52977, 2.03682, -17.1695 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.126786, 0.454916, -0.402451 )
 
 [node name="Cube037_cell027" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.46105, 0.432269, -17.2266 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.804495, -1.14964, -0.459551 )
 mesh = SubResource( 46 )
 material/0 = null
 
 [node name="Cube037_cell028" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.08215, 3.67281, -17.3389 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.425594, 2.09091, -0.57185 )
 mesh = SubResource( 48 )
 material/0 = null
 
 [node name="Cube037_cell029" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.23944, 0.45489, -17.7637 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.582884, -1.12701, -0.996651 )
 mesh = SubResource( 50 )
 material/0 = null
 
 [node name="Cube037_cell030" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.40871, 2.61548, -17.1695 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.24785, 1.03358, -0.402451 )
 
 [node name="Cube037_cell031" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6209, 3.6474, -17.3751 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03566, 2.0655, -0.60805 )
 mesh = SubResource( 52 )
 material/0 = null
 
 [node name="Cube037_cell032" type="MeshInstance" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0856, 3.20269, -17.7719 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.429044, 1.62079, -1.00485 )
 mesh = SubResource( 54 )
 material/0 = null
 
 [node name="Cube037_cell033" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.30705, 2.03682, -17.1695 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.349506, 0.454916, -0.402451 )
 
 [node name="Cube037_cell034" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.53276, 3.19413, -17.3372 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.876205, 1.61223, -0.570151 )
 
 [node name="Cube037_cell035" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.96896, 2.61548, -17.3366 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6876, 1.03358, -0.56955 )
 
 [node name="Cube037_cell036" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.53276, 3.19413, -17.6079 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.876205, 1.61223, -0.840851 )
 
 [node name="Cube037_cell037" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.59521, 3.19413, -17.8377 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0613455, 1.61223, -1.07065 )
 
 [node name="Cube037_cell038" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.53276, 3.19413, -17.3391 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.876205, 1.61223, -0.572051 )
 
 [node name="Cube037_cell039" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25174, 3.19413, -17.1695 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.404816, 1.61223, -0.402451 )
 
 [node name="Cube037_cell040" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.09174, 3.19413, -17.1695 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.435185, 1.61223, -0.402451 )
 
 [node name="Cube037_cell041" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25149, 3.19413, -17.8377 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.405065, 1.61223, -1.07065 )
 
 [node name="Cube037_cell042" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.09799, 1.45817, -17.1695 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.441435, -0.123734, -0.402451 )
 
 [node name="Cube037_cell043" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.53276, 2.03682, -17.252 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.876205, 0.454916, -0.484952 )
 
 [node name="Cube037_cell044" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 4.53276, 1.45817, -17.3366 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.876205, -0.123734, -0.56955 )
 
 [node name="Cube037_cell045" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2502, 2.61548, -17.8377 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.406356, 1.03358, -1.07065 )
 
 [node name="Cube037_cell046" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.96896, 2.61548, -17.3389 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6876, 1.03358, -0.57185 )
 
 [node name="Cube037_cell047" type="Spatial" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.24974, 2.61548, -17.1695 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.406816, 1.03358, -0.402451 )

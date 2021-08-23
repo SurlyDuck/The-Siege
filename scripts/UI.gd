@@ -9,15 +9,18 @@ extends Control
 signal new_border_state
 signal level_item_selected
 signal speed_button_pressed
+signal destroy_furniture_pressed
 
 onready var _needs_panel = $World/Needs
 onready var _entrance_panel = $World/EntranceInfo
 onready var _player_level_inventory = $World/Menus/PlayerLevelInventory
+onready var _furniture_panel = $World/FurnitureInfo
 
 var updt_funcs = {}
 var border_state = []
 var level_items = []
 var current_player_inventory = []
+var current_selected_furniture = null
 
 func init(level_items,current_player_inventory):
 	set_process(false)
@@ -123,13 +126,38 @@ func show_player_level_inventory(updt=true):
 		set_process(true)
 		updt_funcs[funcref(self,'show_player_level_inventory')] = [false]
 
-func show_object_info(obj):
-	print(obj)
+func show_furniture_info(furniture,updt=false):
+	if  _furniture_panel.is_visible() and not updt:
+		hide_panel(_furniture_panel,'show_furniture_info')
+		return
+	
+	if  _furniture_panel.is_visible() and updt:
+		#update info
+		_furniture_panel.get_node("Panel/TitleLabel").text = furniture.get_name()
+		return
+		
+	_furniture_panel.show()
+	current_selected_furniture = furniture
+	var type_str = ''
+	
+	match furniture.get_material_type():
+		Globals.RAW_MATERIAL.WOOD:
+			type_str = 'Wood'
+	
+	_furniture_panel.get_node("Panel/TitleLabel").text = furniture.get_name()
+	_furniture_panel.get_node("Panel/DescLabel").text = furniture.get_desc()
+	_furniture_panel.get_node("Panel/AmountLabel").text ='Amount: ' + str(furniture.get_amount())
+	_furniture_panel.get_node("Panel/TypeLabel").text ='Type: ' + type_str
+	
+	set_process(true)
+	updt_funcs[funcref(self,'show_furniture_info')] = [furniture,true]
+	
 
 func hide_all_panels():
 	_needs_panel.hide()
 	_entrance_panel.hide()
 	_player_level_inventory.hide()
+	_furniture_panel.hide()
 	updt_funcs.clear()
 
 #hide a panel and stop updating it if updt_name != ""
@@ -169,7 +197,12 @@ func _on_level_inventory_slot_pressed(obj):
 
 func _on_speed_button_pressed(value):
 	emit_signal("speed_button_pressed",value)
+
+func _on_destroy_furniture_pressed():
+	var order = {Globals.ORDERS.DESTROY:current_selected_furniture}
 	
+	emit_signal("destroy_furniture_pressed",order)
+
 func _on_mouse_entered_border(extra_arg_0):
 	border_state.append(extra_arg_0)
 	emit_signal("new_border_state",border_state)
