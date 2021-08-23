@@ -11,6 +11,12 @@ var night_time = 1140
 var dawn_time = 390
 var debug_mode = true
 
+enum RAW_MATERIAL {
+	WOOD,
+	IRON,
+	GLASS
+}
+
 func ascending_sorter(e1,e2):
 	if e1[0] < e2[0]:
 		return true

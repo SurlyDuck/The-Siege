@@ -122,7 +122,10 @@ func show_player_level_inventory(updt=true):
 	if updt:
 		set_process(true)
 		updt_funcs[funcref(self,'show_player_level_inventory')] = [false]
-	
+
+func show_object_info(obj):
+	print(obj)
+
 func hide_all_panels():
 	_needs_panel.hide()
 	_entrance_panel.hide()

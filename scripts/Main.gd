@@ -75,6 +75,7 @@ func init_ui():
 	lvl.connect('player_selected',_ui,'show_player_needs_panel')
 	lvl.connect('door_selected',_ui,'show_entrance_info')
 	lvl.connect('window_selected',_ui,'show_entrance_info')
+	lvl.connect('object_selected',_ui,'show_object_info')
 	lvl.connect('updated_items',_ui,'update_items')
 	lvl.connect('current_player_inventory_updated',_ui,'update_current_player_inventory')
 	

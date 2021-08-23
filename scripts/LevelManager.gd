@@ -10,6 +10,7 @@ extends Spatial
 signal player_selected
 signal door_selected
 signal window_selected
+signal object_selected
 signal updated_items
 signal current_player_inventory_updated
 
@@ -22,6 +23,7 @@ onready var areas = $Areas
 onready var supplies = $Supplies
 onready var weapons = $Weapons
 onready var zombies = $Zombies
+onready var siege_material = $SiegeMaterial
 onready var entrances = $Entrances
 onready var spawn_points = $SpawnPoints
 onready var spawn_timer = $SpawnTimer
@@ -46,6 +48,7 @@ func init(game_speed):
 	init_weapons()
 	init_zombies()
 	init_entrances()
+	init_siege_material()
 	update_items()
 	update_current_player(selected_player_id)
 	randomize()
@@ -64,9 +67,6 @@ func _physics_process(delta):
 	#cam_dir_fixed will keep the dir state
 	camera.translate(cam_dir_fixed.normalized() * camera_speed * delta)
 	camera.transform = camera.transform.orthonormalized()
-	
-	if Input.is_action_just_pressed("select"):
-		$SiegeMaterialRaw/Rack/Node.destroy()
 	
 func init_players():
 	for player in players.get_children():
@@ -95,6 +95,10 @@ func init_entrances():
 			entrance.init()
 		else:
 			continue
+
+func init_siege_material():
+	for material in siege_material.get_children():
+		material.init()
 
 #init single zombie
 func init_zombie(zombie):
@@ -150,8 +154,10 @@ func select_creature():
 			emit_signal("player_selected",player)
 
 func select_object():
-	#TODO
-	pass
+	#siege material
+	for material in siege_material.get_children():
+		if material.is_selectable() and material.is_player_hovering():
+			emit_signal("object_selected",material)
 
 func select_door():
 	for entrance in entrances.get_children():
