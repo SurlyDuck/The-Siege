@@ -34,6 +34,7 @@ var cam_dir = Vector3.ZERO
 var cam_dir_fixed = Vector3.ZERO #not reseted every frame
 var _on_siege = true
 var _items = []
+var raw_material = []
 var _current_player_inventory = null
 var selected_player_id = 0
 var current_day = 0

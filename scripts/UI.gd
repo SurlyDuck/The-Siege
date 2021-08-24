@@ -127,13 +127,21 @@ func show_player_level_inventory(updt=true):
 		updt_funcs[funcref(self,'show_player_level_inventory')] = [false]
 
 func show_furniture_info(furniture,updt=false):
-	if  _furniture_panel.is_visible() and not updt:
+	if  _furniture_panel.is_visible() and not updt and furniture == current_selected_furniture:
 		hide_panel(_furniture_panel,'show_furniture_info')
 		return
 	
-	if  _furniture_panel.is_visible() and updt:
+	if  _furniture_panel.is_visible() and !updt and furniture != current_selected_furniture:
+		hide_panel(_furniture_panel,'show_furniture_info')
+		show_furniture_info(furniture,false)
+		return
+	
+	if  _furniture_panel.is_visible() and updt and furniture == current_selected_furniture:
 		#update info
 		_furniture_panel.get_node("Panel/TitleLabel").text = furniture.get_name()
+		
+		if furniture.is_raw():
+			hide_panel(_furniture_panel,'show_furniture_info')
 		return
 		
 	_furniture_panel.show()

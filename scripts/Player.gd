@@ -443,7 +443,8 @@ func use_supply(supply,_timer=false):
 		need_func.call_func(supply.use(10))
 	
 
-func remove_order(id):
+func remove_order(id=0):
+	orders.remove(id)
 	pass
 
 func destroy_furniture(furniture):
