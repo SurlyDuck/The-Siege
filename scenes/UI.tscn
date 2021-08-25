@@ -19,6 +19,7 @@ __meta__ = {
 margin_right = 960.0
 margin_bottom = 540.0
 __meta__ = {
+"_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
@@ -123,6 +124,20 @@ margin_top = -10.0
 margin_right = 83.0
 margin_bottom = 10.0
 text = "Inventory"
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="BuildButton" type="Button" parent="World/Menus"]
+anchor_left = 1.28222
+anchor_top = 0.5
+anchor_right = 1.28222
+anchor_bottom = 0.5
+margin_left = -83.0
+margin_top = -10.0
+margin_right = 83.0
+margin_bottom = 10.0
+text = "Build"
 __meta__ = {
 "_edit_use_anchors_": true
 }
@@ -556,6 +571,7 @@ __meta__ = {
 }
 
 [connection signal="pressed" from="World/Menus/InventoryButton" to="." method="show_player_level_inventory"]
+[connection signal="pressed" from="World/Menus/BuildButton" to="." method="_on_build_button_pressed"]
 [connection signal="pressed" from="World/WorldInfo/FastSpeedButton2" to="." method="_on_speed_button_pressed" binds= [ 2 ]]
 [connection signal="pressed" from="World/WorldInfo/NormalSpeedButton" to="." method="_on_speed_button_pressed" binds= [ 0 ]]
 [connection signal="pressed" from="World/WorldInfo/FastSpeedButton" to="." method="_on_speed_button_pressed" binds= [ 1 ]]

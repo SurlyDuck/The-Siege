@@ -13,4 +13,5 @@ script = ExtResource( 1 )
 [node name="WindowArea" type="Area" parent="."]
 
 [node name="CollisionShape" type="CollisionShape" parent="WindowArea"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.823204 )
 shape = SubResource( 1 )

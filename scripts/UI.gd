@@ -9,6 +9,7 @@ extends Control
 signal new_border_state
 signal level_item_selected
 signal speed_button_pressed
+signal build_button_pressed
 signal destroy_furniture_pressed
 
 onready var _needs_panel = $World/Needs
@@ -210,6 +211,9 @@ func _on_destroy_furniture_pressed():
 	var order = {Globals.ORDERS.DESTROY:current_selected_furniture}
 	
 	emit_signal("destroy_furniture_pressed",order)
+
+func _on_build_button_pressed():
+	emit_signal("build_button_pressed")
 
 func _on_mouse_entered_border(extra_arg_0):
 	border_state.append(extra_arg_0)

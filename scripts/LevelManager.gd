@@ -114,6 +114,13 @@ func get_items():
 func get_current_player_inventory():
 	return _current_player_inventory
 
+func get_windows():
+	var win = []
+	for entrance in entrances.get_children():
+		if entrance.is_in_group('Window'): win.append(entrance)
+	
+	return win
+	
 #give an order to all players
 #TODO: THIS WON'T WORK WELL WITH MULTIPLE PLAYERS. INSTEAD OF GIVING TO ALL
 #PLAYERS, INSTEAD KEEP SEARCHING FOR IDLE ONES AND GIVE IT TO THEM.
@@ -154,6 +161,13 @@ func update_items():
 func add_item(item):
 	#TODO
 	update_items()
+
+#TODO: check for different types of barricades
+func add_barricade():
+	var barricade = preload('res://scenes/WindowBarricade.tscn').instance()
+	
+	entrances.add_child(barricade)
+	barricade.init(get_windows(),get_camera())
 
 #select all creatures being hovered
 func select_creature():

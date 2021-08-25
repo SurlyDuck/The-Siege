@@ -19,6 +19,14 @@ func init():
 	
 	window_area.connect("mouse_entered",self,'_on_mouse_entered')
 	window_area.connect("mouse_exited",self,'_on_mouse_exited')
+	
+	#search for custom collisions
+	for child in get_children():
+		if child is CollisionShape:
+			$WindowArea/CollisionShape.queue_free()
+			remove_child(child)
+			$WindowArea.add_child(child)
+			break
 
 func _on_mouse_entered():
 	var material = window_obj.get_surface_material(0)

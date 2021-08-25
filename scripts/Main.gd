@@ -49,6 +49,7 @@ func init_world():
 	_ui.connect("new_border_state",lvl,'update_camera_dir_fixed')
 	_ui.connect("level_item_selected",lvl,'give_current_player_item')
 	_ui.connect("destroy_furniture_pressed",lvl,'give_order')
+	_ui.connect("build_button_pressed",lvl,'add_barricade')
 	
 	#ui signals that connect to the world
 	_ui.connect("speed_button_pressed",_world,'set_time_speed')
