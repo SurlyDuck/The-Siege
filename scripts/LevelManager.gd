@@ -71,7 +71,8 @@ func _physics_process(delta):
 	
 func init_players():
 	for player in players.get_children():
-		player.init(areas,supplies,zombies,entrances,game_speed)
+		player.init(areas,supplies,zombies,entrances,game_speed,
+		siege_material)
 		
 		#signals
 		player.connect('grabbed_supplies',self,'update_items')
@@ -120,7 +121,10 @@ func get_windows():
 		if entrance.is_in_group('Window'): win.append(entrance)
 	
 	return win
-	
+
+func get_siege_material():
+	return siege_material
+
 #give an order to all players
 #TODO: THIS WON'T WORK WELL WITH MULTIPLE PLAYERS. INSTEAD OF GIVING TO ALL
 #PLAYERS, INSTEAD KEEP SEARCHING FOR IDLE ONES AND GIVE IT TO THEM.
@@ -165,8 +169,9 @@ func add_item(item):
 #TODO: check for different types of barricades
 func add_barricade():
 	var barricade = preload('res://scenes/WindowBarricade.tscn').instance()
-	
 	entrances.add_child(barricade)
+	
+	barricade.connect('deployed',self,'give_order',[{Globals.ORDERS.BUILD_BARRICADE:barricade}])
 	barricade.init(get_windows(),get_camera())
 
 #select all creatures being hovered

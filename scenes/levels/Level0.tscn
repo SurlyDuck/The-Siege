@@ -147,6 +147,14 @@ collision_mask = 4
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4941, -0.17673, -10.5194 )
 shape = SubResource( 3 )
 
+[node name="Ceilling" type="StaticBody" parent="Collisions"]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape" type="CollisionShape" parent="Collisions/Ceilling"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4941, 5.71944, -10.5194 )
+shape = SubResource( 3 )
+
 [node name="Walls" parent="Collisions" instance=ExtResource( 13 )]
 
 [node name="Weapons" type="Spatial" parent="."]

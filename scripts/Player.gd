@@ -22,7 +22,8 @@ var states_scores = {
 	"Fetching":0,
 	"Shooting":0,
 	"Avoiding":0,
-	"Destroying":0
+	"Destroying":0,
+	"Barricading":0
 }
 
 var _current_outline_meshs = []
@@ -33,6 +34,7 @@ onready var fsm = $FSM
 onready var needs = $Needs
 onready var inventory = $Inventory
 onready var consumer_timer = $ConsumerTimer
+onready var building_timer = $BuildingTimer
 onready var sight_ray = $SightRayCast
 
 export(int) var player_id = 0
@@ -46,10 +48,11 @@ var entrances = null
 var need_threshold = 30
 var items_to_fetch = []
 var game_speed = 0 setget set_game_speed
+var siege_material = null
 
 const ZOMBIE_DISTANCE_THRESHOLD = 2.0 #zombies are a bit too close to the player below this
 
-func init(nav_areas,supplies,zombies,entrances,game_speed):
+func init(nav_areas,supplies,zombies,entrances,game_speed,siege_material):
 	initialize(100,move_speed,self)
 	id = player_id
 	_selectable = selectable
@@ -58,6 +61,7 @@ func init(nav_areas,supplies,zombies,entrances,game_speed):
 	self.zombies = zombies
 	self.entrances = entrances
 	self.game_speed = game_speed
+	self.siege_material = siege_material
 	load_outline()
 	hide_weapons_mesh(mesh)
 	hide_objects_mesh(mesh)
@@ -141,6 +145,8 @@ func update_state_score():
 		states_scores["Avoiding"] += 30.0
 	if has_destroy_orders():
 		states_scores["Destroying"] += 10.5
+	if has_barricading_orders() and has_barricading_material():
+		states_scores["Barricading"] += 10.5
 	#print(needs_values)
 	#TODO: update thirsty
 	
@@ -189,6 +195,22 @@ func has_destroy_orders():
 	
 	return false
 
+func has_barricading_orders():
+	for order in orders:
+		if order.keys()[0] == Globals.ORDERS.BUILD_BARRICADE:
+			return true
+	
+	return false
+
+func has_barricading_material():
+	for order in orders:
+		if order.keys()[0] == Globals.ORDERS.BUILD_BARRICADE:
+			var mat = get_raw_material_count(order.values()[0].get_material_type())
+			
+			return mat >= order.values()[0].get_material_amount()
+	
+	return false
+	
 func are_zombies_breaking():
 	for zombie in zombies.get_children():
 		if zombie.get_current_state() == 'Breaking':
@@ -278,6 +300,41 @@ func get_closest_zombie_to(to,inside_only=false):
 
 func get_orders():
 	return orders
+
+func get_raw_material_count(type):
+	var mat_count = 0
+	for material in siege_material.get_children():
+		if not material.is_raw(): continue
+		if not material.get_material_type() == type: continue
+		
+		mat_count += material.get_amount()
+		
+	
+	return mat_count
+
+#TODO: the closest part
+func get_closest_raw_material(type):
+	var final_material = null
+	
+	for material in siege_material.get_children():
+		if not material.is_raw(): continue
+		if not material.get_material_type() == type: continue
+		
+		final_material = material
+		break
+		
+	return final_material
+
+func get_inventory_raw_material_count(type):
+	var final_amount = 0
+	
+	for item in inventory.get_children():
+		if not item.is_in_group('Raw'): continue
+		if item.get_type() != type: continue
+		
+		final_amount += item.get_amount()
+	
+	return final_amount
 
 func shoot_through_window():
 	var window = get_closest_besieged_window()
@@ -410,7 +467,6 @@ func add_order(_order):
 	
 	orders.append(_order)
 	
-
 func use_supply(supply,_timer=false):
 	#TODO: check if isn't being attacked. If so, stop everything
 	#and emmit the supply_consumed signal.
@@ -443,6 +499,13 @@ func use_supply(supply,_timer=false):
 		need_func.call_func(supply.use(10))
 	
 
+#add material to inventory
+func take_material(material,amount):
+	var raw = material.take_amount(amount)
+	
+	inventory.add_child(raw)
+
+
 func remove_order(id=0):
 	orders.remove(id)
 	pass
@@ -450,6 +513,20 @@ func remove_order(id=0):
 func destroy_furniture(furniture):
 	furniture.destroy()
 	pass
+
+func build_barricade(barricade,_timer=false):
+	if not _timer:
+		building_timer.connect('timeout',self,'build_barricade',[barricade,true])
+		building_timer.start()
+	else:
+		building_timer.stop()
+		barricade.build()
+		building_timer.disconnect('timeout',self,'build_barricade')
+
+
+
+
+
 
 
 

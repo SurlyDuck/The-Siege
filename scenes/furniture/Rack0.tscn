@@ -14,7 +14,7 @@ extents = Vector3( 0.998359, 1.88714, 0.0482269 )
 "Furniture",
 ]]
 script = ExtResource( 5 )
-material_amount = 500
+material_amount = 100
 furniture_name = "Rack"
 furniture_desc = "Wood Rack."
 can_select = true

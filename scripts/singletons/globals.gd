@@ -14,12 +14,14 @@ var debug_mode = true
 enum RAW_MATERIAL {
 	WOOD,
 	IRON,
-	GLASS
+	GLASS,
+	NONE
 }
 
 enum ORDERS{
 	DESTROY,
-	MOVE
+	MOVE,
+	BUILD_BARRICADE
 }
 
 func ascending_sorter(e1,e2):

@@ -7,14 +7,20 @@ extends Spatial
 
 """
 
+signal barricade_constructed
+signal deployed
+
 export(float) var bonus_health = 0
+export(Globals.RAW_MATERIAL) var material_type = 0
+export(int) var material_amount = 0
 
 var _initialized = false
 var deployed = false 
 var attached = false #when is close to entrance but not deployed
+var constructed = false
 var camera = null
 var windows = []
-var closest_window = null
+var entrance = null
 var last_camera_pos = Vector3.ZERO
 var last_mouse_pos = Vector2.ZERO
 
@@ -28,15 +34,24 @@ func init(windows,camera):
 
 #move barrier with keyboard when not attached
 func _process(delta):
+	if deployed: return
+	
 	if last_camera_pos != camera.get_global_transform().origin:
 		move_with_mouse(last_mouse_pos)
 	
 
 #move barrier when not attached
 func _input(event):
+	if deployed: return
+	
 	if event is InputEventMouseMotion and _initialized:
 		move_with_mouse(event.position)
-
+	elif event is InputEventMouseButton and not deployed and attached:
+		if event.is_action_pressed("select"):
+			deployed = true
+			emit_signal("deployed")
+			#entrance.add_barricade(self)
+	
 func move_with_mouse(mouse_pos):
 	check_window_attachment()
 	if attached: return
@@ -56,10 +71,31 @@ func check_window_attachment():
 		if window.is_player_hovering():
 			attached = true
 			global_transform = window.get_child(0).get_global_transform()
+			entrance = window
 			return
 		
 	
 	attached = false
+
+func get_material_type():
+	return material_type
+
+func get_material_amount():
+	return material_amount
+
+func build():
+	constructed = true
+	emit_signal("barricade_constructed")
+
+func is_constructed():
+	return constructed
+
+func get_bonus_health():
+	return bonus_health
+
+func deploy():
+	emit_signal("deployed")
+	pass
 
 func check_door_attachment():
 	pass

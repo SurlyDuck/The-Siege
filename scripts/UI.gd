@@ -21,12 +21,14 @@ var updt_funcs = {}
 var border_state = []
 var level_items = []
 var current_player_inventory = []
+var siege_material = []
 var current_selected_furniture = null
 
-func init(level_items,current_player_inventory):
+func init(level_items,current_player_inventory,siege_material):
 	set_process(false)
 	self.level_items = level_items
 	self.current_player_inventory = current_player_inventory
+	self.siege_material = siege_material
 	#Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 
 #update elements of the ui in real time
@@ -42,6 +44,7 @@ func _process(delta):
 func _physics_process(delta):
 	if Globals.debug_mode:
 		update_fps()
+		update_wood()
 	
 #load a panel with all the player's needs
 #TODO: do not close when selecting multiple player
@@ -183,6 +186,14 @@ func hide_panel(panel,updt_name = ""):
 
 func update_fps():
 	$World/Debug/FPS.text = 'FPS: ' + str(Performance.get_monitor(Performance.TIME_FPS))
+
+func update_wood():
+	var total = 0
+	for mat in siege_material.get_children():
+		if mat.is_raw() and mat.get_material_type() == Globals.RAW_MATERIAL.WOOD:
+			total += mat.get_amount()
+	
+	$World/Debug/Wood.text = 'Wood: ' + str(total)
 
 func update_time(new_time):
 	#new_time is always in minutes

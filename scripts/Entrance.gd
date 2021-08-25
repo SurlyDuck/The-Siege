@@ -11,6 +11,7 @@ var health = 100 setget set_health, get_health
 var p_hovering = false setget , is_player_hovering
 var broken = false setget , is_broken
 var besieged = false setget set_besieged, is_besieged
+var barricades = []
 
 func is_external():
 	return external
@@ -39,3 +40,8 @@ func set_besieged(value):
 
 func is_besieged():
 	return besieged
+
+func add_barricade(barricade):
+	barricades.append(barricade)
+	health += barricade.get_bonus_health()
+	

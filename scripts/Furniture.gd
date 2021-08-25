@@ -15,6 +15,7 @@ export(bool) var can_select = false
 export(NodePath) var detection_area = '..'
 
 onready var destruction_node = null
+onready var shard_container = $Shards
 
 func init():
 	destruction_node = get_child(0).get_child(0)
@@ -45,6 +46,32 @@ func get_material_type():
 
 func get_amount():
 	return material_amount
+
+func take_amount(amount):
+	if not is_raw(): return
+	
+	var temp_amount = material_amount
+	
+	#get parts of the furniture as raw material
+	material_amount -= amount
+	var raw_node = null
+	
+	match material_type:
+		Globals.RAW_MATERIAL.WOOD:
+			raw_node = preload('res://scenes/RawWood.tscn').instance()
+	
+	raw_node.init(amount)
+	
+	#remove visual shards
+	var weight = ((-material_amount + temp_amount) * 100) / temp_amount
+	weight /= 100.0
+	
+	var n = lerp(0,shard_container.get_child(0).get_child_count(),weight)
+	
+	for shard in range(round(n)):
+		shard_container.get_child(0).get_children()[shard].queue_free()
+	
+	return raw_node
 
 func _on_mouse_entered():
 	set_player_hovering(true)

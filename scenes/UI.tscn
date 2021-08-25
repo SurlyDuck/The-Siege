@@ -103,6 +103,12 @@ margin_right = 40.0
 margin_bottom = 14.0
 text = "FPS: 60"
 
+[node name="Wood" type="Label" parent="World/Debug"]
+margin_top = 16.0
+margin_right = 40.0
+margin_bottom = 30.0
+text = "Wood: 0"
+
 [node name="Menus" type="Control" parent="World"]
 anchor_top = 1.0
 anchor_bottom = 1.0

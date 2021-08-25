@@ -6,6 +6,7 @@
 [node name="WindowBarricade" type="Spatial"]
 script = ExtResource( 2 )
 bonus_health = 100.0
+material_amount = 50
 
 [node name="Barrier" parent="." instance=ExtResource( 1 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.244519, -0.818405, 0 )

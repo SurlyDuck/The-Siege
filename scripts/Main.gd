@@ -69,8 +69,9 @@ func init_ui():
 	#level data
 	var level_items = lvl.get_items()
 	var player_inventory = lvl.get_current_player_inventory()
+	var siege_material = lvl.get_siege_material()
 	
-	_ui.init(level_items,player_inventory)
+	_ui.init(level_items,player_inventory,siege_material)
 	emit_signal("ui_initialized")
 	
 	#level signals that connect to the UI

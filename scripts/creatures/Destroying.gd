@@ -14,6 +14,7 @@ var orders = []
 var k_body = null
 var target = null
 var destroying = false
+var order_id = -1
 var on_target = false
 var inside_nav = null
 
@@ -23,7 +24,6 @@ creatures_enum,creature_type,entrances):
 	self.k_body = k_body
 	self.orders = k_body.get_orders()
 	self.inside_nav = nav_areas.get_node('InsideNavigation')
-	
 	get_destroying_order()
 	
 func update(delta):
@@ -35,19 +35,22 @@ func update(delta):
 		if not k_body.move_to(target_pos,inside_nav,2):
 			on_target = true
 			k_body.destroy_furniture(target)
-			k_body.remove_order()
+			k_body.remove_order(order_id)
 			get_destroying_order()
 	
 
 func get_destroying_order():
 	if orders == []: return false
 	
-	match orders[0].keys()[0]:
-		Globals.ORDERS.DESTROY:
-			destroying = true
-			target = orders[0].values()[0]
-			on_target = false
-	return true
+	for order in range(orders.size()):
+	
+		match orders[order].keys()[0]:
+			Globals.ORDERS.DESTROY:
+				destroying = true
+				target = orders[order].values()[0]
+				on_target = false
+				order_id = order
+				return true
 
 func is_state_busy():
 	return busy
@@ -55,6 +58,7 @@ func is_state_busy():
 func exit():
 	destroying = false
 	orders = []
+	order_id = -1
 	busy = false
 	on_target = false
 	target = null
