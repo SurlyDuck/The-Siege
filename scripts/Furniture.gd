@@ -21,7 +21,10 @@ func init():
 	destruction_node = get_child(0).get_child(0)
 	
 	set_selectable(can_select)
-	#set_object_name(furniture_name)
+	set_name(furniture_name)
+	set_desc_name(furniture_desc)
+	set_type(material_type)
+	set_amount(material_amount)
 	
 	if is_selectable():
 		detection_area = get_node(detection_area)
@@ -35,41 +38,33 @@ func destroy():
 	detection_area.disconnect("mouse_entered",self,'_on_mouse_entered')
 	detection_area.disconnect("mouse_exited",self,'_on_mouse_exited')
 
-func get_name():
-	return furniture_name
-
-func get_desc():
-	return furniture_desc
-
-func get_material_type():
-	return material_type
-
-func get_amount():
-	return material_amount
-
 func take_amount(amount):
-	if not is_raw(): return
+	if not is_raw(): return null
 	
-	var temp_amount = material_amount
+	var temp_amount = self.amount
+	var take_amount = clamp(amount,0,self.amount)
 	
 	#get parts of the furniture as raw material
-	material_amount -= amount
+	self.amount -= take_amount
 	var raw_node = null
 	
 	match material_type:
 		Globals.RAW_MATERIAL.WOOD:
 			raw_node = preload('res://scenes/RawWood.tscn').instance()
 	
-	raw_node.init(amount)
+	raw_node.init(take_amount)
 	
 	#remove visual shards
-	var weight = ((-material_amount + temp_amount) * 100) / temp_amount
+	var weight = ((-self.amount + temp_amount) * 100) / temp_amount
 	weight /= 100.0
 	
 	var n = lerp(0,shard_container.get_child(0).get_child_count(),weight)
-	
+	#print(round(n))
 	for shard in range(round(n)):
 		shard_container.get_child(0).get_children()[shard].queue_free()
+	
+	if self.amount == 0:
+		queue_free()
 	
 	return raw_node
 

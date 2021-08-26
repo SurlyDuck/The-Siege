@@ -11,7 +11,9 @@ albedo_color = Color( 0.333333, 0.164706, 0.0705882, 1 )
 "Raw",
 ]]
 script = ExtResource( 1 )
-type = 0
+material_type = 0
+raw_name = "Wood"
+raw_desc_name = "Wood."
 
 [node name="MeshInstance" type="MeshInstance" parent="."]
 mesh = SubResource( 1 )

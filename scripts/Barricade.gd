@@ -83,7 +83,14 @@ func get_material_type():
 func get_material_amount():
 	return material_amount
 
-func build():
+func build(raw_material):
+	var price = material_amount
+	
+	for mat in raw_material:
+		price -= mat.use(price)
+		
+		if price <= 0: break
+	
 	constructed = true
 	emit_signal("barricade_constructed")
 

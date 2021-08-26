@@ -152,12 +152,12 @@ func show_furniture_info(furniture,updt=false):
 	current_selected_furniture = furniture
 	var type_str = ''
 	
-	match furniture.get_material_type():
+	match furniture.get_type():
 		Globals.RAW_MATERIAL.WOOD:
 			type_str = 'Wood'
 	
 	_furniture_panel.get_node("Panel/TitleLabel").text = furniture.get_name()
-	_furniture_panel.get_node("Panel/DescLabel").text = furniture.get_desc()
+	_furniture_panel.get_node("Panel/DescLabel").text = furniture.get_desc_name()
 	_furniture_panel.get_node("Panel/AmountLabel").text ='Amount: ' + str(furniture.get_amount())
 	_furniture_panel.get_node("Panel/TypeLabel").text ='Type: ' + type_str
 	
@@ -190,7 +190,7 @@ func update_fps():
 func update_wood():
 	var total = 0
 	for mat in siege_material.get_children():
-		if mat.is_raw() and mat.get_material_type() == Globals.RAW_MATERIAL.WOOD:
+		if mat.is_raw() and mat.get_type() == Globals.RAW_MATERIAL.WOOD:
 			total += mat.get_amount()
 	
 	$World/Debug/Wood.text = 'Wood: ' + str(total)

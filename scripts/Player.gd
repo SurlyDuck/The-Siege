@@ -146,7 +146,7 @@ func update_state_score():
 	if has_destroy_orders():
 		states_scores["Destroying"] += 10.5
 	if has_barricading_orders() and has_barricading_material():
-		states_scores["Barricading"] += 10.5
+		states_scores["Barricading"] += 10.9
 	#print(needs_values)
 	#TODO: update thirsty
 	
@@ -206,6 +206,7 @@ func has_barricading_material():
 	for order in orders:
 		if order.keys()[0] == Globals.ORDERS.BUILD_BARRICADE:
 			var mat = get_raw_material_count(order.values()[0].get_material_type())
+			mat += get_inventory_raw_material_count(order.values()[0].get_material_type()) 
 			
 			return mat >= order.values()[0].get_material_amount()
 	
@@ -305,7 +306,7 @@ func get_raw_material_count(type):
 	var mat_count = 0
 	for material in siege_material.get_children():
 		if not material.is_raw(): continue
-		if not material.get_material_type() == type: continue
+		if not material.get_type() == type: continue
 		
 		mat_count += material.get_amount()
 		
@@ -318,7 +319,8 @@ func get_closest_raw_material(type):
 	
 	for material in siege_material.get_children():
 		if not material.is_raw(): continue
-		if not material.get_material_type() == type: continue
+		if not material.get_type() == type: continue
+		if not material.get_amount() > 0: continue
 		
 		final_material = material
 		break
@@ -335,6 +337,17 @@ func get_inventory_raw_material_count(type):
 		final_amount += item.get_amount()
 	
 	return final_amount
+
+func get_inventory_raw_material(type):
+	var material = []
+	
+	for item in inventory.get_children():
+		if not item.is_in_group('Raw'): continue
+		if item.get_type() != type: continue
+		
+		material.append(item)
+	
+	return material
 
 func shoot_through_window():
 	var window = get_closest_besieged_window()
@@ -504,6 +517,8 @@ func take_material(material,amount):
 	var raw = material.take_amount(amount)
 	
 	inventory.add_child(raw)
+	
+	return raw.get_amount()
 
 
 func remove_order(id=0):
@@ -514,18 +529,24 @@ func destroy_furniture(furniture):
 	furniture.destroy()
 	pass
 
-func build_barricade(barricade,_timer=false):
+func build_barricade(barricade,order_id=0,_timer=false):
 	if not _timer:
-		building_timer.connect('timeout',self,'build_barricade',[barricade,true])
+		building_timer.connect('timeout',self,'build_barricade',[barricade,order_id,true])
 		building_timer.start()
 	else:
+		orders.remove(order_id)
 		building_timer.stop()
-		barricade.build()
+		barricade.build(get_inventory_raw_material(barricade.get_material_type()))
 		building_timer.disconnect('timeout',self,'build_barricade')
-
-
-
-
+		
+		print(barricade.is_constructed())
+		
+func cancel_barricade():
+	if not building_timer.is_stopped():
+		building_timer.stop()
+		building_timer.disconnect('timeout',self,'build_barricade')
+	
+	pass
 
 
 
