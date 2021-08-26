@@ -539,8 +539,6 @@ func build_barricade(barricade,order_id=0,_timer=false):
 		barricade.build(get_inventory_raw_material(barricade.get_material_type()))
 		building_timer.disconnect('timeout',self,'build_barricade')
 		
-		print(barricade.is_constructed())
-		
 func cancel_barricade():
 	if not building_timer.is_stopped():
 		building_timer.stop()

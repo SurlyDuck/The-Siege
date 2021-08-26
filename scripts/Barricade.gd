@@ -92,6 +92,7 @@ func build(raw_material):
 		if price <= 0: break
 	
 	constructed = true
+	entrance.set_health(entrance.get_health() + get_bonus_health())
 	emit_signal("barricade_constructed")
 
 func is_constructed():
