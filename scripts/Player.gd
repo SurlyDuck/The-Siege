@@ -23,7 +23,8 @@ var states_scores = {
 	"Shooting":0,
 	"Avoiding":0,
 	"Destroying":0,
-	"Barricading":0
+	"Barricading":0,
+	"Eating":0
 }
 
 var _current_outline_meshs = []
@@ -176,6 +177,19 @@ func has_water():
 			return true
 	return false
 
+func has_food():
+	#in the level
+	for supply in supplies.get_children():
+		if supply.supply_type == supply.type.FOOD:
+			return true
+	
+	#in the inventory
+	for item in inventory.get_children():
+		if not item.is_in_group('Supply'):continue
+		if item.supply_type == item.type.FOOD:
+			return true
+	return false
+
 func has_weapon():
 	#TODO: in the level
 	
@@ -251,6 +265,9 @@ func is_zombie_visible(zombie,exclude_others=true):
 		return sight_ray.get_collider().get_parent() == zombie
 			
 	return false
+
+func is_hungry():
+	pass
 
 func decrease_thirsty(value):
 	var final_value = int(clamp(needs.get_need('Thirsty') + value,0,100))

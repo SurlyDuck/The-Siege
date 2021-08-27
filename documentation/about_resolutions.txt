@@ -1,4 +1,4 @@
-The game is 16:9. I'm testing the game with a resolutuin of 960x540.
+The game is 16:9. I'm testing the game with a resolution of 960x540.
 
 If I wish to scale with to higher resolutions, I need to tell it to the controls nodes.
 

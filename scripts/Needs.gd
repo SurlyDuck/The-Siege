@@ -7,9 +7,14 @@ extends Node
 	Must be child of the player.
 """
 
+var decrease_values = {
+	'Thirsty': 1.5,
+	'Hungry': 1,
+	'Sleep':0.5
+}
 
 var needs = {}
-var decrease_value = 1 #change with the game speed
+#var decrease_value = 1 #TODO: change according to necessity
 var game_speed = 1.0 setget set_game_speed
 
 func init(game_speed):
@@ -31,7 +36,7 @@ func set_game_speed(value):
 
 func update_need(need,value=-1):
 	if value == -1:
-		needs[need] = needs[need] -decrease_value
+		needs[need] = needs[need] -decrease_values[need] #-decrease_value
 		
 		return
 	
