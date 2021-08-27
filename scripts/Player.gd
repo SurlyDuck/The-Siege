@@ -25,7 +25,8 @@ var states_scores = {
 	"Destroying":0,
 	"Barricading":0,
 	"Eating":0,
-	"Sleeping":0
+	"Sleeping":0,
+	"Toilet":0
 }
 
 var _current_outline_meshs = []
@@ -38,6 +39,7 @@ onready var inventory = $Inventory
 onready var consumer_timer = $ConsumerTimer
 onready var building_timer = $BuildingTimer
 onready var sleeping_timer = $SleepingTimer
+onready var toilet_timer = $ToiletTimer
 onready var sight_ray = $SightRayCast
 
 export(int) var player_id = 0
@@ -54,6 +56,7 @@ var items_to_fetch = []
 var game_speed = 0 setget set_game_speed
 var siege_material = null
 var sleep_process = false setget set_sleep_process, is_in_sleep_process
+var toilet_process = false setget set_toilet_process, is_in_toilet_process
 
 const ZOMBIE_DISTANCE_THRESHOLD = 2.0 #zombies are a bit too close to the player below this
 
@@ -156,6 +159,10 @@ func update_state_score():
 		states_scores["Sleeping"] += 10.9
 	if is_in_sleep_process():
 		states_scores["Sleeping"] += 50.0#too high 
+	if has_toilet() and is_shitting():
+		states_scores["Toilet"] +=  11.6
+	if is_in_toilet_process():
+		states_scores["Toilet"] +=  50.0
 	#print(needs_values)
 	#TODO: update thirsty
 	
@@ -210,6 +217,12 @@ func has_weapon():
 func has_bed():
 	for material in siege_material.get_children():
 		if material.is_in_group('Bed'): return true
+	
+	return false
+
+func has_toilet():
+	for material in siege_material.get_children():
+		if material.is_in_group('Toilet'): return true
 	
 	return false
 
@@ -286,6 +299,9 @@ func is_hungry():
 func is_sleepy():
 	return _needs_values['Sleep'] <= need_threshold
 
+func is_shitting():
+	return _needs_values['Bowels'] <= need_threshold
+
 func decrease_thirsty(value):
 	var final_value = int(clamp(needs.get_need('Thirsty') + value,0,100))
 	needs.update_need('Thirsty',final_value)
@@ -298,6 +314,10 @@ func decrease_sleep(value=3):
 	var final_value = int(clamp(needs.get_need('Sleep') + value,0,100))
 	needs.update_need('Sleep',final_value)
 
+func decrease_bowels(value=10):
+	var final_value = int(clamp(needs.get_need('Bowels') + value,0,100))
+	needs.update_need('Bowels',final_value)
+
 func get_thirsty_level():
 	return needs.get_need('Thirsty')
 
@@ -306,6 +326,9 @@ func get_hungry_level():
 
 func get_sleep_level():
 	return needs.get_need('Sleep')
+
+func get_bowels_level():
+	return needs.get_need('Bowels')
 
 #return windows that are being attacked by zombies
 func get_besieged_windows():
@@ -400,6 +423,10 @@ func get_inventory_raw_material(type):
 func get_bed(): #TODO: get closest and check if it's free
 	for material in siege_material.get_children():
 		if material.is_in_group('Bed'): return material
+
+func get_toilet():
+	for material in siege_material.get_children():
+		if material.is_in_group('Toilet'): return material
 
 func shoot_through_window():
 	var window = get_closest_besieged_window()
@@ -510,6 +537,9 @@ func set_game_speed(value):
 	#update consurmerTimerSpeed
 	consumer_timer.set_wait_time(value)
 	consumer_timer.start(value)
+	#update ToiletTimerSpeed
+	toilet_timer.set_wait_time(value)
+	toilet_timer.start(value)
 	#update SleepingTimer
 	sleeping_timer.set_wait_time(value)
 	sleeping_timer.start()
@@ -532,6 +562,19 @@ func set_sleep_process(value):
 
 func is_in_sleep_process():
 	return sleep_process
+
+func set_toilet_process(value):
+	toilet_process = value
+	
+	if toilet_process:
+		toilet_timer.connect('timeout',self,'decrease_bowels')
+	else:
+		if toilet_timer.is_connected('timeout',self,'decrease_bowels'):
+			toilet_timer.disconnect('timeout',self,'decrease_bowels')
+	
+
+func is_in_toilet_process():
+	return toilet_process
 
 func add_inventory_item(item):
 	item.get_parent().remove_child(item)

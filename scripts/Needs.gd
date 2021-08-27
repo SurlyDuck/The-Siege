@@ -10,7 +10,8 @@ extends Node
 var decrease_values = {
 	'Thirsty': 1.5,
 	'Hungry': 1,
-	'Sleep':0.5
+	'Sleep':0.5,
+	'Bowels':0.7
 }
 
 var needs = {}

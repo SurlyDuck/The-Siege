@@ -41,4 +41,5 @@ func is_state_busy():
 
 func exit():
 	busy = false
+	is_on_bed = false
 	bed = null

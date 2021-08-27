@@ -85,6 +85,9 @@ margin_bottom = 29.0
 text = "NEEDS PANEL"
 align = 1
 valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
 [node name="Text" type="RichTextLabel" parent="World/Needs/Panel"]
 margin_top = 40.0

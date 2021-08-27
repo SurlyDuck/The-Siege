@@ -21,3 +21,8 @@ autostart = true
 
 [node name="Timer" type="Timer" parent="Sleep"]
 autostart = true
+
+[node name="Bowels" type="Node" parent="."]
+
+[node name="Timer" type="Timer" parent="Bowels"]
+autostart = true
