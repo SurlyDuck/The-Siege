@@ -24,7 +24,8 @@ var states_scores = {
 	"Avoiding":0,
 	"Destroying":0,
 	"Barricading":0,
-	"Eating":0
+	"Eating":0,
+	"Sleeping":0
 }
 
 var _current_outline_meshs = []
@@ -36,6 +37,7 @@ onready var needs = $Needs
 onready var inventory = $Inventory
 onready var consumer_timer = $ConsumerTimer
 onready var building_timer = $BuildingTimer
+onready var sleeping_timer = $SleepingTimer
 onready var sight_ray = $SightRayCast
 
 export(int) var player_id = 0
@@ -51,6 +53,7 @@ var need_threshold = 30
 var items_to_fetch = []
 var game_speed = 0 setget set_game_speed
 var siege_material = null
+var sleep_process = false setget set_sleep_process, is_in_sleep_process
 
 const ZOMBIE_DISTANCE_THRESHOLD = 2.0 #zombies are a bit too close to the player below this
 
@@ -149,6 +152,10 @@ func update_state_score():
 		states_scores["Destroying"] += 10.5
 	if has_barricading_orders() and has_barricading_material():
 		states_scores["Barricading"] += 10.9
+	if has_bed() and is_sleepy():
+		states_scores["Sleeping"] += 10.9
+	if is_in_sleep_process():
+		states_scores["Sleeping"] += 50.0#too high 
 	#print(needs_values)
 	#TODO: update thirsty
 	
@@ -197,6 +204,12 @@ func has_weapon():
 	#in the inventory
 	for item in inventory.get_children():
 		if item.is_in_group('Weapon'):return true 
+	
+	return false
+
+func has_bed():
+	for material in siege_material.get_children():
+		if material.is_in_group('Bed'): return true
 	
 	return false
 
@@ -270,6 +283,9 @@ func is_zombie_visible(zombie,exclude_others=true):
 func is_hungry():
 	return _needs_values['Hungry'] <= need_threshold
 
+func is_sleepy():
+	return _needs_values['Sleep'] <= need_threshold
+
 func decrease_thirsty(value):
 	var final_value = int(clamp(needs.get_need('Thirsty') + value,0,100))
 	needs.update_need('Thirsty',final_value)
@@ -278,11 +294,18 @@ func decrease_hungry(value):
 	var final_value = int(clamp(needs.get_need('Hungry') + value,0,100))
 	needs.update_need('Hungry',final_value)
 
+func decrease_sleep(value=3):
+	var final_value = int(clamp(needs.get_need('Sleep') + value,0,100))
+	needs.update_need('Sleep',final_value)
+
 func get_thirsty_level():
 	return needs.get_need('Thirsty')
 
 func get_hungry_level():
 	return needs.get_need('Hungry')
+
+func get_sleep_level():
+	return needs.get_need('Sleep')
 
 #return windows that are being attacked by zombies
 func get_besieged_windows():
@@ -373,6 +396,10 @@ func get_inventory_raw_material(type):
 		material.append(item)
 	
 	return material
+
+func get_bed(): #TODO: get closest and check if it's free
+	for material in siege_material.get_children():
+		if material.is_in_group('Bed'): return material
 
 func shoot_through_window():
 	var window = get_closest_besieged_window()
@@ -483,6 +510,10 @@ func set_game_speed(value):
 	#update consurmerTimerSpeed
 	consumer_timer.set_wait_time(value)
 	consumer_timer.start(value)
+	#update SleepingTimer
+	sleeping_timer.set_wait_time(value)
+	sleeping_timer.start()
+	
 	#player movement speed
 	if value < 1 and value >= 0.5:
 		speed = move_speed * 1.5
@@ -490,7 +521,18 @@ func set_game_speed(value):
 		speed = move_speed * 2
 	else: speed = move_speed
 	
+func set_sleep_process(value):
+	sleep_process = value
 	
+	if sleep_process:
+		sleeping_timer.connect('timeout',self,'decrease_sleep')
+	else:
+		if sleeping_timer.is_connected('timeout',self,'decrease_sleep'):
+			sleeping_timer.disconnect('timeout',self,'decrease_sleep')
+
+func is_in_sleep_process():
+	return sleep_process
+
 func add_inventory_item(item):
 	item.get_parent().remove_child(item)
 	inventory.add_child(item)
