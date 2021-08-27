@@ -22,6 +22,7 @@ creatures_enum,creature_type,entrances):
 	self.k_body = k_body
 	self.animator = animator
 	self.inside_nav = nav_areas.get_node('InsideNavigation')
+	self.animator.play_animation('Walking')
 	
 	food_supply = k_body.get_inventory_supply('FOOD')
 	
@@ -36,12 +37,13 @@ func update(delta):
 	if not k_body.move_to(food_supply.get_global_transform().origin,inside_nav,2):
 		has_inventory_food = true
 		k_body.add_inventory_item(food_supply)
+		food_supply.grab()
 		start_eating()
 		
 
 func start_eating():
-	if animator.get_current_animation() != 'Drinking':
-		animator.play_animation('Drinking')
+	if animator.get_current_animation() != 'Eating':
+		animator.play_animation('Eating')
 	busy = true
 	k_body.use_supply(food_supply)
 	yield(k_body,'supply_consumed')

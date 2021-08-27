@@ -16,7 +16,7 @@ var BODY_PARTS_DAMAGE = {
 }
 
 const WEAPONS = ["Armature/Skeleton/colt"]
-const OBJECTS = ["Armature/Skeleton/BottleScaled"]
+const OBJECTS = ["Armature/Skeleton/BottleScaled","Armature/Skeleton/Bread"]
 
 var _target = Vector3.ZERO
 var _path = []

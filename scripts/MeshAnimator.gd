@@ -25,7 +25,8 @@ var animations = {
 		"Idle":"T",
 		"Walking":"T",
 		"Drinking":"DrinkingBottle",
-		"Shooting":"PistolAiming"
+		"Shooting":"PistolAiming",
+		"Eating":"EatingBread"
 	},
 	
 	30:{
@@ -42,7 +43,8 @@ var anim_objects = {
 		"Idle":[],
 		"Walking":[],
 		"Drinking":['Armature/Skeleton/BottleScaled'],
-		"Shooting":['Armature/Skeleton/colt']
+		"Shooting":['Armature/Skeleton/colt'],
+		"Eating":['Armature/Skeleton/Bread']
 	},
 	
 	30:{
