@@ -9,7 +9,7 @@
 script = ExtResource( 1 )
 supply_type = 1
 price = 10.0
-amount = 50
+amount = 80
 supply_name = "Bread"
 
 [node name="breadMesh" parent="." instance=ExtResource( 2 )]

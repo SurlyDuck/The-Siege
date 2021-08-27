@@ -43,6 +43,7 @@ export(int) var move_speed = 10
 export(bool) var selectable = true
 
 var _fsm_ready = false setget set_fsm_ready, is_fsm_ready
+var _needs_values =[]
 var supplies = null
 var zombies = null
 var entrances = null
@@ -125,15 +126,15 @@ func hide_outline():
 
 func update_state_score():
 	reset_table_score()
-	var needs_values = get_all_needs()
+	_needs_values = get_all_needs()
 	if health <= 0: states_scores["Dead"] = 1000
 	
 	states_scores["Wandering"] += 10.0
 	
-	if has_water() and needs_values['Thirsty'] <= need_threshold:
+	if has_water() and _needs_values['Thirsty'] <= need_threshold:
 		states_scores["Drinking"] += 11.5
-		pass
-	
+	if has_food() and is_hungry():
+		states_scores["Eating"] += 11.2
 	if has_items_to_fetch():
 		states_scores["Fetching"] += 11.0
 	if is_already_fetching():
@@ -267,14 +268,21 @@ func is_zombie_visible(zombie,exclude_others=true):
 	return false
 
 func is_hungry():
-	pass
+	return _needs_values['Hungry'] <= need_threshold
 
 func decrease_thirsty(value):
 	var final_value = int(clamp(needs.get_need('Thirsty') + value,0,100))
 	needs.update_need('Thirsty',final_value)
 
+func decrease_hungry(value):
+	var final_value = int(clamp(needs.get_need('Hungry') + value,0,100))
+	needs.update_need('Hungry',final_value)
+
 func get_thirsty_level():
 	return needs.get_need('Thirsty')
+
+func get_hungry_level():
+	return needs.get_need('Hungry')
 
 #return windows that are being attacked by zombies
 func get_besieged_windows():
@@ -423,6 +431,8 @@ func get_closest_supply(s_type):
 	match s_type:
 		'WATER':
 			type = supplies.get_child(0).type.WATER
+		'FOOD':
+			type = supplies.get_child(0).type.FOOD
 	
 	var k_body_pos = k_body.get_global_transform().origin
 	var previous_closest = null
@@ -454,6 +464,8 @@ func get_inventory_supply(s_type):
 	match s_type:
 		'WATER':
 			type = supply_obj.type.WATER
+		'FOOD':
+			type = supply_obj.type.FOOD
 	
 	for item in inventory.get_children():
 		if item is supply_obj:
@@ -519,6 +531,9 @@ func use_supply(supply,_timer=false):
 		supply.type.WATER:
 			need_level = get_thirsty_level()
 			need_func = funcref(self,'decrease_thirsty')
+		supply.type.FOOD:
+			need_level = get_hungry_level()
+			need_func = funcref(self,'decrease_hungry')
 	
 	if need_level>= 99:
 		emit_signal("supply_consumed")
