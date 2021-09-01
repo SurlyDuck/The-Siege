@@ -1,0 +1,127 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://assets/prototype/sprites/World0MapSketch.png" type="Texture" id=1]
+[ext_resource path="res://scripts/MapManager.gd" type="Script" id=2]
+
+[node name="Map" type="Control"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -400.0
+margin_top = -254.0
+margin_right = 400.0
+margin_bottom = 247.0
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+data_path = "res://resources/worlds/world0.json"
+
+[node name="Sprite" type="Sprite" parent="."]
+scale = Vector2( 1, 0.82274 )
+texture = ExtResource( 1 )
+centered = false
+
+[node name="Label" type="Label" parent="."]
+margin_left = -78.0
+margin_top = -17.0
+margin_right = 879.0
+margin_bottom = 50.0
+text = "Town name"
+autowrap = true
+clip_text = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="GoButton0" type="Button" parent="."]
+margin_left = 74.8398
+margin_top = 21.8633
+margin_right = 111.84
+margin_bottom = 41.8633
+text = "GO!"
+
+[node name="GoButton1" type="Button" parent="."]
+margin_left = 252.269
+margin_top = 21.0224
+margin_right = 289.269
+margin_bottom = 41.0224
+text = "GO!"
+
+[node name="GoButton2" type="Button" parent="."]
+margin_left = 171.543
+margin_top = 190.043
+margin_right = 208.543
+margin_bottom = 210.043
+text = "GO!"
+
+[node name="GoButton3" type="Button" parent="."]
+margin_left = 326.268
+margin_top = 191.724
+margin_right = 363.268
+margin_bottom = 211.724
+text = "GO!"
+
+[node name="GoButton4" type="Button" parent="."]
+margin_left = 33.6358
+margin_top = 196.77
+margin_right = 70.6358
+margin_bottom = 216.77
+text = "GO!"
+
+[node name="GoButton5" type="Button" parent="."]
+margin_left = 96.703
+margin_top = 382.608
+margin_right = 133.703
+margin_bottom = 402.608
+text = "GO!"
+
+[node name="GoButton6" type="Button" parent="."]
+margin_left = 359.904
+margin_top = 386.812
+margin_right = 396.904
+margin_bottom = 406.812
+text = "GO!"
+
+[node name="GoButton7" type="Button" parent="."]
+margin_left = 634.877
+margin_top = 357.381
+margin_right = 671.877
+margin_bottom = 377.381
+text = "GO!"
+
+[node name="GoButton8" type="Button" parent="."]
+margin_left = 545.742
+margin_top = 211.065
+margin_right = 582.742
+margin_bottom = 231.065
+text = "GO!"
+
+[node name="GoButton9" type="Button" parent="."]
+margin_left = 606.286
+margin_top = 209.383
+margin_right = 643.286
+margin_bottom = 229.383
+text = "GO!"
+
+[node name="GoButton10" type="Button" parent="."]
+margin_left = 663.467
+margin_top = 208.542
+margin_right = 700.467
+margin_bottom = 228.542
+text = "GO!"
+
+[node name="GoButton11" type="Button" parent="."]
+margin_left = 736.625
+margin_top = 197.611
+margin_right = 773.625
+margin_bottom = 217.611
+text = "GO!"
+
+[node name="GoButton12" type="Button" parent="."]
+margin_left = 732.421
+margin_top = 21.0224
+margin_right = 769.421
+margin_bottom = 41.0224
+text = "GO!"
