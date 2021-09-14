@@ -16,6 +16,8 @@ signal current_player_inventory_updated
 
 #spawn size for each day
 export(Array,int) var spawn_size = [10]
+#world map this level is included
+export(PackedScene) var world = PackedScene
 
 onready var camera = $Camera
 onready var players = $Players
@@ -26,6 +28,7 @@ onready var zombies = $Zombies
 onready var siege_material = $SiegeMaterial
 onready var entrances = $Entrances
 onready var spawn_points = $SpawnPoints
+onready var exit_points = $ExitPoints
 onready var spawn_timer = $SpawnTimer
 
 const camera_speed = 15
@@ -72,7 +75,7 @@ func _physics_process(delta):
 func init_players():
 	for player in players.get_children():
 		player.init(areas,supplies,zombies,entrances,game_speed,
-		siege_material)
+		siege_material,exit_points)
 		
 		#signals
 		player.connect('grabbed_supplies',self,'update_items')
@@ -122,6 +125,9 @@ func get_windows():
 	
 	return win
 
+func get_world():
+	return world
+
 func get_siege_material():
 	return siege_material
 
@@ -131,6 +137,7 @@ func get_siege_material():
 func give_order(order):
 	for player in players.get_children():
 		player.add_order(order)
+		
 
 func set_game_speed(value):
 	game_speed = value

@@ -26,7 +26,8 @@ var states_scores = {
 	"Barricading":0,
 	"Eating":0,
 	"Sleeping":0,
-	"Toilet":0
+	"Toilet":0,
+	"Travelling":0
 }
 
 var _current_outline_meshs = []
@@ -57,10 +58,12 @@ var game_speed = 0 setget set_game_speed
 var siege_material = null
 var sleep_process = false setget set_sleep_process, is_in_sleep_process
 var toilet_process = false setget set_toilet_process, is_in_toilet_process
+var exit_points = []
 
 const ZOMBIE_DISTANCE_THRESHOLD = 2.0 #zombies are a bit too close to the player below this
 
-func init(nav_areas,supplies,zombies,entrances,game_speed,siege_material):
+func init(nav_areas,supplies,zombies,entrances,game_speed,siege_material,
+exit_points):
 	initialize(100,move_speed,self)
 	id = player_id
 	_selectable = selectable
@@ -70,6 +73,7 @@ func init(nav_areas,supplies,zombies,entrances,game_speed,siege_material):
 	self.entrances = entrances
 	self.game_speed = game_speed
 	self.siege_material = siege_material
+	self.exit_points = exit_points
 	load_outline()
 	hide_weapons_mesh(mesh)
 	hide_objects_mesh(mesh)
@@ -163,6 +167,10 @@ func update_state_score():
 		states_scores["Toilet"] +=  11.6
 	if is_in_toilet_process():
 		states_scores["Toilet"] +=  50.0
+	if has_travel_orders():
+		states_scores["Travelling"] += 11
+	if is_already_travelling():
+		states_scores["Travelling"] += 4.0
 	#print(needs_values)
 	#TODO: update thirsty
 	
@@ -243,6 +251,13 @@ func has_barricading_orders():
 	
 	return false
 
+func has_travel_orders():
+	for order in orders:
+		if order.keys()[0] == Globals.ORDERS.TRAVEL:
+			return true
+	
+	return false
+
 func has_barricading_material():
 	for order in orders:
 		if order.keys()[0] == Globals.ORDERS.BUILD_BARRICADE:
@@ -279,6 +294,9 @@ func are_zombies_too_close():
 
 func is_already_fetching():
 	return fsm.get_current_state().name == 'Fetching'
+
+func is_already_travelling():
+	return fsm.get_current_state().name == 'Travelling'
 
 func is_zombie_visible(zombie,exclude_others=true):
 	sight_ray.set_cast_to(get_global_position() - zombie.get_global_transform().origin)

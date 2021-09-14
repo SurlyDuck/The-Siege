@@ -125,3 +125,54 @@ margin_top = 21.0224
 margin_right = 769.421
 margin_bottom = 41.0224
 text = "GO!"
+
+[node name="Info" type="Control" parent="."]
+visible = false
+anchor_left = 0.847647
+anchor_top = 0.654299
+anchor_right = 1.0139
+anchor_bottom = 0.887834
+margin_left = -119.0
+margin_top = -111.0
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Panel" type="Panel" parent="Info"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="InfoLabel" type="Label" parent="Info/Panel"]
+margin_right = 249.0
+margin_bottom = 229.0
+text = "HOUSE NAME
+
+DISTANCE: 0KM
+
+POPULATION: UKNOWN
+
+SIZE: BIG"
+autowrap = true
+
+[node name="TravelBtn" type="Button" parent="Info/Panel"]
+margin_top = 190.0
+margin_right = 85.0
+margin_bottom = 220.0
+text = "TRAVEL"
+
+[node name="CloseBtn" type="Button" parent="Info/Panel"]
+margin_left = 166.0
+margin_top = 190.0
+margin_right = 251.0
+margin_bottom = 220.0
+text = "CLOSE"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[connection signal="pressed" from="GoButton6" to="." method="_show_info" binds= [ "pharmacy" ]]
+[connection signal="pressed" from="Info/Panel/TravelBtn" to="." method="travel"]
+[connection signal="pressed" from="Info/Panel/CloseBtn" to="." method="_hide_info"]

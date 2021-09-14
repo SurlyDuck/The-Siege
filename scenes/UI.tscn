@@ -151,6 +151,20 @@ __meta__ = {
 "_edit_use_anchors_": true
 }
 
+[node name="TravelButton" type="Button" parent="World/Menus"]
+anchor_left = 0.499998
+anchor_top = 0.109756
+anchor_right = 0.499998
+anchor_bottom = 0.109756
+margin_left = -83.0
+margin_top = -10.0
+margin_right = 83.0
+margin_bottom = 10.0
+text = "Travel"
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
 [node name="PlayerLevelInventory" type="Control" parent="World/Menus"]
 visible = false
 margin_top = -409.0
@@ -488,6 +502,7 @@ margin_bottom = 84.0
 text = "DESTROY"
 
 [node name="Map" type="Control" parent="World"]
+visible = false
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -594,6 +609,7 @@ __meta__ = {
 
 [connection signal="pressed" from="World/Menus/InventoryButton" to="." method="show_player_level_inventory"]
 [connection signal="pressed" from="World/Menus/BuildButton" to="." method="_on_build_button_pressed"]
+[connection signal="pressed" from="World/Menus/TravelButton" to="." method="_on_travel_button_pressed"]
 [connection signal="pressed" from="World/WorldInfo/FastSpeedButton2" to="." method="_on_speed_button_pressed" binds= [ 2 ]]
 [connection signal="pressed" from="World/WorldInfo/NormalSpeedButton" to="." method="_on_speed_button_pressed" binds= [ 0 ]]
 [connection signal="pressed" from="World/WorldInfo/FastSpeedButton" to="." method="_on_speed_button_pressed" binds= [ 1 ]]

@@ -11,11 +11,13 @@ signal level_item_selected
 signal speed_button_pressed
 signal build_button_pressed
 signal destroy_furniture_pressed
+signal travel_order_pressed
 
 onready var _needs_panel = $World/Needs
 onready var _entrance_panel = $World/EntranceInfo
 onready var _player_level_inventory = $World/Menus/PlayerLevelInventory
 onready var _furniture_panel = $World/FurnitureInfo
+onready var _map_panel = $World/Map
 
 var updt_funcs = {}
 var border_state = []
@@ -23,12 +25,14 @@ var level_items = []
 var current_player_inventory = []
 var siege_material = []
 var current_selected_furniture = null
+var world_scene
 
-func init(level_items,current_player_inventory,siege_material):
+func init(level_items,current_player_inventory,siege_material,world_scene):
 	set_process(false)
 	self.level_items = level_items
 	self.current_player_inventory = current_player_inventory
 	self.siege_material = siege_material
+	self.world_scene = world_scene
 	#Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 
 #update elements of the ui in real time
@@ -171,6 +175,7 @@ func hide_all_panels():
 	_player_level_inventory.hide()
 	_furniture_panel.hide()
 	updt_funcs.clear()
+	_map_panel.hide()
 
 #hide a panel and stop updating it if updt_name != ""
 func hide_panel(panel,updt_name = ""):
@@ -225,6 +230,25 @@ func _on_destroy_furniture_pressed():
 
 func _on_build_button_pressed():
 	emit_signal("build_button_pressed")
+
+func _on_travel_button_pressed():
+	if _map_panel.is_visible(): 
+		hide_all_panels()
+		return
+	
+	_map_panel.show()
+	
+	if _map_panel.get_child_count() != 0: return
+	
+	var world_instance = world_scene.instance()
+	_map_panel.add_child(world_instance)
+	world_instance.connect('travel',self,'_on_confirm_travel_order')
+	world_instance.init()
+
+func _on_confirm_travel_order(to):
+	var order = {Globals.ORDERS.TRAVEL:to}
+	
+	emit_signal("travel_order_pressed",order)
 
 func _on_mouse_entered_border(extra_arg_0):
 	border_state.append(extra_arg_0)

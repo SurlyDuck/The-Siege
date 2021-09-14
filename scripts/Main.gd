@@ -49,6 +49,7 @@ func init_world():
 	_ui.connect("new_border_state",lvl,'update_camera_dir_fixed')
 	_ui.connect("level_item_selected",lvl,'give_current_player_item')
 	_ui.connect("destroy_furniture_pressed",lvl,'give_order')
+	_ui.connect("travel_order_pressed",lvl,'give_order')
 	_ui.connect("build_button_pressed",lvl,'add_barricade')
 	
 	#ui signals that connect to the world
@@ -70,8 +71,9 @@ func init_ui():
 	var level_items = lvl.get_items()
 	var player_inventory = lvl.get_current_player_inventory()
 	var siege_material = lvl.get_siege_material()
+	var world_scene = lvl.get_world()
 	
-	_ui.init(level_items,player_inventory,siege_material)
+	_ui.init(level_items,player_inventory,siege_material,world_scene)
 	emit_signal("ui_initialized")
 	
 	#level signals that connect to the UI

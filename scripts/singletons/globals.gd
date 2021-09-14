@@ -21,7 +21,8 @@ enum RAW_MATERIAL {
 enum ORDERS{
 	DESTROY,
 	MOVE,
-	BUILD_BARRICADE
+	BUILD_BARRICADE,
+	TRAVEL
 }
 
 func ascending_sorter(e1,e2):
