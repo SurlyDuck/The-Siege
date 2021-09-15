@@ -139,6 +139,7 @@ func update_state_score():
 	_needs_values = get_all_needs()
 	if health <= 0: states_scores["Dead"] = 1000
 	
+	#states_scores["Idle"] += 1000.0
 	states_scores["Wandering"] += 10.0
 	
 	if has_water() and _needs_values['Thirsty'] <= need_threshold:
@@ -445,6 +446,9 @@ func get_bed(): #TODO: get closest and check if it's free
 func get_toilet():
 	for material in siege_material.get_children():
 		if material.is_in_group('Toilet'): return material
+
+func get_exit_points():
+	return exit_points
 
 func shoot_through_window():
 	var window = get_closest_besieged_window()

@@ -16,7 +16,7 @@
 [ext_resource path="res://scripts/creatures/states/Eating.gd" type="Script" id=14]
 [ext_resource path="res://scripts/creatures/states/Sleeping.gd" type="Script" id=15]
 [ext_resource path="res://scripts/creatures/states/Toilet.gd" type="Script" id=16]
-[ext_resource path="res://scripts/creatures/states/Creature.gd" type="Script" id=17]
+[ext_resource path="res://scripts/creatures/states/Travelling.gd" type="Script" id=17]
 
 [sub_resource type="BoxShape" id=1]
 extents = Vector3( 0.740006, 1.583, 0.442702 )

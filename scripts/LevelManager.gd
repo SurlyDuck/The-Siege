@@ -47,6 +47,7 @@ var game_speed = 1.0 setget set_game_speed
 func init(game_speed):
 	self.game_speed = game_speed
 	
+	init_pathfinding()
 	init_players()
 	init_supplies()
 	init_weapons()
@@ -71,7 +72,11 @@ func _physics_process(delta):
 	#cam_dir_fixed will keep the dir state
 	camera.translate(cam_dir_fixed.normalized() * camera_speed * delta)
 	camera.transform = camera.transform.orthonormalized()
-	
+
+
+func init_pathfinding():
+	Pathfinding.init($Areas/InsideNavigation)
+
 func init_players():
 	for player in players.get_children():
 		player.init(areas,supplies,zombies,entrances,game_speed,
