@@ -73,6 +73,10 @@ func move_to(to,nav,threshold=0.5):
 		_target = Pathfinding.get_closest_point(n_pos)
 		_path = Pathfinding.get_simple_path(i_pos,_target)
 	
+	if _path.size() == 1:
+		reset_path() 
+		return false
+	
 	var dir = _path[1] - i_pos
 	k_body.look_at(i_pos+dir.normalized(),Vector3.UP)
 	k_body.move_and_slide(dir.normalized() * speed)
