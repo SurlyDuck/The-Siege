@@ -20,7 +20,7 @@ creatures_enum,creature_type,entrances):
 	busy = true #busy till he's inside
 	
 	var i_pos = k_body.get_global_transform().origin
-	self.inside_nav = nav_areas.get_node('InsideNavigation')
+	self.inside_nav = nav_areas.get_node('InsideNavigation/PathfindingNode')
 	self.closest = k_body.get_closest_point_inside(i_pos)
 	self.k_body = k_body
 	

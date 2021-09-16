@@ -123,7 +123,7 @@ func do_damage_to_entrance(entrance):
 	
 
 func get_closest_point_inside(to):
-	var inside_nav = navigation_areas.get_node('InsideNavigation')
+	var inside_nav = navigation_areas.get_node('InsideNavigation/PathfindingNode')
 	
 	return inside_nav.get_closest_point(to)
 

@@ -21,7 +21,7 @@ func init(k_body,nav_areas,speed,supplies,animator,inventory,
 creatures_enum,creature_type,entrances):
 	self.k_body = k_body
 	self.animator = animator
-	self.inside_nav = nav_areas.get_node('InsideNavigation')
+	self.inside_nav = nav_areas.get_node('InsideNavigation/PathfindingNode')
 	self.animator.play_animation('Walking')
 	
 	food_supply = k_body.get_inventory_supply('FOOD')

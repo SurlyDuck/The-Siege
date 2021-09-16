@@ -20,8 +20,8 @@ func init(k_body,nav_areas,speed,supplies,animator,inventory,
 creatures_enum,creature_type,entrances):
 	self.k_body = k_body
 	self.player = k_body.get_closest_player()
-	self.inside_nav = nav_areas.get_node('InsideNavigation')
-	self.outside_nav = nav_areas.get_node('OutsideNavigation')
+	self.inside_nav = nav_areas.get_node('InsideNavigation/PathfindingNode')
+	self.outside_nav = nav_areas.get_node('OutsideNavigation/PathfindingNode')
 	
 	animator.play_animation('Walking')
 	

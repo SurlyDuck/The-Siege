@@ -75,7 +75,12 @@ func _physics_process(delta):
 
 
 func init_pathfinding():
-	Pathfinding.init($Areas/InsideNavigation)
+	#Pathfinding.init($Areas/InsideNavigation)
+	
+	for node in $Areas.get_children():
+		if node is GridMap:
+			node.get_child(0).init(node)
+	
 
 func init_players():
 	for player in players.get_children():

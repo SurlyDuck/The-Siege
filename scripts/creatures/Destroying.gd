@@ -23,7 +23,7 @@ func init(k_body,nav_areas,speed,supplies,animator,inventory,
 creatures_enum,creature_type,entrances):
 	self.k_body = k_body
 	self.orders = k_body.get_orders()
-	self.inside_nav = nav_areas.get_node('InsideNavigation')
+	self.inside_nav = nav_areas.get_node('InsideNavigation/PathfindingNode')
 	get_destroying_order()
 	
 func update(delta):

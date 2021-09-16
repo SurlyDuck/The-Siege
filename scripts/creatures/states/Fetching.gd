@@ -18,7 +18,7 @@ var inside_nav = null
 func init(k_body,nav_areas,speed,supplies,animator,inventory,
 creatures_enum,creature_type,entrances):
 	self.k_body = k_body
-	self.inside_nav = nav_areas.get_node('InsideNavigation')
+	self.inside_nav = nav_areas.get_node('InsideNavigation/PathfindingNode')
 	self.item = k_body.get_items_to_fetch()[0]
 	
 	animator.play_animation('Walking')

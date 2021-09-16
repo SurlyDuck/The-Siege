@@ -70,8 +70,8 @@ func move_to(to,nav,threshold=0.5):
 		return false
 	
 	if _target == Vector3.ZERO:
-		_target = Pathfinding.get_closest_point(n_pos)
-		_path = Pathfinding.get_simple_path(i_pos,_target)
+		_target = navigation_area.get_closest_point(n_pos)
+		_path = navigation_area.get_simple_path(i_pos,_target)
 	
 	if _path.size() == 1:
 		reset_path() 

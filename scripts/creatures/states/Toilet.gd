@@ -22,7 +22,7 @@ creatures_enum,creature_type,entrances):
 	self.k_body = k_body
 	self.animator = animator
 	self.toilet = k_body.get_toilet()
-	self.inside_nav = nav_areas.get_node('InsideNavigation')
+	self.inside_nav = nav_areas.get_node('InsideNavigation/PathfindingNode')
 	
 	
 	self.animator.play_animation('Walking')

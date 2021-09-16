@@ -22,7 +22,7 @@ func init(k_body,nav_areas,speed,supplies,animator,inventory,
 creatures_enum,creature_type,entrances):
 	self.entrances = entrances
 	self.k_body = k_body
-	self.outside_nav = nav_areas.get_node('OutsideNavigation')
+	self.outside_nav = nav_areas.get_node('OutsideNavigation/PathfindingNode')
 	self.animator = animator
 	
 	closest_entrance = get_closest_entrance()
