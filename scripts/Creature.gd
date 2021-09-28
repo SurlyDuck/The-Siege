@@ -73,7 +73,7 @@ func move_to(to,nav,threshold=0.5):
 		_target = navigation_area.get_closest_point(n_pos)
 		_path = navigation_area.get_simple_path(i_pos,_target)
 	
-	if _path.size() == 1:
+	if _path.size() <= 1:
 		reset_path() 
 		return false
 	
