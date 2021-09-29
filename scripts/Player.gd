@@ -41,6 +41,7 @@ onready var consumer_timer = $ConsumerTimer
 onready var building_timer = $BuildingTimer
 onready var sleeping_timer = $SleepingTimer
 onready var toilet_timer = $ToiletTimer
+onready var travel_timer = $TravelTimer
 onready var sight_ray = $SightRayCast
 
 export(int) var player_id = 0
@@ -52,18 +53,20 @@ var _needs_values =[]
 var supplies = null
 var zombies = null
 var entrances = null
+var events_generator = null
 var need_threshold = 30
 var items_to_fetch = []
 var game_speed = 0 setget set_game_speed
 var siege_material = null
 var sleep_process = false setget set_sleep_process, is_in_sleep_process
 var toilet_process = false setget set_toilet_process, is_in_toilet_process
+var travel_process = false setget set_travel_process, is_in_travel_process
 var exit_points = []
 
 const ZOMBIE_DISTANCE_THRESHOLD = 2.0 #zombies are a bit too close to the player below this
 
 func init(nav_areas,supplies,zombies,entrances,game_speed,siege_material,
-exit_points):
+exit_points,events_generator):
 	initialize(100,move_speed,self)
 	id = player_id
 	_selectable = selectable
@@ -74,6 +77,7 @@ exit_points):
 	self.game_speed = game_speed
 	self.siege_material = siege_material
 	self.exit_points = exit_points
+	self.events_generator = events_generator
 	load_outline()
 	hide_weapons_mesh(mesh)
 	hide_objects_mesh(mesh)
@@ -392,6 +396,11 @@ func get_closest_zombie_to(to,inside_only=false):
 func get_orders():
 	return orders
 
+func get_travel_order():
+	for order in orders:
+		if order.keys()[0] == Globals.ORDERS.TRAVEL:
+			return order
+
 func get_raw_material_count(type):
 	var mat_count = 0
 	for material in siege_material.get_children():
@@ -594,6 +603,20 @@ func set_toilet_process(value):
 		if toilet_timer.is_connected('timeout',self,'decrease_bowels'):
 			toilet_timer.disconnect('timeout',self,'decrease_bowels')
 	
+
+func set_travel_process(value,event={}):
+	travel_process = value
+	
+	if travel_process:
+		
+		var ev = events_generator.get_travel_event(get_travel_order())
+		
+		travel_timer.connect('timeout',self,'set_travel_process',[false])
+	else:
+		pass
+
+func is_in_travel_process():
+	return travel_process
 
 func is_in_toilet_process():
 	return toilet_process

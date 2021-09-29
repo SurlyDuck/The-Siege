@@ -104,5 +104,8 @@ autostart = true
 [node name="ToiletTimer" type="Timer" parent="."]
 autostart = true
 
+[node name="TravelTimer" type="Timer" parent="."]
+one_shot = true
+
 [connection signal="mouse_entered" from="AreaSelect" to="." method="_on_AreaSelect_mouse_entered"]
 [connection signal="mouse_exited" from="AreaSelect" to="." method="_on_AreaSelect_mouse_exited"]

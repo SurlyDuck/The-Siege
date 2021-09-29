@@ -30,6 +30,7 @@ onready var entrances = $Entrances
 onready var spawn_points = $SpawnPoints
 onready var exit_points = $ExitPoints
 onready var spawn_timer = $SpawnTimer
+onready var events_generator = $EventsGenerator
 
 const camera_speed = 15
 
@@ -54,6 +55,7 @@ func init(game_speed):
 	init_zombies()
 	init_entrances()
 	init_siege_material()
+	init_events()
 	update_items()
 	update_current_player(selected_player_id)
 	randomize()
@@ -85,7 +87,7 @@ func init_pathfinding():
 func init_players():
 	for player in players.get_children():
 		player.init(areas,supplies,zombies,entrances,game_speed,
-		siege_material,exit_points)
+		siege_material,exit_points,events_generator)
 		
 		#signals
 		player.connect('grabbed_supplies',self,'update_items')
@@ -118,6 +120,9 @@ func init_siege_material():
 #init single zombie
 func init_zombie(zombie):
 	zombie.init(areas,entrances,players)
+
+func init_events():
+	events_generator.init()
 
 func get_camera():
 	return camera

@@ -10,6 +10,7 @@ signal Travelling
 signal exit
 
 var busy = false
+var on_travel = false
 var k_body = null
 var exit_point = null
 var global_nav = null
@@ -23,10 +24,12 @@ creatures_enum,creature_type,entrances):
 	exit_point = k_body.get_exit_points().get_children()[0].get_global_transform().origin
 
 func update(delta):
-	if k_body == null: return
+	if k_body == null or on_travel: return
 	
 	if not k_body.move_to(exit_point,global_nav):
-		pass
+		on_travel = true
+		busy = true
+		k_body.set_travel_process(true)
 	
 	pass
 
@@ -35,4 +38,4 @@ func is_state_busy():
 
 func exit():
 	busy = false
-	pass
+	on_travel = false

@@ -8,7 +8,14 @@ extends Node
 
 
 func init():
-	pass
+	randomize()
 
-func get_travel_event():
-	pass
+func get_travel_event(travel_order):
+	
+	var event = {
+		"Time":travel_order[Globals.ORDERS.TRAVEL]['distance'] * randi() %3 + 1
+		
+		
+	}
+	
+	return event
