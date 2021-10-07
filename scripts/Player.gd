@@ -610,10 +610,12 @@ func set_travel_process(value,event={}):
 	if travel_process:
 		
 		var ev = events_generator.get_travel_event(get_travel_order())
-		
-		travel_timer.connect('timeout',self,'set_travel_process',[false])
+		travel_timer.stop()
+		travel_timer.connect('timeout',self,'set_travel_process',[false,ev])
+		travel_timer.set_wait_time(ev["Time"])
+		travel_timer.start()
 	else:
-		pass
+		print('falls here')
 
 func is_in_travel_process():
 	return travel_process
